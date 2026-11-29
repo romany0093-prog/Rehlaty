@@ -605,7 +605,11 @@ body.install-open .toasts{bottom:110px}
 .msg{max-width:85%;align-self:flex-start}.msg .mb{background:var(--line-2);padding:9px 13px;border-radius:14px;border-start-start-radius:4px;font-size:14px;white-space:pre-wrap;word-break:break-word}
 .msg.mine{align-self:flex-end;text-align:end}.msg.mine .mb{background:var(--teal-50);color:#0b4d4d;border-radius:14px;border-start-end-radius:4px;text-align:start}
 .nav-count{margin-inline-start:auto;background:var(--sand);color:var(--navy);font-size:11.5px;font-weight:800;border-radius:999px;min-width:20px;height:20px;padding:0 6px;display:inline-grid;place-items:center}
-@media(max-width:640px){.plan-band{padding:22px 18px}.plan-band h2{font-size:20px}.msg{max-width:95%}}
+/* the text needs real room: without a basis, Safari keeps the button beside it and squeezes the text to one word per line */
+.plan-band>.grow{flex:1 1 420px;min-width:0}
+@media(max-width:640px){.plan-band{padding:22px 18px;flex-direction:column;align-items:stretch;gap:18px}.plan-band>.grow{flex:none}.plan-band h2{font-size:20px;line-height:1.45}.plan-band p{font-size:15px}.plan-band>.btn{width:100%;justify-content:center}
+  .plan-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.plan-steps li{padding:8px 10px;font-size:12px}.plan-steps li b{font-size:13px}
+  .msg{max-width:95%}}
 
 /* =========================================================
    UTRAVEL — Modern Tech identity layer (from the "UTravel Modern Tech" design package),

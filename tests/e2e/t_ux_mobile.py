@@ -59,6 +59,8 @@ with sync_playwright() as p:
     ok('home: card sections scroll sideways on phones', len(rails) >= 5 and all(rails), rails)
     h = m.evaluate('document.documentElement.scrollHeight')
     ok('home page much shorter on phones', h < 7500, h)
+    pb = m.evaluate("(()=>{const pb=document.querySelector('.plan-band');const g=pb.querySelector('.grow').getBoundingClientRect(),b=pb.querySelector('.btn').getBoundingClientRect();return {dir:getComputedStyle(pb).flexDirection,text:Math.round(g.width),btnBelow:b.top>=g.bottom-1}})()")
+    ok('"plan your trip" band stacks on phones (text full width, button below) – iPhone squeeze fix', pb['dir'] == 'column' and pb['text'] >= 300 and pb['btnBelow'], pb)
     ok('hero: duplicate tagline hidden on phones (still in header)', not m.locator('.hero-kicker').is_visible() and m.locator('.site-h .ut-tag').is_visible())
     # readable date fields
     txt = m.inner_text('form.ticket')
