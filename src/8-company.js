@@ -33,7 +33,7 @@ function viewCo() {
 function viewCoTrips() {
   const g = coGate(); if (g) return g;
   const rows = coTrips().map((t) => { const deps = db.departures.filter((d) => d.tripId === t.id); const up = deps.filter(isBookable); return { ...t, _t: t, up: up.length, next: up.sort((a, b) => a.start.localeCompare(b.start))[0], sold: sum(up, (d) => seatInfo(d).booked), cap: sum(up, (d) => d.seats) }; });
-  return dashLayout('co', tr('الرحلات والمواعيد', 'Trips & departures'), `<div class="callout" style="margin-bottom:16px">${ic('info')}<div>${tr('الرحلة هي البرنامج والوصف والصور. المواعيد منفصلة: كل موعد له سعره وعدد مقاعده. الرحلة الجديدة بتتنشر بعد اعتماد إدارة UTravel.', 'A trip is the programme, description and photos. Departures are separate, each with its own price and seats. New trips go live after UTravel approves them.')}</div></div>` + dataTable({ id: 'cotrips', rows, defaultSort: 'createdAt', searchText: (r) => L(r.title) + ' ' + L(destById(r.destId).name), emptyIcon: 'map', emptyTitle: tr('لسه ما ضفتش رحلات', 'No trips yet'), emptyText: tr('ابدأ بإضافة أول رحلة وبعدين ضيف مواعيدها.', 'Add your first trip, then its departure dates.'),
+  return dashLayout('co', tr('الرحلات والمواعيد', 'Trips & departures'), `<div class="callout" style="margin-bottom:16px">${ic('info')}<div>${tr('الرحلة هي البرنامج والوصف والصور ومواعيد السفر والعودة، وكل موعد له سعره وعدد مقاعده. الرحلة بتتنشر للعملاء أول ما تحفظها.', 'A trip is the programme, description, photos and travel dates, each date with its own price and seats. Trips go live as soon as you save them.')}</div></div>` + dataTable({ id: 'cotrips', rows, defaultSort: 'createdAt', searchText: (r) => L(r.title) + ' ' + L(destById(r.destId).name), emptyIcon: 'map', emptyTitle: tr('لسه ما ضفتش رحلات', 'No trips yet'), emptyText: tr('ابدأ بإضافة أول رحلة وبعدين ضيف مواعيدها.', 'Add your first trip, then its departure dates.'),
     filters: [{ key: 'status', label: tr('كل الحالات', 'All statuses'), options: Object.entries(TSTAT).map(([k, v]) => [k, L(v.l)]), test: (r, v) => r.status === v }],
     cols: [{ key: 'title', label: tr('الرحلة', 'Trip'), sortVal: (r) => L(r.title), render: (r) => `<div class="row"><img src="${imgSrc(r.images[0])}" alt="" style="width:64px;height:44px;object-fit:cover;border-radius:8px;flex:none"><div style="min-width:0"><b style="color:var(--navy)">${esc(L(r.title)).slice(0, 44)}</b><div class="xs muted">${esc(L(destById(r.destId).name))} · ${nightsLabel(r.days)}</div></div></div>` },
       { key: 'status', label: tr('الحالة', 'Status'), render: (r) => badge(TSTAT, r.status) },
@@ -57,7 +57,8 @@ function viewCoTripForm(id) {
   const t = id ? tripById(id) : null;
   if (id && (!t || t.companyId !== me().companyId)) return dashLayout('co', tr('غير مسموح', 'Not allowed'), `<div class="card">${empty('lock', tr('الرحلة دي مش تبع شركتك', 'This trip doesn’t belong to your company'), '')}</div>`);
   UI.tf = UI.tf && UI.tf.id === (id || 'new') ? UI.tf : { id: id || 'new', images: t ? t.images.slice() : [], itinerary: t ? t.itinerary.map((x) => ({ ...x, place: x.place ? { ...x.place } : null })) : [{ day: 1, title: { ar: '', en: '' }, text: { ar: '', en: '' } }],
-    meet: t && t.meet ? JSON.parse(JSON.stringify(t.meet)) : { mode: 'bus', point: {}, airport: {} }, bands: t && t.childBands ? t.childBands.map((b) => ({ ...b })) : [], notes: t && t.ticketNotes ? L(t.ticketNotes) : '' };
+    meet: t && t.meet ? JSON.parse(JSON.stringify(t.meet)) : { mode: 'bus', point: {}, airport: {} }, bands: t && t.childBands ? t.childBands.map((b) => ({ ...b })) : [], notes: t && t.ticketNotes ? L(t.ticketNotes) : '',
+    deps: t ? [] : [{ start: '', end: '', price: '', seats: '', time: '', flightNo: '', arriveH: 3 }] };
   const f = UI.tf, lines = (arr) => (arr || []).map((x) => L(x)).join('\n');
   return dashLayout('co', t ? tr('تعديل الرحلة', 'Edit trip') : tr('رحلة جديدة', 'New trip'), `<form data-f="co-trip" novalidate class="stack" data-id="${id || ''}">
     <div class="card card-pad"><h3 style="margin-bottom:14px">${tr('المعلومات الأساسية', 'Basics')}</h3><div class="form-grid">
@@ -74,6 +75,7 @@ function viewCoTripForm(id) {
       <div class="rep-place">${ic('pin')}<input class="input" name="it_place_${i}" value="${esc(x.place && x.place.name || '')}" placeholder="${tr('مكان اليوم على الخريطة (اختياري) – مثال: جزيرة الجفتون', 'Place for this day on the map (optional)')}" aria-label="${tr('مكان اليوم', 'Place for this day')}"><input class="input" name="it_ll_${i}" dir="ltr" value="${hasLL(x.place) ? llStr(x.place) : ''}" placeholder="${tr('لينك جوجل ماب أو إحداثيات', 'Google Maps link or coordinates')}" aria-label="${tr('موقع اليوم', 'Location for this day')}"></div></div>`).join('')}</div>
       ${routePoints({ meet: f.meet, itinerary: f.itinerary }).length ? `<h4 style="margin:16px 0 8px">${tr('معاينة خط السير', 'Route preview')}</h4>${mapBlock(routePoints({ meet: f.meet, itinerary: f.itinerary }), { height: 260, title: tr('معاينة خط السير', 'Route preview') })}` : `<p class="hint" style="margin-top:10px">${tr('لو حددت مكان لكل يوم، العميل هيشوف خريطة تفاعلية بخط سير الرحلة.', 'Add a place for each day and customers get an interactive route map.')}</p>`}</div>
     ${tripMeetCard(f)}
+    ${tripDatesCard(f, t)}
     ${tripBandsCard(f)}
     <div class="card card-pad"><h3 style="margin-bottom:14px">${tr('الإقامة والخدمات والسياسة', 'Stay, services & policy')}</h3><div class="form-grid">
       ${inp('accommodation', tr('تفاصيل الإقامة', 'Accommodation'), t ? L(t.accommodation) : '', { full: true })}${inp('transport', tr('تفاصيل الانتقالات', 'Transport'), t ? L(t.transport) : '', { full: true })}
@@ -81,7 +83,7 @@ function viewCoTripForm(id) {
       ${txa('ticket_notes', tr('تعليمات وملاحظات للعميل (بتتطبع على ظهر التذكرة)', 'Instructions & notes for the traveller (printed on the back of the ticket)'), f.notes, { full: true, rows: 3, hint: tr('مثال: الشنطة المسموحة، اللبس المناسب، رقم المشرف…', 'e.g. luggage allowance, what to wear, the host’s number…') })}
       ${txa('policy', tr('سياسة الحجز والإلغاء', 'Booking & cancellation policy'), t ? L(t.policy) : tr('إلغاء مجاني حتى ١٤ يومًا قبل السفر واسترداد كامل المبلغ. من ١٤ إلى ٧ أيام يُسترد ٥٠٪. أقل من ٧ أيام لا يوجد استرداد.', 'Free cancellation up to 14 days before with a full refund. 50% between 14 and 7 days. No refund within 7 days.'), { full: true, rows: 3 })}
     </div></div>
-    <div class="row" style="justify-content:flex-end;position:sticky;bottom:0;background:var(--bg);padding:12px 0"><a class="btn btn-ghost" href="#/co/trips">${tr('إلغاء', 'Cancel')}</a><button class="btn btn-primary btn-lg" type="submit">${t ? tr('حفظ التعديلات', 'Save changes') : tr('حفظ وإرسال للاعتماد', 'Save & submit for approval')}</button></div>
+    <div class="row" style="justify-content:flex-end;position:sticky;bottom:0;background:var(--bg);padding:12px 0"><a class="btn btn-ghost" href="#/co/trips">${tr('إلغاء', 'Cancel')}</a><button class="btn btn-primary btn-lg" type="submit">${t ? tr('حفظ التعديلات', 'Save changes') : tr('حفظ ونشر الرحلة', 'Save & publish trip')}</button></div>
   </form>`);
 }
 function captureDays(form) {
@@ -97,6 +99,45 @@ function captureMeet(form) {
   if (v('airport_code') !== null) { const code = v('airport_code'), ap = AIRPORTS.find((a) => a[0] === code); m.airport = ap ? { code: ap[0], name: LANG === 'en' ? ap[2] : ap[1], terminal: v('airport_terminal') || '', lat: ap[3], lng: ap[4] } : { code: '', name: v('airport_name') || '', terminal: v('airport_terminal') || '', lat: null, lng: null }; m.airportOther = code === 'OTHER'; }
   UI.tf.bands = UI.tf.bands.map((b, i) => ({ from: v('band_from_' + i), to: v('band_to_' + i), price: v('band_price_' + i) }));
   if (v('ticket_notes') !== null) UI.tf.notes = v('ticket_notes');
+  UI.tf.deps = UI.tf.deps.map((x, i) => v('dep_start_' + i) === null ? x : { start: v('dep_start_' + i), end: v('dep_end_' + i), price: v('dep_price_' + i), seats: v('dep_seats_' + i), time: v('dep_time_' + i) || '', flightNo: v('dep_fno_' + i) || '', arriveH: +(v('dep_arr_' + i) || 3) });
+}
+/* travel dates inside the trip form: departure + return date, price, seats, and the meeting / flight time */
+const depTimes = (mode, start, row) => {
+  if (mode === 'flight') { const fl = `${start}T${row.time}`, h = Math.max(3, +row.arriveH || 3); return { flightAt: fl, meetAt: localStamp(new Date(new Date(fl).getTime() - h * 36e5)), flightNo: String(row.flightNo || '').trim().toUpperCase() }; }
+  return { meetAt: row.time ? `${start}T${row.time}` : '', flightAt: '', flightNo: '' };
+};
+function tripDatesCard(f, t) {
+  const mode = f.meet.mode || 'bus', min = iso(addDays(TODAY, 1));
+  const existing = t ? upcomingDeps(t.id) : [];
+  const timeLbl = mode === 'flight' ? tr('ميعاد إقلاع الطيارة', 'Take‑off time') : mode === 'bus' ? tr('ميعاد التجمع', 'Meeting time') : tr('ميعاد الاستقبال (اختياري)', 'Check‑in time (optional)');
+  const row = (x, i) => `<div class="dep-row" data-i="${i}"><div class="dep-row-h"><b>${tr('موعد', 'Date')} ${existing.length + i + 1}</b>${(UI.tf.deps.length > 1 || t) ? `<button type="button" class="icon-btn" data-a="tf-dep-del" data-i="${i}" aria-label="${tr('حذف الموعد', 'Remove date')}">${ic('trash')}</button>` : ''}</div>
+    <div class="dep-grid">${inp('dep_start_' + i, tr('تاريخ السفر', 'Departure date'), x.start, { type: 'date', attrs: `min="${min}" data-on="tf-dep-start" data-i="${i}"` })}${inp('dep_end_' + i, tr('تاريخ العودة', 'Return date'), x.end, { type: 'date', attrs: `min="${min}"` })}
+    ${inp('dep_price_' + i, tr('السعر للفرد (ج.م)', 'Price per person (EGP)'), x.price, { type: 'number', attrs: 'min="0" step="50"' })}${inp('dep_seats_' + i, tr('عدد المقاعد', 'Seats'), x.seats, { type: 'number', attrs: 'min="1" max="500"' })}
+    ${inp('dep_time_' + i, timeLbl, x.time, { type: 'time' })}${mode === 'flight' ? inp('dep_fno_' + i, tr('رقم الرحلة (اختياري)', 'Flight no. (optional)'), x.flightNo, { ph: 'MS 123', attrs: 'dir="ltr" maxlength="12"' }) + sel('dep_arr_' + i, tr('الوصول للمطار قبلها بـ', 'At the airport before take‑off'), [[3, tr('٣ ساعات', '3 hours')], [3.5, tr('٣ ساعات ونص', '3½ hours')], [4, tr('٤ ساعات', '4 hours')], [5, tr('٥ ساعات', '5 hours')]], x.arriveH || 3) : ''}</div></div>`;
+  return `<div class="card card-pad" id="tf-dates"><div class="row between wrapx"><h3>${tr('مواعيد السفر والعودة', 'Travel dates')}</h3><button type="button" class="btn btn-soft btn-sm" data-a="tf-dep-add">${ic('plus')}${tr('إضافة موعد', 'Add a date')}</button></div>
+    <p class="hint" style="margin:4px 0 12px">${tr('كل موعد ليه تاريخ سفر وعودة وسعر وعدد مقاعد. الرحلة بتظهر للعملاء أول ما تحفظها.', 'Each date has its own departure and return, price and seats. The trip is visible to customers as soon as you save it.')}${mode === 'flight' ? ' ' + tr('ميعاد وصول العميل للمطار بيتحسب تلقائيًا (٣ ساعات على الأقل قبل الطيارة).', 'Airport arrival is worked out for you (at least 3 hours before take‑off).') : ''}</p>
+    ${existing.length ? `<div class="dep-existing"><span class="lbl">${tr('المواعيد الحالية', 'Current dates')}</span>${existing.map((d) => `<span class="chip">${fmtDS(d.start)} – ${fmtDS(d.end)} · ${money(d.price)}</span>`).join('')}<a class="btn-link small" href="#/co/trip/${t.id}/departures">${tr('تعديل المواعيد الحالية', 'Edit current dates')}</a></div>` : ''}
+    <div class="dep-rows">${UI.tf.deps.map(row).join('')}</div>${UI.tf.deps.length ? '' : `<p class="muted small">${tr('اضغط "إضافة موعد" لو عايز تضيف مواعيد جديدة.', 'Press “Add a date” to add new dates.')}</p>`}<span class="err-msg" id="dates-err" role="alert"></span></div>`;
+}
+ACTIONS['tf-dep-add'] = () => keepForm(() => { const last = UI.tf.deps[UI.tf.deps.length - 1]; const bp = ($('form[data-f="co-trip"]').elements.basePrice || {}).value || ''; UI.tf.deps.push({ start: '', end: '', price: last && last.price || bp, seats: last && last.seats || '', time: last && last.time || '', flightNo: '', arriveH: last && last.arriveH || 3 }); });
+ACTIONS['tf-dep-del'] = (el) => keepForm(() => UI.tf.deps.splice(+el.dataset.i, 1));
+CHANGES['tf-dep-start'] = (el) => { const f = el.form, i = el.dataset.i, days = +(f.elements.days || {}).value || 1, end = f.elements['dep_end_' + i]; if (el.value && end) { end.value = iso(addDays(el.value, days - 1)); end.dispatchEvent(new Event('input')); } const pr = f.elements['dep_price_' + i]; if (pr && !pr.value && f.elements.basePrice.value) pr.value = f.elements.basePrice.value; };
+function checkDates(rows, mode, existing, isNew) {
+  const filled = rows.filter((x) => x.start || x.end || x.time);
+  if (isNew && !filled.length) return { err: tr('أضف موعد سفر واحد على الأقل (تاريخ السفر والعودة والسعر والمقاعد).', 'Add at least one date (departure, return, price and seats).') };
+  const seen = new Set(existing.map((d) => d.start));
+  for (const [k, x] of filled.entries()) {
+    const n = tr(`الموعد ${k + 1}`, `Date ${k + 1}`);
+    if (!x.start || x.start <= iso(TODAY)) return { err: tr(`${n}: تاريخ السفر لازم يكون من بكرة أو بعد كده.`, `${n}: the departure must be tomorrow or later.`) };
+    if (!x.end || x.end < x.start) return { err: tr(`${n}: تاريخ العودة لازم يكون بعد تاريخ السفر.`, `${n}: the return must be after the departure.`) };
+    if (!(+x.price > 0)) return { err: tr(`${n}: اكتب السعر للفرد.`, `${n}: enter the price per person.`) };
+    if (!(Number.isInteger(+x.seats) && +x.seats >= 1)) return { err: tr(`${n}: اكتب عدد المقاعد.`, `${n}: enter the number of seats.`) };
+    if (mode !== 'self' && !x.time) return { err: mode === 'flight' ? tr(`${n}: اكتب ميعاد الطيارة.`, `${n}: enter the take‑off time.`) : tr(`${n}: اكتب ميعاد التجمع.`, `${n}: enter the meeting time.`) };
+    if (mode === 'flight' && x.flightNo && !/^[A-Za-z0-9 ]{2,12}$/.test(x.flightNo)) return { err: tr(`${n}: رقم الرحلة حروف وأرقام بس.`, `${n}: flight number is letters and digits only.`) };
+    if (seen.has(x.start)) return { err: tr(`${n}: فيه موعد بنفس التاريخ.`, `${n}: there is already a date on this day.`) };
+    seen.add(x.start);
+  }
+  return { rows: filled };
 }
 /* meeting point / flight */
 function tripMeetCard(f) {
@@ -129,7 +170,7 @@ function checkBands(bands) {
   const s = bs.slice().sort((a, b) => a.from - b.from); for (let i = 1; i < s.length; i++) if (s[i].from <= s[i - 1].to) return { err: tr('الشرائح متداخلة. كل سن يكون في شريحة واحدة بس.', 'Bands overlap — each age belongs to one band only.') };
   return { bands: s };
 }
-const keepForm = (fn) => { const f = $('form[data-f="co-trip"]'); const vals = formData(f); captureDays(f); fn(); render(); const nf = $('form[data-f="co-trip"]'); Object.entries(vals).forEach(([k, v]) => { if (nf.elements[k] && !/^(it_|band_|meet_|airport_|ticket_notes)/.test(k) && typeof v === 'string') nf.elements[k].value = v; }); };
+const keepForm = (fn) => { const f = $('form[data-f="co-trip"]'); const vals = formData(f); captureDays(f); fn(); render(); const nf = $('form[data-f="co-trip"]'); Object.entries(vals).forEach(([k, v]) => { if (nf.elements[k] && !/^(it_|band_|meet_|airport_|ticket_notes|dep_)/.test(k) && typeof v === 'string') nf.elements[k].value = v; }); };
 ACTIONS['tf-day-add'] = () => keepForm(() => UI.tf.itinerary.push({ day: UI.tf.itinerary.length + 1, title: { ar: '', en: '' }, text: { ar: '', en: '' } }));
 ACTIONS['tf-day-del'] = (el) => keepForm(() => UI.tf.itinerary.splice(+el.dataset.i, 1));
 ACTIONS['tf-img-del'] = (el) => keepForm(() => UI.tf.images.splice(+el.dataset.i, 1));
@@ -149,6 +190,8 @@ FORMS['co-trip'] = (f) => {
     if (!(m.airport && m.airport.name)) return fieldErr('airport_name', tr('اكتب اسم المطار.', 'Enter the airport name.'));
     if (!(m.airport.terminal || '').trim()) return fieldErr('airport_terminal', tr('اكتب رقم الصالة.', 'Enter the terminal.'));
   }
+  const id0 = f.dataset.id, datesOk = checkDates(UI.tf.deps, m.mode || 'bus', id0 ? upcomingDeps(id0) : [], !id0);
+  if (datesOk.err) { const e = $('#dates-err'); if (e) { e.textContent = datesOk.err; e.closest('.card').scrollIntoView({ block: 'center' }); } return; }
   const bandsOk = checkBands(UI.tf.bands); if (bandsOk.err) { const e = $('#bands-err'); if (e) { e.textContent = bandsOk.err; e.closest('.card').scrollIntoView({ block: 'center' }); } return; }
   const meetOut = m.mode === 'flight' ? { mode: 'flight', airport: { code: m.airport.code || '', name: m.airport.name, terminal: m.airport.terminal, lat: m.airport.lat ?? null, lng: m.airport.lng ?? null } }
     : { mode: m.mode, point: hasLL(m.point) || (m.point && m.point.name) ? { name: m.point.name || '', address: m.point.address || '', lat: hasLL(m.point) ? +m.point.lat : null, lng: hasLL(m.point) ? +m.point.lng : null } : null };
@@ -159,16 +202,18 @@ FORMS['co-trip'] = (f) => {
     let t = id && byId(x.trips, id);
     if (t) assertCompanyOwns(x, t);
     const data = { title: { ar: d.title_ar, en: d.title_en }, destId: d.destId, catId: d.catId, days: +d.days, basePrice: +d.basePrice, summary: P2(d.summary, t && t.summary), desc: P2(d.desc, t && t.desc), accommodation: P2(d.accommodation, t && t.accommodation), transport: P2(d.transport, t && t.transport), included: split(d.included), excluded: split(d.excluded || ''), policy: P2(d.policy, t && t.policy), itinerary: UI.tf.itinerary, meet: meetOut, childBands: bandsOk.bands, ticketNotes: P2(UI.tf.notes || '', t && t.ticketNotes), images: UI.tf.images.length ? UI.tf.images : ['art:' + destArt + ':0', 'art:' + destArt + ':1', 'art:' + destArt + ':2'] };
-    if (t) { Object.assign(t, data); if (t.status === 'rejected') t.status = 'pending'; return t; }
-    t = { id: uid('t'), companyId: me().companyId, status: 'pending', createdAt: new Date().toISOString(), popular: 0, seats: 30, ...data };
-    x.trips.push(t);
-    notify(x, 'admin', { ar: 'رحلة تنتظر الاعتماد', en: 'Trip awaiting approval' }, { ar: `${L(myCompany().name)} أضافت "${t.title.ar}".`, en: `${L(myCompany().name)} added “${t.title.en || t.title.ar}”.` }, '#/admin/trips');
-    logAct(x, `${myCompany().name.ar} أضافت رحلة للمراجعة`, `${myCompany().name.en} submitted a trip`);
+    const addDeps = (tt) => datesOk.rows.forEach((r) => x.departures.push({ id: uid('d'), tripId: tt.id, start: r.start, end: r.end, price: +r.price, seats: +r.seats, status: 'open', ...depTimes(meetOut.mode, r.start, r) }));
+    if (t) { const was = t.status; Object.assign(t, data); if (was === 'rejected') t.status = 'pending'; else if (was === 'pending') t.status = 'active'; addDeps(t); return t; } // an admin-rejected trip goes back for review; an old pending one goes live
+    t = { id: uid('t'), companyId: me().companyId, status: 'active', createdAt: new Date().toISOString(), popular: 0, seats: +(datesOk.rows[0] || {}).seats || 30, ...data };
+    x.trips.push(t); addDeps(t);
+    notify(x, 'admin', { ar: 'رحلة جديدة اتنشرت', en: 'New trip published' }, { ar: `${L(myCompany().name)} نشرت "${t.title.ar}".`, en: `${L(myCompany().name)} published “${t.title.en || t.title.ar}”.` }, '#/admin/trips');
+    logAct(x, `${myCompany().name.ar} نشرت رحلة جديدة`, `${myCompany().name.en} published a new trip`);
     return t;
   });
   UI.tf = null;
-  toast(id ? tr('تم حفظ التعديلات.', 'Changes saved.') : tr('تم حفظ الرحلة وإرسالها للاعتماد. ضيف مواعيدها دلوقتي.', 'Trip saved and sent for approval. Add its dates now.'));
-  go(`#/co/trip/${saved.id}/departures`);
+  const nd = datesOk.rows.length;
+  toast(id ? (nd ? tr(`تم حفظ التعديلات وإضافة ${nd} موعد.`, `Changes saved and ${nd} date(s) added.`) : tr('تم حفظ التعديلات.', 'Changes saved.')) : tr('تم نشر الرحلة وظهرت للعملاء.', 'Trip published — customers can see it now.'));
+  go(saved.status === 'active' && !id ? '#/co/trips' : `#/co/trip/${saved.id}/departures`);
 };
 
 /* departures */
@@ -179,7 +224,7 @@ function viewCoDepartures(id) {
   const rows = db.departures.filter((d) => d.tripId === id).map((d) => ({ ...d, si: seatInfo(d) }));
   return dashLayout('co', tr('مواعيد الرحلة', 'Trip departures'), `
     <div class="card card-pad row wrapx between" style="margin-bottom:16px"><div class="row"><img src="${imgSrc(t.images[0])}" alt="" style="width:84px;height:58px;object-fit:cover;border-radius:10px"><div><h3>${esc(L(t.title))}</h3><div class="small muted row" style="gap:10px">${badge(TSTAT, t.status)} ${nightsLabel(t.days)}</div></div></div><div class="row"><a class="btn btn-ghost btn-sm" href="#/co/trip/${t.id}/edit">${ic('edit')}${tr('تعديل الرحلة', 'Edit trip')}</a><button class="btn btn-primary btn-sm" data-a="dep-open" data-trip="${t.id}">${ic('plus')}${tr('موعد جديد', 'New departure')}</button></div></div>
-    ${t.status === 'pending' ? `<div class="callout warn" style="margin-bottom:16px">${ic('clock')}<div>${tr('الرحلة بانتظار اعتماد الإدارة. تقدر تضيف مواعيدها دلوقتي، وهتظهر للعملاء أول ما تتعتمد.', 'This trip is awaiting approval. Add its dates now — they’ll be visible once it’s approved.')}</div></div>` : ''}
+    ${t.status === 'pending' ? `<div class="callout warn" style="margin-bottom:16px">${ic('clock')}<div>${tr('الرحلة دي اترفضت قبل كده من الإدارة واتعدلت، فهي بتتراجع تاني قبل ما تظهر للعملاء.', 'This trip was rejected by UTravel and has been edited, so it’s being reviewed again before it goes live.')}</div></div>` : ''}
     ${dataTable({ id: 'codeps-' + id, rows, defaultSort: 'start', defaultDir: 'asc', search: false, emptyIcon: 'cal', emptyTitle: tr('مفيش مواعيد لسه', 'No departures yet'), emptyText: tr('أضف أول موعد بسعره وعدد مقاعده علشان العملاء يقدروا يحجزوا.', 'Add the first date with its price and seats so customers can book.'),
       filters: [{ key: 'when', label: tr('كل المواعيد', 'All dates'), options: [['up', tr('القادمة', 'Upcoming')], ['past', tr('السابقة', 'Past')]], test: (r, v) => (v === 'up' ? new Date(r.start) > TODAY : new Date(r.start) <= TODAY) }],
       cols: [{ key: 'start', label: tr('السفر', 'Departs'), render: (r) => `<b style="color:var(--navy)">${fmtD(r.start, { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' })}</b>` }, { key: 'end', label: tr('العودة', 'Returns'), render: (r) => fmtD(r.end) }, { key: 'price', label: tr('السعر للفرد', 'Per person'), render: (r) => `<span class="num">${money(r.price)}</span>` }, { key: 'meetAt', label: (t.meet && t.meet.mode) === 'flight' ? tr('الطيارة / الوصول للمطار', 'Flight / at airport') : tr('التجمع', 'Meeting'), render: (r) => r.flightAt ? `<span class="num">${fmtTime(new Date(r.flightAt))}</span>${r.flightNo ? ` <small class="faint" dir="ltr">${esc(r.flightNo)}</small>` : ''}<div class="xs muted">${tr('في المطار', 'at airport')} ${fmtTime(new Date(r.meetAt))}</div>` : r.meetAt ? `<span class="num">${fmtTime(new Date(r.meetAt))}</span>` : `<span class="xs" style="color:var(--warn)">${tr('لسه متحددش', 'Not set')}</span>` }, { key: 'seats', label: tr('الإجمالي', 'Total seats'), render: (r) => `<span class="num">${r.seats}</span>` }, { key: 'booked', label: tr('محجوز', 'Booked'), sortVal: (r) => r.si.booked, render: (r) => `<span class="num">${r.si.booked}</span>${r.si.held ? `<div class="xs" style="color:var(--warn)">+${r.si.held} ${tr('معلق', 'on hold')}</div>` : ''}` }, { key: 'remaining', label: tr('متبقي', 'Left'), sortVal: (r) => r.si.remaining, render: (r) => `<b class="num" style="color:${r.si.remaining <= 3 ? 'var(--bad)' : 'var(--teal-700)'}">${r.si.remaining}</b>` }, { key: 'status', label: tr('حالة الحجز', 'Booking status'), render: (r) => badge(DSTAT, r.status === 'open' && r.si.remaining === 0 ? 'full' : r.status) },

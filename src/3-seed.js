@@ -1,7 +1,7 @@
 
 /* ---------- 3. Seed data (Egyptian demo content) ---------- */
 const DB_KEY = 'rehlati_db_v1';
-const DB_VERSION = 6;
+const DB_VERSION = 7;
 
 function seedDB() {
   const R = rng(42);
@@ -159,7 +159,7 @@ function seedDB() {
       itinerary: it([['يوم كامل', 'Full day', 'التحرك ٦ صباحًا والعودة ٨ مساءً.', 'Leave 6 am, back by 8 pm.']]),
       accommodation: P('بدون مبيت', 'No overnight'), transport: P('أتوبيس مكيف', 'Air‑conditioned coach'),
       included: [P('النقل', 'Transport'), P('دخول الشاطئ', 'Beach entry'), P('غداء', 'Lunch')], excluded: [P('المشروبات', 'Drinks')],
-      img: ['art:coast:2', 'art:coast:0'], basePrice: 1250, seats: 45, popular: 40, status: 'pending' }
+      img: ['art:coast:2', 'art:coast:0'], basePrice: 1250, seats: 45, popular: 40 }
   ].map((t, i) => ({ ...t, policy: STD_POLICY, status: t.status || 'active', createdAt: T(-160 + i * 11), images: t.img }));
   trips.forEach((t) => delete t.img);
 
@@ -310,12 +310,12 @@ function seedDB() {
   N('admin', P('طلب تسجيل شركة', 'Company application'), P('مرسى للسياحة أرسلت طلب انضمام ومستنداتها.', 'Marsa Tourism submitted an application with documents.'), '#/admin/companies', T(-2));
   N('admin', P('طلب تسجيل شركة', 'Company application'), P('واحة الأحلام للسفر أرسلت طلب انضمام.', 'Dream Oasis Travel submitted an application.'), '#/admin/companies', T(-1));
   N('admin', P('طلبات استرداد', 'Refund requests'), P('يوجد طلبان استرداد في انتظار المراجعة.', 'Two refund requests are waiting for review.'), '#/admin/bookings', T(0, 9));
-  N('admin', P('رحلة تنتظر الاعتماد', 'Trip awaiting approval'), P('أفق للرحلات أضافت رحلة "يوم في العين السخنة".', 'Ofoq Trips added “A day in Ain Sokhna”.'), '#/admin/trips', T(-1, 16));
+  N('admin', P('رحلة جديدة اتنشرت', 'New trip published'), P('أفق للرحلات نشرت رحلة "يوم في العين السخنة".', 'Ofoq Trips published “A day in Ain Sokhna”.'), '#/admin/trips', T(-1, 16));
   N('admin', P('شكوى عميل', 'Customer complaint'), P('شكوى على حجز العلمين: الشقة لا تطابق الوصف.', 'Complaint on an Alamein booking: apartment didn’t match.'), '#/admin/bookings', T(-3));
 
   const activity = [
     { at: T(0, 9), text: P('طلب استرداد جديد من يوسف مجدي', 'New refund request from Youssef Magdy') },
-    { at: T(-1, 16), text: P('أفق للرحلات أضافت رحلة جديدة للمراجعة', 'Ofoq Trips submitted a new trip') },
+    { at: T(-1, 16), text: P('أفق للرحلات نشرت رحلة جديدة', 'Ofoq Trips published a new trip') },
     { at: T(-1, 11), text: P('واحة الأحلام للسفر سجلت كشركة جديدة', 'Dream Oasis Travel registered') },
     { at: T(-2, 15), text: P('مرسى للسياحة سجلت كشركة جديدة', 'Marsa Tourism registered') },
     { at: T(-3, 12), text: P('شكوى مفتوحة على حجز في العلمين', 'Complaint opened on an Alamein booking') }

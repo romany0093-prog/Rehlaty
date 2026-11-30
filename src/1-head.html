@@ -951,6 +951,15 @@ body.ofc-away .ofc{opacity:0;transform:translateY(40px) scale(.96);pointer-event
   body.print-ticket .dash,body.print-ticket .main,body.print-ticket .content{display:block!important;padding:0!important}
   @page{size:A4;margin:10mm}
 }
+
+/* travel dates inside the trip form */
+.dep-rows{display:grid;gap:12px}
+.dep-row{border:1px solid var(--line);border-radius:16px;padding:12px 14px;background:#FCFBF8}
+.dep-row-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}.dep-row-h b{color:var(--navy)}
+.dep-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 12px}
+.dep-existing{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}.dep-existing .lbl{margin:0}
+#dates-err{display:block;margin-top:8px}
+@media(max-width:900px){.dep-grid{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body>

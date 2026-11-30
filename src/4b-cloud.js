@@ -88,6 +88,9 @@ async function pushDiff(before, after) {
     old.forEach((o, id) => { if (!nw.has(id)) del.push(id); });
     jobs.push({ k, m, ins, upd, del });
   }
+  // notifications and the activity log can only be written by the server (or the admin): the server's own
+  // triggers/functions send them for company and customer actions, so a non-admin's copies are dropped here
+  if (role() !== 'admin') jobs.forEach((j) => { if (j.k === 'notifications' || j.k === 'activity') j.ins = []; });
   for (const j of jobs) {
     if (j.ins.length) { const { error } = await sb.from(j.m.t).insert(j.ins.map((o) => toRow(j.m, o))); if (error) throw error; }
     for (const o of j.upd) { const r = toRow(j.m, o); delete r.id; const { error } = await sb.from(j.m.t).update(r).eq('id', o.id); if (error) throw error; }
