@@ -22,6 +22,7 @@ const ROUTES = [
   ['/me', () => viewMe(), 'customer'],
   ['/me/bookings', () => viewMyBookings(), 'customer'],
   ['/me/booking/:ref', (p) => viewMyBooking(p.ref), 'customer'],
+  ['/verify/:code', (p) => viewVerify(p.code)],
   ['/me/payments', () => viewMyPayments(), 'customer'],
   ['/me/cancellations', () => viewMyCancellations(), 'customer'],
   ['/me/favorites', () => viewMyFavorites(), 'customer'],
@@ -98,7 +99,7 @@ async function boot() {
     catch (e) { console.error(e); if (!navigator.onLine) return bootScreen(`<h2 style="font-size:20px">${tr('مفيش اتصال بالإنترنت', 'You’re offline')}</h2><p class="muted">${tr('UTravel محتاج إنترنت علشان يعرض الرحلات المتاحة والأسعار الحالية. اتصل بالإنترنت وحاول تاني.', 'UTravel needs a connection to show current trips and prices. Connect and try again.')}</p><button class="btn btn-primary" onclick="location.reload()">${tr('حاول تاني', 'Try again')}</button>`); return bootScreen(`<h2 style="font-size:20px">${tr('السيرفر مش بيرد دلوقتي', 'The server isn’t responding')}</h2><p class="muted">${esc(cloudMsg(e))}</p><div class="row"><button class="btn btn-primary" onclick="location.reload()">${tr('حاول تاني', 'Try again')}</button><a class="btn btn-ghost" href="?demo=1">${tr('افتح العرض التجريبي', 'Open the offline demo')}</a></div>`); }
     if (RECOVERY_IN_URL && AUTH_UID) { RESET.recovering = AUTH_UID; history.replaceState(null, '', location.pathname + location.search + '#/reset-password'); }
     else if (RECOVERY_ERROR_IN_URL) history.replaceState(null, '', location.pathname + location.search + '#/forgot?expired=1');
-  } else { initDB(); if (SESSION && !me()) setSession(null); }
+  } else { initDB(); if (SESSION && !me()) setSession(null); try { tx((d) => runLocalReminders(d)); } catch (e) { console.warn(e); } }
   render();
 }
 boot();

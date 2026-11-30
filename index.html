@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: file:; connect-src 'self' https://soysfbirinxmkivenvnp.supabase.co wss://soysfbirinxmkivenvnp.supabase.co https://cdn.jsdelivr.net https://fonts.googleapis.com https://fonts.gstatic.com; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src https://fonts.gstatic.com; img-src 'self' data: blob: file: https://tile.openstreetmap.org https://*.tile.openstreetmap.org; connect-src 'self' https://soysfbirinxmkivenvnp.supabase.co wss://soysfbirinxmkivenvnp.supabase.co https://cdn.jsdelivr.net https://fonts.googleapis.com https://fonts.gstatic.com; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>UTravel | Your Choice. Your Journey. – احجز رحلتك في مصر</title>
@@ -897,6 +897,60 @@ body.ofc-on .toasts{bottom:calc(20px + env(safe-area-inset-bottom))}
 @media(min-width:901px) and (max-width:1199px){body.ofc-top .hero h1{max-width:calc(100% - 300px)}body.ofc-top .ofc{width:280px}body.ofc-top .ofc-h b{font-size:14px}body.ofc-top .ofc-go{flex-wrap:wrap}body.ofc-top .ofc-track{height:140px}}
 body.ofc-away .ofc{opacity:0;transform:translateY(40px) scale(.96);pointer-events:none}
 @media(max-width:640px){.ofc-track{height:170px}.ofc-slide img{width:88px;height:104px}.ofc-big{width:88px;height:88px;font-size:26px}}
+
+/* ===== maps, meeting point, child prices, reminders, ticket verification (Nov 2026) ===== */
+.map-wrap{display:grid;gap:8px}
+.map-box{position:relative;border-radius:16px;overflow:hidden;background:linear-gradient(135deg,#E8EEF3,#F4EFE4);border:1px solid var(--line);z-index:0}
+.map-box .map-msg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:8px;padding:16px;text-align:center;color:var(--muted);font-size:13.5px;direction:rtl}
+[dir=ltr] .map-box .map-msg{direction:ltr}
+.map-box .map-msg svg{width:20px;height:20px;flex:none;color:var(--teal-700)}
+.map-actions{gap:8px}
+.map-stops{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.map-stops li{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line-2);border-radius:12px;padding:8px 12px}
+.map-stops b{color:var(--navy);font-size:14px}.map-stops small{display:block;color:var(--muted);font-size:12px}
+.ms-n{width:26px;height:26px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-size:12.5px;font-weight:700;flex:none}
+.map-stops li:first-child .ms-n{background:var(--sand);color:var(--navy-950)}
+.map-pin{background:none;border:0}
+.map-pin span{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;position:relative;background:#1E3F5B;color:#fff;font:700 13px/1 system-ui;box-shadow:0 3px 10px rgba(20,31,42,.35);border:2px solid #fff}
+.map-pin span::after{content:"";position:absolute;bottom:-8px;left:50%;margin-left:-5px;border:5px solid transparent;border-top:6px solid #fff}
+.map-pin.first span{background:#C8A96E;color:#14212D}
+.leaflet-container{font-family:var(--f-body,inherit)}
+.meet-card{display:flex;gap:12px;align-items:flex-start;background:var(--teal-50);border:1px solid #D8E5EF;border-radius:16px;padding:12px 14px;margin-bottom:12px}
+.meet-card>svg{width:22px;height:22px;color:var(--teal-700);flex:none;margin-top:2px}
+.meet-card b{color:var(--navy)}
+.itin-place{display:inline-flex;align-items:center;gap:4px;margin-top:6px;font-size:12.5px;color:var(--teal-700);font-weight:600}
+.itin-place svg{width:14px;height:14px}
+.kid-prices{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
+.kid-prices div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.kid-prices small{display:block;color:var(--muted);font-size:12px}.kid-prices b{color:var(--navy);font-size:16px}
+.rep-place{grid-column:1/-1;display:grid;grid-template-columns:auto 1fr 1fr;gap:8px;align-items:center;margin-top:-2px}
+.rep-place>svg{width:16px;height:16px;color:var(--teal-700)}
+.bands{display:grid;gap:8px}
+.band-row{display:grid;grid-template-columns:auto 90px auto 90px auto 130px auto;gap:8px;align-items:center}
+.band-row .lbl{margin:0;font-size:12.5px}
+#bands-err{display:block;margin-top:6px}
+.trip-remind{border-radius:20px;padding:16px 18px;background:linear-gradient(120deg,#FFF6E4,#fff 70%);border:1.5px solid var(--sand);display:grid;gap:10px;box-shadow:var(--sh-1)}
+.trip-remind.today{background:linear-gradient(120deg,#E9F4EF,#fff 70%);border-color:#2C7560}
+.tr-h{display:flex;gap:12px;align-items:center}.tr-h b{font-size:17px;color:var(--navy)}
+.tr-ic{width:40px;height:40px;border-radius:12px;background:var(--sand);color:var(--navy-950);display:grid;place-items:center;flex:none}
+.trip-remind.today .tr-ic{background:#2C7560;color:#fff}
+.tr-what{font-weight:700;color:var(--navy);margin:0}
+.vf-box{background:#fff;border:1px solid var(--line);border-radius:22px;padding:28px 24px;text-align:center;box-shadow:var(--sh-2);display:grid;gap:10px;justify-items:center}
+.vf-box h1{font-size:22px}
+.vf-ic{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;color:#fff}
+.vf-box.ok{border-color:#2C7560}.vf-box.ok .vf-ic{background:#2C7560}
+.vf-box.bad{border-color:#A8443F}.vf-box.bad .vf-ic{background:#A8443F}
+.vf-box.warn{border-color:#8F6420}.vf-box.warn .vf-ic{background:#8F6420}
+.vf-dl{text-align:start;width:100%;max-width:440px;grid-template-columns:120px 1fr}
+.tk-section{--tk-bg:var(--bg)}
+@media(max-width:640px){.rep-place{grid-template-columns:auto 1fr}.rep-place input:last-child{grid-column:2}.band-row{grid-template-columns:auto 1fr auto 1fr;}.band-row .lbl:nth-of-type(3){grid-column:1}.band-row input[name^=band_price]{grid-column:2/4}}
+@media print{
+  body.print-ticket *{visibility:hidden}
+  body.print-ticket #ticket,body.print-ticket #ticket *{visibility:visible}
+  body.print-ticket #ticket{position:absolute;inset:0 0 auto 0;width:100%}
+  body.print-ticket .dash,body.print-ticket .main,body.print-ticket .content{display:block!important;padding:0!important}
+  @page{size:A4;margin:10mm}
+}
 </style>
 </head>
 <body>
@@ -1136,7 +1190,7 @@ const safeLink = (l) => (/^#\/[A-Za-z0-9/_?=&.%,:-]{0,200}$/.test(String(l || ''
 
 /* ---------- 3. Seed data (Egyptian demo content) ---------- */
 const DB_KEY = 'rehlati_db_v1';
-const DB_VERSION = 5;
+const DB_VERSION = 6;
 
 function seedDB() {
   const R = rng(42);
@@ -1298,6 +1352,33 @@ function seedDB() {
   ].map((t, i) => ({ ...t, policy: STD_POLICY, status: t.status || 'active', createdAt: T(-160 + i * 11), images: t.img }));
   trips.forEach((t) => delete t.img);
 
+  // meeting points, flights, child prices and places on the route ---------------------
+  const TAHRIR = { name: 'ميدان التحرير – أمام المتحف المصري', address: 'وسط البلد، القاهرة', lat: 30.0478, lng: 31.2336 };
+  const ARABIA = { name: 'مول العرب – البوابة ٢', address: '٦ أكتوبر، الجيزة', lat: 29.9722, lng: 30.9437 };
+  const CAI3 = { code: 'CAI', name: 'مطار القاهرة الدولي', terminal: '3', lat: 30.1118, lng: 31.4000 };
+  const PLACES = {
+    hurghada: [['منتجع السهل حشيش', 27.0393, 33.8970], ['جزيرة الجفتون', 27.2100, 33.9500], ['مارينا الغردقة', 27.2306, 33.8459]],
+    sharm: [['خليج نعمة', 27.9126, 34.3290], ['محمية رأس محمد', 27.7333, 34.2500], ['السوق القديم', 27.8619, 34.2925]],
+    dahab: [['ممشى دهب', 28.4945, 34.5165], ['البلو هول', 28.5722, 34.5371], ['دير سانت كاترين', 28.5559, 33.9761]],
+    luxor: [['معبد الكرنك', 25.7188, 32.6573], ['وادي الملوك', 25.7402, 32.6014], ['معبد الأقصر', 25.6995, 32.6391]],
+    aswan: [['معبد فيلة', 24.0256, 32.8846], ['معبد أبو سمبل', 22.3372, 31.6258], ['قرية غرب سهيل', 24.0712, 32.8681]],
+    siwa: [['قلعة شالي', 29.2041, 25.5197], ['عين كليوباترا', 29.1960, 25.5465], ['جبل الدكرور', 29.1793, 25.5588]],
+    whitedesert: [['الواحات البحرية', 28.3523, 28.8667], ['الصحراء السوداء', 28.1700, 28.6400], ['الصحراء البيضاء', 27.3256, 28.1663]],
+    fayoum: [['قرية تونس', 29.4209, 30.4380], ['وادي الريان', 29.1872, 30.4097], ['وادي الحيتان', 29.2706, 30.0436]],
+    northcoast: [['العلمين الجديدة', 30.8310, 28.9550], ['متحف العلمين الحربي', 30.8364, 28.9437]],
+    marsaalam: [['مرسى علم', 25.0676, 34.8790], ['شعاب صمداي', 24.9878, 35.0010], ['أبو دباب', 25.3530, 34.7380]],
+    cairo: [['أهرامات الجيزة', 29.9792, 31.1342], ['المتحف المصري الكبير', 29.9946, 31.1184], ['خان الخليلي', 30.0477, 31.2623]],
+    sokhna: [['العين السخنة', 29.6000, 32.3333]]
+  };
+  const FLY = { sharm: 1, luxor: 1, aswan: 1, marsaalam: 1 };
+  trips.forEach((t, i) => {
+    t.meet = FLY[t.destId] ? { mode: 'flight', airport: { ...CAI3 } } : { mode: 'bus', point: { ...(i % 3 === 2 ? ARABIA : TAHRIR) } };
+    const pl = PLACES[t.destId] || [];
+    t.itinerary.forEach((d, k) => { if (k < pl.length) d.place = { name: pl[k][0], lat: pl[k][1], lng: pl[k][2] }; });
+    t.childBands = [{ from: 0, to: 1, price: 0 }, { from: 2, to: 5, price: Math.round(t.basePrice * 0.5 / 50) * 50 }, { from: 6, to: 11, price: Math.round(t.basePrice * 0.75 / 50) * 50 }];
+    t.ticketNotes = P('ممنوع اصطحاب الحيوانات الأليفة. الشنطة الكبيرة واحدة لكل فرد. المشرف بيتواصل معاك قبل السفر بيوم.', 'No pets. One large bag per person. Your host will call you the day before.');
+  });
+
   // departures ----------------------------------------------------------
   const departures = [];
   const futureOffsets = [7, 14, 21, 35, 49, 63, 84, 105];
@@ -1314,6 +1395,12 @@ function seedDB() {
       const peak = start.getMonth() === 11 && start.getDate() > 20 || start.getMonth() === 0 && start.getDate() < 5;
       departures.push({ id: `d_${t.id}_${k}`, tripId: t.id, start: iso(start), end: iso(addDays(start, t.days - 1)), price: Math.round(t.basePrice * (peak ? 1.18 : 0.96 + R() * 0.1) / 50) * 50, seats: t.seats, status: 'open' });
     }
+  });
+
+  departures.forEach((d, k) => {
+    const t = trips.find((x) => x.id === d.tripId);
+    if (t.meet.mode === 'flight') { d.flightAt = d.start + 'T09:30'; d.meetAt = d.start + 'T06:30'; d.flightNo = 'MS ' + (101 + (k % 80)); }
+    else d.meetAt = d.start + (t.days === 1 ? 'T06:30' : 'T07:00');
   });
 
   // bookings ----------------------------------------------------------
@@ -1462,6 +1549,7 @@ function seedDB() {
     { id: 'of2', requestId: 'rq1', companyId: 'c1', status: 'sent', createdAt: tISO(-6), updatedAt: tISO(-6), title: 'دهب وسانت كاترين', destId: 'dahab', catId: 'adventure', start: dISO(31), end: dISO(34), price: 6800, total: 20400, validUntil: dISO(7), stayLevel: '5', stay: 'منتجع ٥ نجوم', transportType: 'flight', transport: 'طيران لشرم ثم ليموزين', program: prog([['الوصول', 'استقبال في المطار'], ['البلو هول', 'سنوركل'], ['سانت كاترين', 'صعود الجبل وقت الشروق'], ['العودة', '']]), included: [{ ar: 'تذاكر الطيران', en: '' }, { ar: 'إقامة كاملة', en: '' }], excluded: [{ ar: 'رسوم المحمية', en: '' }], notes: '', tripId: null, departureId: null }
   ];
   const requestMessages = [{ id: 'm1', requestId: 'rq1', companyId: 'c2', sender: 'company', text: 'أهلًا! هل تفضلوا غرفة واحدة عائلية ولا غرفتين متصلتين؟', createdAt: tISO(-19) }];
+  bookings.forEach((b) => { if (!b.ticketToken) b.ticketToken = Array.from({ length: 18 }, () => '0123456789abcdef'[Math.floor(R() * 16)]).join(''); });
   return { version: DB_VERSION, seededAt: now.toISOString(), settings, users, companies, destinations, categories, trips, departures, bookings, payments, refunds, reviews, notifications, settlements, disputes, activity, tripRequests, requestOffers, requestMessages };
 }
 
@@ -1482,6 +1570,22 @@ function writeDB(d) {
   catch (e) { const err = new Error('STORAGE_FULL'); err.code = 'STORAGE_FULL'; throw err; }
 }
 function initDB() { db = readDB(); if (!db) { db = seedDB(); try { writeDB(db); } catch (e) { MEMORY_ONLY = true; } } sweep(); }
+/** Demo mode only (the real platform runs public.send_trip_reminders() every hour): same rules —
+    the day before from 18:00, and on the day by 07:00 (or 2 h before the meeting if that's earlier). */
+function runLocalReminders(d) {
+  const now = new Date(), today = iso(now), tomorrow = iso(addDays(now, 1)); let n = 0;
+  d.bookings.filter((b) => b.status === 'confirmed').forEach((b) => {
+    const dep = byId(d.departures, b.departureId), t = dep && byId(d.trips, dep.tripId); if (!dep || !t) return;
+    const mi = meetInfo(t, dep), where = mi.mode === 'flight' ? [mi.airport && mi.airport.name, mi.airport && mi.airport.terminal ? tr('صالة ', 'Terminal ') + mi.airport.terminal : ''].filter(Boolean).join(' – ') : (mi.point && mi.point.name) || '';
+    const body = mi.mode === 'flight' && mi.flightAt ? { ar: `طيارتك ${mi.flightNo ? mi.flightNo + ' ' : ''}الساعة ${fmtTime(mi.flightAt)} من ${where}. لازم توصل المطار قبل الساعة ${fmtTime(mi.meetAt)}.`, en: `Your flight ${mi.flightNo ? mi.flightNo + ' ' : ''}leaves at ${fmtTime(mi.flightAt)}. Be at the airport by ${fmtTime(mi.meetAt)}.` }
+      : mi.meetAt ? { ar: `التجمع الساعة ${fmtTime(mi.meetAt)}${where ? ' في ' + where : ''}. اوصل قبلها بربع ساعة ومعاك التذكرة.`, en: `Meeting at ${fmtTime(mi.meetAt)}${where ? ' – ' + where : ''}. Arrive 15 minutes early with your ticket.` }
+      : { ar: 'افتح الحجز علشان تشوف تفاصيل التجمع والتذكرة.', en: 'Open your booking for the meeting details and ticket.' };
+    const seven = new Date(today + 'T07:00'), early = mi.meetAt ? new Date(mi.meetAt.getTime() - 2 * 36e5) : seven;
+    if (dep.start === tomorrow && now.getHours() >= 18 && !b.rem1) { notify(d, b.customerId, { ar: 'تذكير: رحلتك بكرة – ' + t.title.ar, en: 'Reminder: your trip is tomorrow' }, body, '#/me/booking/' + b.ref); b.rem1 = true; n++; }
+    else if (dep.start === today && !b.rem0 && now >= (early < seven ? early : seven)) { notify(d, b.customerId, { ar: 'النهارده رحلتك – ' + t.title.ar, en: 'Your trip is today' }, body, '#/me/booking/' + b.ref); b.rem0 = true; n++; }
+  });
+  return n;
+}
 function resetDB() { db = seedDB(); try { writeDB(db); } catch (e) { } }
 class AppError extends Error { constructor(code, msg) { super(msg || code); this.code = code; } }
 function tx(fn) {
@@ -1617,9 +1721,35 @@ function campaignState(c) { const t = iso(TODAY); return !c.active ? 'off' : t <
 const liveCampaigns = () => campaigns().filter((c) => campaignState(c) === 'live' && (compById(c.companyId) || {}).status === 'approved');
 const tripCampaign = (t) => (t ? liveCampaigns().filter((c) => c.companyId === t.companyId && (c.tripIds || []).includes(t.id)).sort((a, b) => b.percent - a.percent)[0] || null : null);
 const offerPrice = (price, camp) => (camp ? price - Math.round(price * camp.percent / 100) : price);
-/** Same rule as the server: the bigger of (seasonal offer, promo code) applies — they never stack. */
-function priceQuote(dep, count, code, trip) {
-  const subtotal = dep.price * count;
+/* ---------- child prices (same rules as the server's _traveller_price) ---------- */
+const childBands = (t) => (t && Array.isArray(t.childBands) ? t.childBands.slice().sort((a, b) => a.from - b.from) : []);
+const bandOf = (t, age) => { if (!/^\d{1,3}$/.test(String(age ?? ''))) return null; const a = +age; return childBands(t).find((b) => a >= b.from && a <= b.to) || null; };
+const travellerPrice = (t, age, adult) => { const b = bandOf(t, age); return b ? Math.min(adult, Math.max(0, +b.price)) : adult; };
+/** "من ٢ لـ ٥ سنين" / "2–5 yrs" — Arabic wording avoids the RTL reordering of "2–5"; accepts a band or "2-5" */
+const bandLabel = (b) => { if (!b) return ''; if (typeof b === 'string') { const [f, t] = b.split('-'); b = { from: f, to: t }; } b = { from: parseInt(b.from, 10) || 0, to: parseInt(b.to, 10) || 0 }; return b.from === b.to ? tr(`${b.from} سنة`, `${b.from} yrs`) : tr(`من ${b.from} لـ ${b.to} سنين`, `${b.from}–${b.to} yrs`); };
+function priceLines(trip, dep, travelers) { return (travelers || []).map((x) => { const b = bandOf(trip, x.age); return { name: x.name, age: x.age, kind: b ? 'child' : 'adult', band: b ? `${b.from}-${b.to}` : null, price: travellerPrice(trip, x.age, dep.price) }; }); }
+/** a booking's lines (old bookings: everyone at the unit price) */
+const bookingLines = (b) => (Array.isArray(b.lines) && b.lines.length ? b.lines : (b.travelers || []).map((x) => ({ name: x.name, age: x.age, kind: 'adult', band: null, price: b.unitPrice })));
+
+/* ---------- meeting point / flight for a departure ---------- */
+const hasLL = (p) => !!p && p.lat !== '' && p.lat != null && p.lng != null && p.lng !== '' && isFinite(+p.lat) && isFinite(+p.lng);
+function meetInfo(t, dep) {
+  const m = (t && t.meet) || {}, mode = m.mode || 'bus';
+  const at = (s) => { const x = s ? new Date(s) : null; return x && !isNaN(x) ? x : null; };
+  return { mode, point: mode === 'bus' ? m.point || null : null, airport: mode === 'flight' ? m.airport || null : null,
+    meetAt: at(dep && dep.meetAt), flightAt: at(dep && dep.flightAt), flightNo: (dep && dep.flightNo) || '',
+    place: mode === 'flight' ? m.airport : m.point };
+}
+const fmtTime = (d) => (d && !isNaN(d) ? new Intl.DateTimeFormat(locale(), { hour: 'numeric', minute: '2-digit' }).format(d) : '');
+const ticketCode = (b) => (b.ticketToken ? `${b.ref}.${b.ticketToken}` : b.ref);
+const ticketUrl = (b) => location.href.split('#')[0].split('?')[0] + (DEMO_QS() ? '?demo=1' : '') + '#/verify/' + ticketCode(b);
+function DEMO_QS() { return /[?&]demo=1\b/.test(location.search); }
+
+/** Same rule as the server: the bigger of (seasonal offer, promo code) applies — they never stack.
+    With travellers, children are priced by the trip's age bands. */
+function priceQuote(dep, count, code, trip, travelers) {
+  const lines = travelers && travelers.length ? priceLines(trip, dep, travelers) : null;
+  const subtotal = lines ? lines.reduce((s, x) => s + x.price, 0) : dep.price * count;
   let codeDisc = 0, codeOffer = null;
   if (code) {
     codeOffer = (db.settings.offers || []).find((o) => o.active && o.code.toUpperCase() === String(code).trim().toUpperCase() && o.until >= iso(TODAY) && (!o.dests.length || o.dests.includes(trip.destId))) || null;
@@ -1628,7 +1758,7 @@ function priceQuote(dep, count, code, trip) {
   const camp = tripCampaign(trip), campDisc = camp ? Math.round(subtotal * camp.percent / 100) : 0;
   const useCamp = campDisc > 0 && campDisc >= codeDisc;
   const discount = useCamp ? campDisc : codeDisc;
-  return { subtotal, discount, total: subtotal - discount, offer: useCamp ? null : codeOffer, codeOffer, campaign: useCamp ? camp : null, promo: useCamp ? camp.title.ar : (codeOffer ? codeOffer.code : '') };
+  return { subtotal, discount, total: subtotal - discount, lines, offer: useCamp ? null : codeOffer, codeOffer, campaign: useCamp ? camp : null, promo: useCamp ? camp.title.ar : (codeOffer ? codeOffer.code : '') };
 }
 /* ---------- company ranking: UTravel's own rating (set by the admin) first, then customer reviews ---------- */
 function rankedCompanies() {
@@ -1651,9 +1781,9 @@ function createBooking({ depId, travelers, code }) {
     if (dup) throw new AppError('DUPLICATE', tr(`لديك حجز على نفس الموعد بالفعل (${dup.ref}).`, `You already have a booking on this date (${dup.ref}).`), dup);
     const si = seatInfo(dep, d);
     if (si.remaining < n) throw new AppError('NO_SEATS', si.remaining ? tr(`المتاح الآن ${si.remaining} مقاعد فقط.`, `Only ${si.remaining} seats are left.`) : tr('اكتملت المقاعد في هذا الموعد.', 'This date is fully booked.'));
-    const q = priceQuote(dep, n, code, trip);
+    const q = priceQuote(dep, n, code, trip, travelers);
     const rate = comp.commission != null && comp.commission !== '' ? +comp.commission : +d.settings.commission;
-    const b = { id: uid('b'), ref: 'RH-' + dep.start.slice(2, 4) + dep.start.slice(5, 7) + '-' + (1000 + d.bookings.length + Math.floor(Math.random() * 900)), customerId: u.id, companyId: trip.companyId, tripId: trip.id, departureId: dep.id, count: n, travelers, unitPrice: dep.price, subtotal: q.subtotal, discount: q.discount, promo: q.promo, campaignId: q.campaign ? q.campaign.id : null, total: q.total, commissionRate: rate, commission: Math.round(q.total * rate / 100), status: 'pending_payment', paymentStatus: 'pending', requestId: priv ? trip.requestId : undefined, createdAt: new Date().toISOString(), holdUntil: new Date(Date.now() + d.settings.holdMinutes * 6e4).toISOString() };
+    const b = { id: uid('b'), ref: 'RH-' + dep.start.slice(2, 4) + dep.start.slice(5, 7) + '-' + (1000 + d.bookings.length + Math.floor(Math.random() * 900)), customerId: u.id, companyId: trip.companyId, tripId: trip.id, departureId: dep.id, count: n, travelers, lines: q.lines, ticketToken: Array.from(crypto.getRandomValues(new Uint8Array(9)), (x) => x.toString(16).padStart(2, '0')).join(''), unitPrice: dep.price, subtotal: q.subtotal, discount: q.discount, promo: q.promo, campaignId: q.campaign ? q.campaign.id : null, total: q.total, commissionRate: rate, commission: Math.round(q.total * rate / 100), status: 'pending_payment', paymentStatus: 'pending', requestId: priv ? trip.requestId : undefined, createdAt: new Date().toISOString(), holdUntil: new Date(Date.now() + d.settings.holdMinutes * 6e4).toISOString() };
     d.bookings.push(b);
     return b;
   });
@@ -1927,7 +2057,7 @@ function cloudMsg(e) {
     BAD_USERNAME: tr('اسم المستخدم من ٣ إلى ٢٤ حرف إنجليزي صغير أو أرقام أو _ .', 'Username: 3–24 lowercase letters, numbers, _ or .'), WEAK_PASSWORD: tr('كلمة المرور ٨ أحرف على الأقل.', 'Password must be at least 8 characters.'),
     SEATS_BELOW_BOOKED: tr('مينفعش تقلل المقاعد عن المحجوز.', 'Seats can’t go below seats booked.'), DATE_IN_PAST: tr('اختر تاريخًا بعد اليوم.', 'Pick a date after today.'),
     ...Object.fromEntries(Object.keys(REQ_ERR).map((k) => [k, REQ_ERR[k]()])), NOT_FOUND: tr('غير موجود أو مبقاش متاح.', 'Not found or no longer available.'),
-    PHONE_TAKEN: tr('رقم الموبايل ده مسجل بحساب تاني. سجّل الدخول بيه أو استرجع كلمة المرور.', 'This mobile number is already registered. Log in or recover your password.'),
+    BAD_CHILD_BANDS: tr('شرائح أسعار الأطفال فيها مشكلة (السن من ٠ لـ ١٧ ومن غير تداخل).', 'The child price bands are invalid (ages 0–17, no overlap).'), BAD_MEET: tr('بيانات التجمع فيها مشكلة. راجع اسم المكان والموقع.', 'The meeting details are invalid. Check the place name and location.'), BAD_PLACE: tr('موقع أحد أيام البرنامج غير صحيح.', 'One of the itinerary locations is invalid.'), AIRPORT_3H: tr('ميعاد الوصول للمطار لازم يكون قبل الطيارة بـ٣ ساعات على الأقل.', 'Airport arrival must be at least 3 hours before take-off.'), BAD_TIME: tr('الميعاد مكتوب بشكل غير صحيح.', 'The time is not valid.'), PHONE_TAKEN: tr('رقم الموبايل ده مسجل بحساب تاني. سجّل الدخول بيه أو استرجع كلمة المرور.', 'This mobile number is already registered. Log in or recover your password.'),
     LOCKED: tr('محاولات دخول كتير غلط. استنى ربع ساعة أو استرجع كلمة المرور.', 'Too many failed attempts. Wait 15 minutes or reset your password.'),
     RATE_LIMIT: tr('اتعمل حسابات كتير من نفس الشبكة. حاول تاني بعد ساعة.', 'Too many sign-ups from this network. Try again in an hour.'),
     BAD_IMAGE: tr('الصورة لازم تكون JPG أو PNG أو WebP.', 'Images must be JPG, PNG or WebP.'), BAD_ID: tr('بيانات غير صالحة.', 'Invalid data.'), BAD_COLOR: tr('لون غير صالح.', 'Invalid colour.'),
@@ -1983,6 +2113,7 @@ if (CLOUD) {
     const r = await sb.auth.updateUser({ password: newPw }); if (r.error) throw new AppError('PW', cloudMsg(r.error));
   };
   const afterRpc = async (p) => { try { return await p; } finally { await SYNCING; await loadCloud(); } };
+  verifyTicket = (code) => { const [ref, token] = String(code || '').split('.'); return rpc('verify_ticket', { p_ref: ref || '', p_token: token || '' }); };
   createBooking = ({ depId, travelers, code }) => afterRpc(rpc('create_booking', { p_dep: depId, p_travelers: travelers, p_code: code || null }).then((r) => fromRow(MAP.bookings, r)));
   payBooking = ({ bookingId, method, idemKey, details }) => afterRpc(rpc('pay_booking', { p_booking: bookingId, p_method: method, p_idem: idemKey, p_details: details || {} }).then((r) => {
     if (r.error) throw new AppError(r.error, cloudMsg(r.error));
@@ -2211,6 +2342,1387 @@ function mbWatch() {
 }
 new MutationObserver(() => { dxEnhance(); if (document.getElementById('m-book') && (!MB_IO || !document.body.contains(MB_IO._box))) { mbWatch(); if (MB_IO) MB_IO._box = document.getElementById('bw'); } })
   .observe(document.documentElement, { childList: true, subtree: true });
+
+/* ---------- 5c. QR codes (offline) ----------
+   QRCode for JavaScript – Copyright (c) 2009 Kazuhiko Arase, MIT licence (http://www.d-project.com/),
+   as vendored in the npm package "qrcode-terminal" (Apache-2.0). "QR Code" is a registered trademark of DENSO WAVE.
+   Bundled here so tickets get their QR without any outside service. qrSVG(text) returns an <svg>. */
+const QRLIB = (function () {
+  const defs = {}, cache = {};
+  const req = (p) => { const k = p.replace('./', '').replace('.js', ''); if (!cache[k]) { const module = { exports: {} }; defs[k](module, req); cache[k] = module.exports; } return cache[k]; };
+  defs['QRMode'] = function (module, require) {
+module.exports = {
+    MODE_NUMBER :       1 << 0,
+    MODE_ALPHA_NUM :    1 << 1,
+    MODE_8BIT_BYTE :    1 << 2,
+    MODE_KANJI :        1 << 3
+};
+
+  };
+  defs['QRErrorCorrectLevel'] = function (module, require) {
+module.exports = {
+	L : 1,
+	M : 0,
+	Q : 3,
+	H : 2
+};
+
+
+  };
+  defs['QRMaskPattern'] = function (module, require) {
+module.exports = {
+	PATTERN000 : 0,
+	PATTERN001 : 1,
+	PATTERN010 : 2,
+	PATTERN011 : 3,
+	PATTERN100 : 4,
+	PATTERN101 : 5,
+	PATTERN110 : 6,
+	PATTERN111 : 7
+};
+
+  };
+  defs['QRMath'] = function (module, require) {
+var QRMath = {
+
+	glog : function(n) {
+	
+		if (n < 1) {
+			throw new Error("glog(" + n + ")");
+		}
+		
+		return QRMath.LOG_TABLE[n];
+	},
+	
+	gexp : function(n) {
+	
+		while (n < 0) {
+			n += 255;
+		}
+	
+		while (n >= 256) {
+			n -= 255;
+		}
+	
+		return QRMath.EXP_TABLE[n];
+	},
+	
+	EXP_TABLE : new Array(256),
+	
+	LOG_TABLE : new Array(256)
+
+};
+	
+for (var i = 0; i < 8; i++) {
+	QRMath.EXP_TABLE[i] = 1 << i;
+}
+for (var i = 8; i < 256; i++) {
+	QRMath.EXP_TABLE[i] = QRMath.EXP_TABLE[i - 4]
+		^ QRMath.EXP_TABLE[i - 5]
+		^ QRMath.EXP_TABLE[i - 6]
+		^ QRMath.EXP_TABLE[i - 8];
+}
+for (var i = 0; i < 255; i++) {
+	QRMath.LOG_TABLE[QRMath.EXP_TABLE[i] ] = i;
+}
+
+module.exports = QRMath;
+
+  };
+  defs['QRPolynomial'] = function (module, require) {
+var QRMath = require('./QRMath');
+
+function QRPolynomial(num, shift) {
+	if (num.length === undefined) {
+		throw new Error(num.length + "/" + shift);
+	}
+
+	var offset = 0;
+
+	while (offset < num.length && num[offset] === 0) {
+		offset++;
+	}
+
+	this.num = new Array(num.length - offset + shift);
+	for (var i = 0; i < num.length - offset; i++) {
+		this.num[i] = num[i + offset];
+	}
+}
+
+QRPolynomial.prototype = {
+
+	get : function(index) {
+		return this.num[index];
+	},
+	
+	getLength : function() {
+		return this.num.length;
+	},
+	
+	multiply : function(e) {
+	
+		var num = new Array(this.getLength() + e.getLength() - 1);
+	
+		for (var i = 0; i < this.getLength(); i++) {
+			for (var j = 0; j < e.getLength(); j++) {
+				num[i + j] ^= QRMath.gexp(QRMath.glog(this.get(i) ) + QRMath.glog(e.get(j) ) );
+			}
+		}
+	
+		return new QRPolynomial(num, 0);
+	},
+	
+	mod : function(e) {
+	
+		if (this.getLength() - e.getLength() < 0) {
+			return this;
+		}
+	
+		var ratio = QRMath.glog(this.get(0) ) - QRMath.glog(e.get(0) );
+	
+		var num = new Array(this.getLength() );
+		
+		for (var i = 0; i < this.getLength(); i++) {
+			num[i] = this.get(i);
+		}
+		
+		for (var x = 0; x < e.getLength(); x++) {
+			num[x] ^= QRMath.gexp(QRMath.glog(e.get(x) ) + ratio);
+		}
+	
+		// recursive call
+		return new QRPolynomial(num, 0).mod(e);
+	}
+};
+
+module.exports = QRPolynomial;
+
+  };
+  defs['QR8bitByte'] = function (module, require) {
+var QRMode = require('./QRMode');
+
+function QR8bitByte(data) {
+	this.mode = QRMode.MODE_8BIT_BYTE;
+	this.data = data;
+}
+
+QR8bitByte.prototype = {
+
+	getLength : function() {
+		return this.data.length;
+	},
+	
+	write : function(buffer) {
+		for (var i = 0; i < this.data.length; i++) {
+			// not JIS ...
+			buffer.put(this.data.charCodeAt(i), 8);
+		}
+	}
+};
+
+module.exports = QR8bitByte;
+
+  };
+  defs['QRBitBuffer'] = function (module, require) {
+function QRBitBuffer() {
+	this.buffer = [];
+	this.length = 0;
+}
+
+QRBitBuffer.prototype = {
+
+	get : function(index) {
+		var bufIndex = Math.floor(index / 8);
+		return ( (this.buffer[bufIndex] >>> (7 - index % 8) ) & 1) == 1;
+	},
+	
+	put : function(num, length) {
+		for (var i = 0; i < length; i++) {
+			this.putBit( ( (num >>> (length - i - 1) ) & 1) == 1);
+		}
+	},
+	
+	getLengthInBits : function() {
+		return this.length;
+	},
+	
+	putBit : function(bit) {
+	
+		var bufIndex = Math.floor(this.length / 8);
+		if (this.buffer.length <= bufIndex) {
+			this.buffer.push(0);
+		}
+	
+		if (bit) {
+			this.buffer[bufIndex] |= (0x80 >>> (this.length % 8) );
+		}
+	
+		this.length++;
+	}
+};
+
+module.exports = QRBitBuffer;
+
+  };
+  defs['QRRSBlock'] = function (module, require) {
+var QRErrorCorrectLevel = require('./QRErrorCorrectLevel');
+
+function QRRSBlock(totalCount, dataCount) {
+	this.totalCount = totalCount;
+	this.dataCount  = dataCount;
+}
+
+QRRSBlock.RS_BLOCK_TABLE = [
+
+	// L
+	// M
+	// Q
+	// H
+
+	// 1
+	[1, 26, 19],
+	[1, 26, 16],
+	[1, 26, 13],
+	[1, 26, 9],
+	
+	// 2
+	[1, 44, 34],
+	[1, 44, 28],
+	[1, 44, 22],
+	[1, 44, 16],
+
+	// 3
+	[1, 70, 55],
+	[1, 70, 44],
+	[2, 35, 17],
+	[2, 35, 13],
+
+	// 4		
+	[1, 100, 80],
+	[2, 50, 32],
+	[2, 50, 24],
+	[4, 25, 9],
+	
+	// 5
+	[1, 134, 108],
+	[2, 67, 43],
+	[2, 33, 15, 2, 34, 16],
+	[2, 33, 11, 2, 34, 12],
+	
+	// 6
+	[2, 86, 68],
+	[4, 43, 27],
+	[4, 43, 19],
+	[4, 43, 15],
+	
+	// 7		
+	[2, 98, 78],
+	[4, 49, 31],
+	[2, 32, 14, 4, 33, 15],
+	[4, 39, 13, 1, 40, 14],
+	
+	// 8
+	[2, 121, 97],
+	[2, 60, 38, 2, 61, 39],
+	[4, 40, 18, 2, 41, 19],
+	[4, 40, 14, 2, 41, 15],
+	
+	// 9
+	[2, 146, 116],
+	[3, 58, 36, 2, 59, 37],
+	[4, 36, 16, 4, 37, 17],
+	[4, 36, 12, 4, 37, 13],
+	
+	// 10		
+	[2, 86, 68, 2, 87, 69],
+	[4, 69, 43, 1, 70, 44],
+	[6, 43, 19, 2, 44, 20],
+	[6, 43, 15, 2, 44, 16],
+
+	// 11
+	[4, 101, 81],
+	[1, 80, 50, 4, 81, 51],
+	[4, 50, 22, 4, 51, 23],
+	[3, 36, 12, 8, 37, 13],
+
+	// 12
+	[2, 116, 92, 2, 117, 93],
+	[6, 58, 36, 2, 59, 37],
+	[4, 46, 20, 6, 47, 21],
+	[7, 42, 14, 4, 43, 15],
+
+	// 13
+	[4, 133, 107],
+	[8, 59, 37, 1, 60, 38],
+	[8, 44, 20, 4, 45, 21],
+	[12, 33, 11, 4, 34, 12],
+
+	// 14
+	[3, 145, 115, 1, 146, 116],
+	[4, 64, 40, 5, 65, 41],
+	[11, 36, 16, 5, 37, 17],
+	[11, 36, 12, 5, 37, 13],
+
+	// 15
+	[5, 109, 87, 1, 110, 88],
+	[5, 65, 41, 5, 66, 42],
+	[5, 54, 24, 7, 55, 25],
+	[11, 36, 12],
+
+	// 16
+	[5, 122, 98, 1, 123, 99],
+	[7, 73, 45, 3, 74, 46],
+	[15, 43, 19, 2, 44, 20],
+	[3, 45, 15, 13, 46, 16],
+
+	// 17
+	[1, 135, 107, 5, 136, 108],
+	[10, 74, 46, 1, 75, 47],
+	[1, 50, 22, 15, 51, 23],
+	[2, 42, 14, 17, 43, 15],
+
+	// 18
+	[5, 150, 120, 1, 151, 121],
+	[9, 69, 43, 4, 70, 44],
+	[17, 50, 22, 1, 51, 23],
+	[2, 42, 14, 19, 43, 15],
+
+	// 19
+	[3, 141, 113, 4, 142, 114],
+	[3, 70, 44, 11, 71, 45],
+	[17, 47, 21, 4, 48, 22],
+	[9, 39, 13, 16, 40, 14],
+
+	// 20
+	[3, 135, 107, 5, 136, 108],
+	[3, 67, 41, 13, 68, 42],
+	[15, 54, 24, 5, 55, 25],
+	[15, 43, 15, 10, 44, 16],
+
+	// 21
+	[4, 144, 116, 4, 145, 117],
+	[17, 68, 42],
+	[17, 50, 22, 6, 51, 23],
+	[19, 46, 16, 6, 47, 17],
+
+	// 22
+	[2, 139, 111, 7, 140, 112],
+	[17, 74, 46],
+	[7, 54, 24, 16, 55, 25],
+	[34, 37, 13],
+
+	// 23
+	[4, 151, 121, 5, 152, 122],
+	[4, 75, 47, 14, 76, 48],
+	[11, 54, 24, 14, 55, 25],
+	[16, 45, 15, 14, 46, 16],
+
+	// 24
+	[6, 147, 117, 4, 148, 118],
+	[6, 73, 45, 14, 74, 46],
+	[11, 54, 24, 16, 55, 25],
+	[30, 46, 16, 2, 47, 17],
+
+	// 25
+	[8, 132, 106, 4, 133, 107],
+	[8, 75, 47, 13, 76, 48],
+	[7, 54, 24, 22, 55, 25],
+	[22, 45, 15, 13, 46, 16],
+
+	// 26
+	[10, 142, 114, 2, 143, 115],
+	[19, 74, 46, 4, 75, 47],
+	[28, 50, 22, 6, 51, 23],
+	[33, 46, 16, 4, 47, 17],
+
+	// 27
+	[8, 152, 122, 4, 153, 123],
+	[22, 73, 45, 3, 74, 46],
+	[8, 53, 23, 26, 54, 24],
+	[12, 45, 15, 28, 46, 16],
+
+	// 28
+	[3, 147, 117, 10, 148, 118],
+	[3, 73, 45, 23, 74, 46],
+	[4, 54, 24, 31, 55, 25],
+	[11, 45, 15, 31, 46, 16],
+
+	// 29
+	[7, 146, 116, 7, 147, 117],
+	[21, 73, 45, 7, 74, 46],
+	[1, 53, 23, 37, 54, 24],
+	[19, 45, 15, 26, 46, 16],
+
+	// 30
+	[5, 145, 115, 10, 146, 116],
+	[19, 75, 47, 10, 76, 48],
+	[15, 54, 24, 25, 55, 25],
+	[23, 45, 15, 25, 46, 16],
+
+	// 31
+	[13, 145, 115, 3, 146, 116],
+	[2, 74, 46, 29, 75, 47],
+	[42, 54, 24, 1, 55, 25],
+	[23, 45, 15, 28, 46, 16],
+
+	// 32
+	[17, 145, 115],
+	[10, 74, 46, 23, 75, 47],
+	[10, 54, 24, 35, 55, 25],
+	[19, 45, 15, 35, 46, 16],
+
+	// 33
+	[17, 145, 115, 1, 146, 116],
+	[14, 74, 46, 21, 75, 47],
+	[29, 54, 24, 19, 55, 25],
+	[11, 45, 15, 46, 46, 16],
+
+	// 34
+	[13, 145, 115, 6, 146, 116],
+	[14, 74, 46, 23, 75, 47],
+	[44, 54, 24, 7, 55, 25],
+	[59, 46, 16, 1, 47, 17],
+
+	// 35
+	[12, 151, 121, 7, 152, 122],
+	[12, 75, 47, 26, 76, 48],
+	[39, 54, 24, 14, 55, 25],
+	[22, 45, 15, 41, 46, 16],
+
+	// 36
+	[6, 151, 121, 14, 152, 122],
+	[6, 75, 47, 34, 76, 48],
+	[46, 54, 24, 10, 55, 25],
+	[2, 45, 15, 64, 46, 16],
+
+	// 37
+	[17, 152, 122, 4, 153, 123],
+	[29, 74, 46, 14, 75, 47],
+	[49, 54, 24, 10, 55, 25],
+	[24, 45, 15, 46, 46, 16],
+
+	// 38
+	[4, 152, 122, 18, 153, 123],
+	[13, 74, 46, 32, 75, 47],
+	[48, 54, 24, 14, 55, 25],
+	[42, 45, 15, 32, 46, 16],
+
+	// 39
+	[20, 147, 117, 4, 148, 118],
+	[40, 75, 47, 7, 76, 48],
+	[43, 54, 24, 22, 55, 25],
+	[10, 45, 15, 67, 46, 16],
+
+	// 40
+	[19, 148, 118, 6, 149, 119],
+	[18, 75, 47, 31, 76, 48],
+	[34, 54, 24, 34, 55, 25],
+	[20, 45, 15, 61, 46, 16]
+];
+
+QRRSBlock.getRSBlocks = function(typeNumber, errorCorrectLevel) {
+	
+	var rsBlock = QRRSBlock.getRsBlockTable(typeNumber, errorCorrectLevel);
+	
+	if (rsBlock === undefined) {
+		throw new Error("bad rs block @ typeNumber:" + typeNumber + "/errorCorrectLevel:" + errorCorrectLevel);
+	}
+
+	var length = rsBlock.length / 3;
+	
+	var list = [];
+	
+	for (var i = 0; i < length; i++) {
+
+		var count = rsBlock[i * 3 + 0];
+		var totalCount = rsBlock[i * 3 + 1];
+		var dataCount  = rsBlock[i * 3 + 2];
+
+		for (var j = 0; j < count; j++) {
+			list.push(new QRRSBlock(totalCount, dataCount) );	
+		}
+	}
+	
+	return list;
+};
+
+QRRSBlock.getRsBlockTable = function(typeNumber, errorCorrectLevel) {
+
+	switch(errorCorrectLevel) {
+	case QRErrorCorrectLevel.L :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 0];
+	case QRErrorCorrectLevel.M :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 1];
+	case QRErrorCorrectLevel.Q :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 2];
+	case QRErrorCorrectLevel.H :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 3];
+	default :
+		return undefined;
+	}
+};
+
+module.exports = QRRSBlock;
+
+  };
+  defs['QRUtil'] = function (module, require) {
+var QRMode = require('./QRMode');
+var QRPolynomial = require('./QRPolynomial');
+var QRMath = require('./QRMath');
+var QRMaskPattern = require('./QRMaskPattern');
+
+var QRUtil = {
+
+    PATTERN_POSITION_TABLE : [
+        [],
+        [6, 18],
+        [6, 22],
+        [6, 26],
+        [6, 30],
+        [6, 34],
+        [6, 22, 38],
+        [6, 24, 42],
+        [6, 26, 46],
+        [6, 28, 50],
+        [6, 30, 54],        
+        [6, 32, 58],
+        [6, 34, 62],
+        [6, 26, 46, 66],
+        [6, 26, 48, 70],
+        [6, 26, 50, 74],
+        [6, 30, 54, 78],
+        [6, 30, 56, 82],
+        [6, 30, 58, 86],
+        [6, 34, 62, 90],
+        [6, 28, 50, 72, 94],
+        [6, 26, 50, 74, 98],
+        [6, 30, 54, 78, 102],
+        [6, 28, 54, 80, 106],
+        [6, 32, 58, 84, 110],
+        [6, 30, 58, 86, 114],
+        [6, 34, 62, 90, 118],
+        [6, 26, 50, 74, 98, 122],
+        [6, 30, 54, 78, 102, 126],
+        [6, 26, 52, 78, 104, 130],
+        [6, 30, 56, 82, 108, 134],
+        [6, 34, 60, 86, 112, 138],
+        [6, 30, 58, 86, 114, 142],
+        [6, 34, 62, 90, 118, 146],
+        [6, 30, 54, 78, 102, 126, 150],
+        [6, 24, 50, 76, 102, 128, 154],
+        [6, 28, 54, 80, 106, 132, 158],
+        [6, 32, 58, 84, 110, 136, 162],
+        [6, 26, 54, 82, 110, 138, 166],
+        [6, 30, 58, 86, 114, 142, 170]
+    ],
+
+    G15 : (1 << 10) | (1 << 8) | (1 << 5) | (1 << 4) | (1 << 2) | (1 << 1) | (1 << 0),
+    G18 : (1 << 12) | (1 << 11) | (1 << 10) | (1 << 9) | (1 << 8) | (1 << 5) | (1 << 2) | (1 << 0),
+    G15_MASK : (1 << 14) | (1 << 12) | (1 << 10)    | (1 << 4) | (1 << 1),
+
+    getBCHTypeInfo : function(data) {
+        var d = data << 10;
+        while (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G15) >= 0) {
+            d ^= (QRUtil.G15 << (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G15) ) );    
+        }
+        return ( (data << 10) | d) ^ QRUtil.G15_MASK;
+    },
+
+    getBCHTypeNumber : function(data) {
+        var d = data << 12;
+        while (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G18) >= 0) {
+            d ^= (QRUtil.G18 << (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G18) ) );    
+        }
+        return (data << 12) | d;
+    },
+
+    getBCHDigit : function(data) {
+
+        var digit = 0;
+
+        while (data !== 0) {
+            digit++;
+            data >>>= 1;
+        }
+
+        return digit;
+    },
+
+    getPatternPosition : function(typeNumber) {
+        return QRUtil.PATTERN_POSITION_TABLE[typeNumber - 1];
+    },
+
+    getMask : function(maskPattern, i, j) {
+        
+        switch (maskPattern) {
+            
+        case QRMaskPattern.PATTERN000 : return (i + j) % 2 === 0;
+        case QRMaskPattern.PATTERN001 : return i % 2 === 0;
+        case QRMaskPattern.PATTERN010 : return j % 3 === 0;
+        case QRMaskPattern.PATTERN011 : return (i + j) % 3 === 0;
+        case QRMaskPattern.PATTERN100 : return (Math.floor(i / 2) + Math.floor(j / 3) ) % 2 === 0;
+        case QRMaskPattern.PATTERN101 : return (i * j) % 2 + (i * j) % 3 === 0;
+        case QRMaskPattern.PATTERN110 : return ( (i * j) % 2 + (i * j) % 3) % 2 === 0;
+        case QRMaskPattern.PATTERN111 : return ( (i * j) % 3 + (i + j) % 2) % 2 === 0;
+
+        default :
+            throw new Error("bad maskPattern:" + maskPattern);
+        }
+    },
+
+    getErrorCorrectPolynomial : function(errorCorrectLength) {
+
+        var a = new QRPolynomial([1], 0);
+
+        for (var i = 0; i < errorCorrectLength; i++) {
+            a = a.multiply(new QRPolynomial([1, QRMath.gexp(i)], 0) );
+        }
+
+        return a;
+    },
+
+    getLengthInBits : function(mode, type) {
+
+        if (1 <= type && type < 10) {
+
+            // 1 - 9
+
+            switch(mode) {
+            case QRMode.MODE_NUMBER     : return 10;
+            case QRMode.MODE_ALPHA_NUM  : return 9;
+            case QRMode.MODE_8BIT_BYTE  : return 8;
+            case QRMode.MODE_KANJI      : return 8;
+            default :
+                throw new Error("mode:" + mode);
+            }
+
+        } else if (type < 27) {
+
+            // 10 - 26
+
+            switch(mode) {
+            case QRMode.MODE_NUMBER     : return 12;
+            case QRMode.MODE_ALPHA_NUM  : return 11;
+            case QRMode.MODE_8BIT_BYTE  : return 16;
+            case QRMode.MODE_KANJI      : return 10;
+            default :
+                throw new Error("mode:" + mode);
+            }
+
+        } else if (type < 41) {
+
+            // 27 - 40
+
+            switch(mode) {
+            case QRMode.MODE_NUMBER     : return 14;
+            case QRMode.MODE_ALPHA_NUM  : return 13;
+            case QRMode.MODE_8BIT_BYTE  : return 16;
+            case QRMode.MODE_KANJI      : return 12;
+            default :
+                throw new Error("mode:" + mode);
+            }
+
+        } else {
+            throw new Error("type:" + type);
+        }
+    },
+
+    getLostPoint : function(qrCode) {
+        
+        var moduleCount = qrCode.getModuleCount();
+        var lostPoint = 0;
+        var row = 0; 
+        var col = 0;
+
+        
+        // LEVEL1
+        
+        for (row = 0; row < moduleCount; row++) {
+
+            for (col = 0; col < moduleCount; col++) {
+
+                var sameCount = 0;
+                var dark = qrCode.isDark(row, col);
+
+                for (var r = -1; r <= 1; r++) {
+
+                    if (row + r < 0 || moduleCount <= row + r) {
+                        continue;
+                    }
+
+                    for (var c = -1; c <= 1; c++) {
+
+                        if (col + c < 0 || moduleCount <= col + c) {
+                            continue;
+                        }
+
+                        if (r === 0 && c === 0) {
+                            continue;
+                        }
+
+                        if (dark === qrCode.isDark(row + r, col + c) ) {
+                            sameCount++;
+                        }
+                    }
+                }
+
+                if (sameCount > 5) {
+                    lostPoint += (3 + sameCount - 5);
+                }
+            }
+        }
+
+        // LEVEL2
+
+        for (row = 0; row < moduleCount - 1; row++) {
+            for (col = 0; col < moduleCount - 1; col++) {
+                var count = 0;
+                if (qrCode.isDark(row,     col    ) ) count++;
+                if (qrCode.isDark(row + 1, col    ) ) count++;
+                if (qrCode.isDark(row,     col + 1) ) count++;
+                if (qrCode.isDark(row + 1, col + 1) ) count++;
+                if (count === 0 || count === 4) {
+                    lostPoint += 3;
+                }
+            }
+        }
+
+        // LEVEL3
+
+        for (row = 0; row < moduleCount; row++) {
+            for (col = 0; col < moduleCount - 6; col++) {
+                if (qrCode.isDark(row, col) && 
+                        !qrCode.isDark(row, col + 1) && 
+                         qrCode.isDark(row, col + 2) && 
+                         qrCode.isDark(row, col + 3) && 
+                         qrCode.isDark(row, col + 4) && 
+                        !qrCode.isDark(row, col + 5) && 
+                         qrCode.isDark(row, col + 6) ) {
+                    lostPoint += 40;
+                }
+            }
+        }
+
+        for (col = 0; col < moduleCount; col++) {
+            for (row = 0; row < moduleCount - 6; row++) {
+                if (qrCode.isDark(row, col) &&
+                        !qrCode.isDark(row + 1, col) &&
+                         qrCode.isDark(row + 2, col) &&
+                         qrCode.isDark(row + 3, col) &&
+                         qrCode.isDark(row + 4, col) &&
+                        !qrCode.isDark(row + 5, col) &&
+                         qrCode.isDark(row + 6, col) ) {
+                    lostPoint += 40;
+                }
+            }
+        }
+
+        // LEVEL4
+        
+        var darkCount = 0;
+
+        for (col = 0; col < moduleCount; col++) {
+            for (row = 0; row < moduleCount; row++) {
+                if (qrCode.isDark(row, col) ) {
+                    darkCount++;
+                }
+            }
+        }
+        
+        var ratio = Math.abs(100 * darkCount / moduleCount / moduleCount - 50) / 5;
+        lostPoint += ratio * 10;
+
+        return lostPoint;       
+    }
+
+};
+
+module.exports = QRUtil;
+
+  };
+  defs['index'] = function (module, require) {
+//---------------------------------------------------------------------
+// QRCode for JavaScript
+//
+// Copyright (c) 2009 Kazuhiko Arase
+//
+// URL: http://www.d-project.com/
+//
+// Licensed under the MIT license:
+//   http://www.opensource.org/licenses/mit-license.php
+//
+// The word "QR Code" is registered trademark of 
+// DENSO WAVE INCORPORATED
+//   http://www.denso-wave.com/qrcode/faqpatent-e.html
+//
+//---------------------------------------------------------------------
+// Modified to work in node for this project (and some refactoring)
+//---------------------------------------------------------------------
+
+var QR8bitByte = require('./QR8bitByte');
+var QRUtil = require('./QRUtil');
+var QRPolynomial = require('./QRPolynomial');
+var QRRSBlock = require('./QRRSBlock');
+var QRBitBuffer = require('./QRBitBuffer');
+
+function QRCode(typeNumber, errorCorrectLevel) {
+	this.typeNumber = typeNumber;
+	this.errorCorrectLevel = errorCorrectLevel;
+	this.modules = null;
+	this.moduleCount = 0;
+	this.dataCache = null;
+	this.dataList = [];
+}
+
+QRCode.prototype = {
+	
+	addData : function(data) {
+		var newData = new QR8bitByte(data);
+		this.dataList.push(newData);
+		this.dataCache = null;
+	},
+	
+	isDark : function(row, col) {
+		if (row < 0 || this.moduleCount <= row || col < 0 || this.moduleCount <= col) {
+			throw new Error(row + "," + col);
+		}
+		return this.modules[row][col];
+	},
+
+	getModuleCount : function() {
+		return this.moduleCount;
+	},
+	
+	make : function() {
+		// Calculate automatically typeNumber if provided is < 1
+		if (this.typeNumber < 1 ){
+			var typeNumber = 1;
+			for (typeNumber = 1; typeNumber < 40; typeNumber++) {
+				var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, this.errorCorrectLevel);
+
+				var buffer = new QRBitBuffer();
+				var totalDataCount = 0;
+				for (var i = 0; i < rsBlocks.length; i++) {
+					totalDataCount += rsBlocks[i].dataCount;
+				}
+
+				for (var x = 0; x < this.dataList.length; x++) {
+					var data = this.dataList[x];
+					buffer.put(data.mode, 4);
+					buffer.put(data.getLength(), QRUtil.getLengthInBits(data.mode, typeNumber) );
+					data.write(buffer);
+				}
+				if (buffer.getLengthInBits() <= totalDataCount * 8)
+					break;
+			}
+			this.typeNumber = typeNumber;
+		}
+		this.makeImpl(false, this.getBestMaskPattern() );
+	},
+	
+	makeImpl : function(test, maskPattern) {
+		
+		this.moduleCount = this.typeNumber * 4 + 17;
+		this.modules = new Array(this.moduleCount);
+		
+		for (var row = 0; row < this.moduleCount; row++) {
+			
+			this.modules[row] = new Array(this.moduleCount);
+			
+			for (var col = 0; col < this.moduleCount; col++) {
+				this.modules[row][col] = null;//(col + row) % 3;
+			}
+		}
+	
+		this.setupPositionProbePattern(0, 0);
+		this.setupPositionProbePattern(this.moduleCount - 7, 0);
+		this.setupPositionProbePattern(0, this.moduleCount - 7);
+		this.setupPositionAdjustPattern();
+		this.setupTimingPattern();
+		this.setupTypeInfo(test, maskPattern);
+		
+		if (this.typeNumber >= 7) {
+			this.setupTypeNumber(test);
+		}
+	
+		if (this.dataCache === null) {
+			this.dataCache = QRCode.createData(this.typeNumber, this.errorCorrectLevel, this.dataList);
+		}
+	
+		this.mapData(this.dataCache, maskPattern);
+	},
+
+	setupPositionProbePattern : function(row, col)  {
+		
+		for (var r = -1; r <= 7; r++) {
+			
+			if (row + r <= -1 || this.moduleCount <= row + r) continue;
+			
+			for (var c = -1; c <= 7; c++) {
+				
+				if (col + c <= -1 || this.moduleCount <= col + c) continue;
+				
+				if ( (0 <= r && r <= 6 && (c === 0 || c === 6) ) || 
+                     (0 <= c && c <= 6 && (r === 0 || r === 6) ) || 
+                     (2 <= r && r <= 4 && 2 <= c && c <= 4) ) {
+					this.modules[row + r][col + c] = true;
+				} else {
+					this.modules[row + r][col + c] = false;
+				}
+			}		
+		}		
+	},
+	
+	getBestMaskPattern : function() {
+	
+		var minLostPoint = 0;
+		var pattern = 0;
+	
+		for (var i = 0; i < 8; i++) {
+			
+			this.makeImpl(true, i);
+	
+			var lostPoint = QRUtil.getLostPoint(this);
+	
+			if (i === 0 || minLostPoint >  lostPoint) {
+				minLostPoint = lostPoint;
+				pattern = i;
+			}
+		}
+	
+		return pattern;
+	},
+	
+	createMovieClip : function(target_mc, instance_name, depth) {
+	
+		var qr_mc = target_mc.createEmptyMovieClip(instance_name, depth);
+		var cs = 1;
+	
+		this.make();
+
+		for (var row = 0; row < this.modules.length; row++) {
+			
+			var y = row * cs;
+			
+			for (var col = 0; col < this.modules[row].length; col++) {
+	
+				var x = col * cs;
+				var dark = this.modules[row][col];
+			
+				if (dark) {
+					qr_mc.beginFill(0, 100);
+					qr_mc.moveTo(x, y);
+					qr_mc.lineTo(x + cs, y);
+					qr_mc.lineTo(x + cs, y + cs);
+					qr_mc.lineTo(x, y + cs);
+					qr_mc.endFill();
+				}
+			}
+		}
+		
+		return qr_mc;
+	},
+
+	setupTimingPattern : function() {
+		
+		for (var r = 8; r < this.moduleCount - 8; r++) {
+			if (this.modules[r][6] !== null) {
+				continue;
+			}
+			this.modules[r][6] = (r % 2 === 0);
+		}
+	
+		for (var c = 8; c < this.moduleCount - 8; c++) {
+			if (this.modules[6][c] !== null) {
+				continue;
+			}
+			this.modules[6][c] = (c % 2 === 0);
+		}
+	},
+	
+	setupPositionAdjustPattern : function() {
+	
+		var pos = QRUtil.getPatternPosition(this.typeNumber);
+		
+		for (var i = 0; i < pos.length; i++) {
+		
+			for (var j = 0; j < pos.length; j++) {
+			
+				var row = pos[i];
+				var col = pos[j];
+				
+				if (this.modules[row][col] !== null) {
+					continue;
+				}
+				
+				for (var r = -2; r <= 2; r++) {
+				
+					for (var c = -2; c <= 2; c++) {
+					
+						if (Math.abs(r) === 2 || 
+                            Math.abs(c) === 2 ||
+                            (r === 0 && c === 0) ) {
+							this.modules[row + r][col + c] = true;
+						} else {
+							this.modules[row + r][col + c] = false;
+						}
+					}
+				}
+			}
+		}
+	},
+	
+	setupTypeNumber : function(test) {
+	
+		var bits = QRUtil.getBCHTypeNumber(this.typeNumber);
+        var mod;
+	
+		for (var i = 0; i < 18; i++) {
+			mod = (!test && ( (bits >> i) & 1) === 1);
+			this.modules[Math.floor(i / 3)][i % 3 + this.moduleCount - 8 - 3] = mod;
+		}
+	
+		for (var x = 0; x < 18; x++) {
+			mod = (!test && ( (bits >> x) & 1) === 1);
+			this.modules[x % 3 + this.moduleCount - 8 - 3][Math.floor(x / 3)] = mod;
+		}
+	},
+	
+	setupTypeInfo : function(test, maskPattern) {
+	
+		var data = (this.errorCorrectLevel << 3) | maskPattern;
+		var bits = QRUtil.getBCHTypeInfo(data);
+        var mod;
+	
+		// vertical		
+		for (var v = 0; v < 15; v++) {
+	
+			mod = (!test && ( (bits >> v) & 1) === 1);
+	
+			if (v < 6) {
+				this.modules[v][8] = mod;
+			} else if (v < 8) {
+				this.modules[v + 1][8] = mod;
+			} else {
+				this.modules[this.moduleCount - 15 + v][8] = mod;
+			}
+		}
+	
+		// horizontal
+		for (var h = 0; h < 15; h++) {
+	
+			mod = (!test && ( (bits >> h) & 1) === 1);
+			
+			if (h < 8) {
+				this.modules[8][this.moduleCount - h - 1] = mod;
+			} else if (h < 9) {
+				this.modules[8][15 - h - 1 + 1] = mod;
+			} else {
+				this.modules[8][15 - h - 1] = mod;
+			}
+		}
+	
+		// fixed module
+		this.modules[this.moduleCount - 8][8] = (!test);
+	
+	},
+	
+	mapData : function(data, maskPattern) {
+		
+		var inc = -1;
+		var row = this.moduleCount - 1;
+		var bitIndex = 7;
+		var byteIndex = 0;
+		
+		for (var col = this.moduleCount - 1; col > 0; col -= 2) {
+	
+			if (col === 6) col--;
+	
+			while (true) {
+	
+				for (var c = 0; c < 2; c++) {
+					
+					if (this.modules[row][col - c] === null) {
+						
+						var dark = false;
+	
+						if (byteIndex < data.length) {
+							dark = ( ( (data[byteIndex] >>> bitIndex) & 1) === 1);
+						}
+	
+						var mask = QRUtil.getMask(maskPattern, row, col - c);
+	
+						if (mask) {
+							dark = !dark;
+						}
+						
+						this.modules[row][col - c] = dark;
+						bitIndex--;
+	
+						if (bitIndex === -1) {
+							byteIndex++;
+							bitIndex = 7;
+						}
+					}
+				}
+								
+				row += inc;
+	
+				if (row < 0 || this.moduleCount <= row) {
+					row -= inc;
+					inc = -inc;
+					break;
+				}
+			}
+		}
+		
+	}
+
+};
+
+QRCode.PAD0 = 0xEC;
+QRCode.PAD1 = 0x11;
+
+QRCode.createData = function(typeNumber, errorCorrectLevel, dataList) {
+	
+	var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, errorCorrectLevel);
+	
+	var buffer = new QRBitBuffer();
+	
+	for (var i = 0; i < dataList.length; i++) {
+		var data = dataList[i];
+		buffer.put(data.mode, 4);
+		buffer.put(data.getLength(), QRUtil.getLengthInBits(data.mode, typeNumber) );
+		data.write(buffer);
+	}
+
+	// calc num max data.
+	var totalDataCount = 0;
+	for (var x = 0; x < rsBlocks.length; x++) {
+		totalDataCount += rsBlocks[x].dataCount;
+	}
+
+	if (buffer.getLengthInBits() > totalDataCount * 8) {
+		throw new Error("code length overflow. (" + 
+            buffer.getLengthInBits() + 
+            ">" +  
+            totalDataCount * 8 + 
+            ")");
+	}
+
+	// end code
+	if (buffer.getLengthInBits() + 4 <= totalDataCount * 8) {
+		buffer.put(0, 4);
+	}
+
+	// padding
+	while (buffer.getLengthInBits() % 8 !== 0) {
+		buffer.putBit(false);
+	}
+
+	// padding
+	while (true) {
+		
+		if (buffer.getLengthInBits() >= totalDataCount * 8) {
+			break;
+		}
+		buffer.put(QRCode.PAD0, 8);
+		
+		if (buffer.getLengthInBits() >= totalDataCount * 8) {
+			break;
+		}
+		buffer.put(QRCode.PAD1, 8);
+	}
+
+	return QRCode.createBytes(buffer, rsBlocks);
+};
+
+QRCode.createBytes = function(buffer, rsBlocks) {
+
+	var offset = 0;
+	
+	var maxDcCount = 0;
+	var maxEcCount = 0;
+	
+	var dcdata = new Array(rsBlocks.length);
+	var ecdata = new Array(rsBlocks.length);
+	
+	for (var r = 0; r < rsBlocks.length; r++) {
+
+		var dcCount = rsBlocks[r].dataCount;
+		var ecCount = rsBlocks[r].totalCount - dcCount;
+
+		maxDcCount = Math.max(maxDcCount, dcCount);
+		maxEcCount = Math.max(maxEcCount, ecCount);
+		
+		dcdata[r] = new Array(dcCount);
+		
+		for (var i = 0; i < dcdata[r].length; i++) {
+			dcdata[r][i] = 0xff & buffer.buffer[i + offset];
+		}
+		offset += dcCount;
+		
+		var rsPoly = QRUtil.getErrorCorrectPolynomial(ecCount);
+		var rawPoly = new QRPolynomial(dcdata[r], rsPoly.getLength() - 1);
+
+		var modPoly = rawPoly.mod(rsPoly);
+		ecdata[r] = new Array(rsPoly.getLength() - 1);
+		for (var x = 0; x < ecdata[r].length; x++) {
+            var modIndex = x + modPoly.getLength() - ecdata[r].length;
+			ecdata[r][x] = (modIndex >= 0)? modPoly.get(modIndex) : 0;
+		}
+
+	}
+	
+	var totalCodeCount = 0;
+	for (var y = 0; y < rsBlocks.length; y++) {
+		totalCodeCount += rsBlocks[y].totalCount;
+	}
+
+	var data = new Array(totalCodeCount);
+	var index = 0;
+
+	for (var z = 0; z < maxDcCount; z++) {
+		for (var s = 0; s < rsBlocks.length; s++) {
+			if (z < dcdata[s].length) {
+				data[index++] = dcdata[s][z];
+			}
+		}
+	}
+
+	for (var xx = 0; xx < maxEcCount; xx++) {
+		for (var t = 0; t < rsBlocks.length; t++) {
+			if (xx < ecdata[t].length) {
+				data[index++] = ecdata[t][xx];
+			}
+		}
+	}
+
+	return data;
+
+};
+
+module.exports = QRCode;
+
+  };
+  return { QRCode: req('./index'), L: req('./QRErrorCorrectLevel') };
+})();
+function qrSVG(text, opts) {
+  const o = Object.assign({ ecl: 'M', quiet: 2, color: '#14212d' }, opts || {});
+  const q = new QRLIB.QRCode(-1, QRLIB.L[o.ecl]); q.addData(String(text)); q.make();
+  const n = q.getModuleCount(), s = n + o.quiet * 2; let d = '';
+  for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (q.isDark(r, c)) d += `M${c + o.quiet} ${r + o.quiet}h1v1h-1z`;
+  return `<svg class="qr" viewBox="0 0 ${s} ${s}" shape-rendering="crispEdges" role="img" aria-label="QR"><rect width="${s}" height="${s}" fill="#fff"/><path d="${d}" fill="${o.color}"/></svg>`;
+}
+
+/* ---------- 5d. Maps: meeting point + trip route (Leaflet + OpenStreetMap, loaded on demand) ----------
+   Free, no API key. Leaflet only loads when a map is on screen. If it can't load (offline, blocked),
+   the page keeps working: every stop is listed with a Google Maps link. Companies pick a point by
+   clicking the map or pasting a Google Maps link / coordinates. */
+const LEAFLET = {
+  css: 'https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css', cssSri: 'sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=',
+  js: 'https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js', jsSri: 'sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo='
+};
+let LEAFLET_P = null;
+function loadLeaflet() {
+  if (window.L && window.L.map) return Promise.resolve(window.L);
+  if (LEAFLET_P) return LEAFLET_P;
+  LEAFLET_P = new Promise((res, rej) => {
+    const css = document.createElement('link'); Object.assign(css, { rel: 'stylesheet', href: LEAFLET.css, integrity: LEAFLET.cssSri, crossOrigin: '' }); document.head.appendChild(css);
+    const js = document.createElement('script'); Object.assign(js, { src: LEAFLET.js, integrity: LEAFLET.jsSri, crossOrigin: '', async: true });
+    const t = setTimeout(() => rej(new Error('timeout')), 9000);
+    js.onload = () => { clearTimeout(t); window.L && window.L.map ? res(window.L) : rej(new Error('no L')); };
+    js.onerror = () => { clearTimeout(t); rej(new Error('load')); };
+    document.head.appendChild(js);
+  });
+  LEAFLET_P.catch(() => { LEAFLET_P = null; });
+  return LEAFLET_P;
+}
+const llStr = (p) => `${(+p.lat).toFixed(6)},${(+p.lng).toFixed(6)}`;
+const gmapsPlace = (p) => `https://www.google.com/maps/search/?api=1&query=${llStr(p)}`;
+const gmapsDirections = (p) => `https://www.google.com/maps/dir/?api=1&destination=${llStr(p)}`;
+const gmapsRoute = (pts) => 'https://www.google.com/maps/dir/' + pts.map(llStr).join('/');
+/** "30.0478, 31.2336" or a Google Maps link (…/@30.04,31.23,… or ?q=30.04,31.23) → {lat,lng}; short links can't be read */
+function parseLatLng(s) {
+  s = String(s || '').trim(); if (!s) return null;
+  const pats = [/@(-?\d{1,2}\.\d+),\s*(-?\d{1,3}\.\d+)/, /[?&](?:q|query|ll|destination|center)=(-?\d{1,2}\.\d+)(?:,|%2C)\s*(-?\d{1,3}\.\d+)/i, /!3d(-?\d{1,2}\.\d+)!4d(-?\d{1,3}\.\d+)/, /^(-?\d{1,2}(?:\.\d+)?)\s*[,،\s]\s*(-?\d{1,3}(?:\.\d+)?)$/];
+  for (const re of pats) { const m = s.match(re); if (m) { const lat = +m[1], lng = +m[2]; if (Math.abs(lat) <= 90 && Math.abs(lng) <= 180) return { lat: Math.round(lat * 1e6) / 1e6, lng: Math.round(lng * 1e6) / 1e6 }; } }
+  return null;
+}
+/** route points: the meeting point / airport first, then each day's place (repeats dropped) */
+function routePoints(t) {
+  const out = [], m = (t && t.meet) || {}, start = m.mode === 'flight' ? m.airport : m.point;
+  if (hasLL(start)) out.push({ name: start.name || '', lat: +start.lat, lng: +start.lng, tag: m.mode === 'flight' ? tr('المطار', 'Airport') : tr('التجمع', 'Meeting') });
+  (t.itinerary || []).forEach((d) => { const p = d.place; if (hasLL(p) && !out.some((x) => x.lat === +p.lat && x.lng === +p.lng)) out.push({ name: p.name || L(d.title), lat: +p.lat, lng: +p.lng, tag: tr('اليوم', 'Day') + ' ' + d.day }); });
+  return out;
+}
+/** a map with numbered pins (+ dashed route line); the stop list underneath always works */
+function mapBlock(points, opts) {
+  const o = Object.assign({ route: true, height: 320, title: '' }, opts || {});
+  const pts = points.filter(hasLL); if (!pts.length) return '';
+  const list = `<ol class="map-stops">${pts.map((p, i) => `<li><span class="ms-n">${i + 1}</span><div class="grow"><b>${esc(p.name)}</b>${p.tag ? `<small>${esc(p.tag)}</small>` : ''}</div><a class="btn-link small" href="${gmapsPlace(p)}" target="_blank" rel="noopener">${tr('افتح في خرائط جوجل', 'Open in Google Maps')}</a></li>`).join('')}</ol>`;
+  const all = pts.length > 1 && o.route ? `<a class="btn btn-ghost btn-sm" href="${gmapsRoute(pts)}" target="_blank" rel="noopener">${ic('map')}${tr('خط السير كله على خرائط جوجل', 'Whole route in Google Maps')}</a>` : pts.length === 1 ? `<a class="btn btn-soft btn-sm" href="${gmapsDirections(pts[0])}" target="_blank" rel="noopener">${ic('compass')}${tr('الاتجاهات للمكان', 'Directions')}</a>` : '';
+  return `<div class="map-wrap"><div class="map-box" dir="ltr" style="height:${o.height}px" data-map="${esc(JSON.stringify({ pts, route: o.route }))}" role="region" aria-label="${esc(o.title || tr('خريطة', 'Map'))}"><div class="map-msg">${ic('map')}<span>${tr('بنحمّل الخريطة…', 'Loading map…')}</span></div></div>
+    <div class="row between wrapx map-actions"><span class="xs muted">${tr('الخريطة من OpenStreetMap', 'Map data © OpenStreetMap')}</span>${all}</div>${list}</div>`;
+}
+/** company form: pick a point (click the map, or paste a Google Maps link / coordinates) */
+function mapPicker(prefix, p, opts) {
+  const o = Object.assign({ label: tr('المكان على الخريطة', 'Location on the map'), required: false }, opts || {});
+  const has = hasLL(p);
+  return `<div class="field full map-pick" data-pick="${prefix}"><span class="lbl">${o.label}${o.required ? ' *' : ''}</span>
+    <div class="row" style="gap:8px"><input class="input" name="${prefix}_link" id="f-${prefix}_link" dir="ltr" placeholder="${tr('الصق لينك جوجل ماب أو الإحداثيات (30.0478, 31.2336)', 'Paste a Google Maps link or coordinates')}" data-on="ll-parse" data-pick="${prefix}" value="${has ? llStr(p) : ''}" aria-label="${o.label}"></div>
+    <input type="hidden" name="${prefix}_lat" value="${has ? +p.lat : ''}"><input type="hidden" name="${prefix}_lng" value="${has ? +p.lng : ''}">
+    <span class="hint">${tr('أو دوس على الخريطة في المكان بالظبط. لينكات الموبايل المختصرة (maps.app.goo.gl) افتحها الأول وانسخ اللينك الطويل.', 'Or click the exact spot on the map. Open short phone links (maps.app.goo.gl) first and copy the long link.')}</span><span class="err-msg"></span>
+    <div class="map-box map-picker" dir="ltr" style="height:240px" data-map="${esc(JSON.stringify({ pts: has ? [{ lat: +p.lat, lng: +p.lng, name: '' }] : [], pick: prefix }))}"><div class="map-msg">${ic('map')}<span>${tr('بنحمّل الخريطة…', 'Loading map…')}</span></div></div></div>`;
+}
+CHANGES['ll-parse'] = (el) => {
+  const box = el.closest('.map-pick'), pr = el.dataset.pick, fe = box, msg = $('.err-msg', fe);
+  const v = el.value.trim(), ll = v ? parseLatLng(v) : null;
+  fe.classList.toggle('err', !!v && !ll); msg.textContent = v && !ll ? tr('مش قادرين نقرا المكان من اللينك ده. الصق اللينك الطويل أو الإحداثيات.', 'Couldn’t read a location from that. Paste the long link or the coordinates.') : '';
+  box.querySelector(`[name=${pr}_lat]`).value = ll ? ll.lat : ''; box.querySelector(`[name=${pr}_lng]`).value = ll ? ll.lng : '';
+  const mb = $('.map-box', box); if (ll && mb && mb._setPin) mb._setPin(ll, true);
+};
+const pinIcon = (Lf, n, kind) => Lf.divIcon({ className: 'map-pin' + (kind ? ' ' + kind : ''), html: `<span>${n}</span>`, iconSize: [30, 38], iconAnchor: [15, 36], tooltipAnchor: [0, -30] });
+function mountMap(el) {
+  el.setAttribute('data-mounted', '');
+  let cfg; try { cfg = JSON.parse(el.getAttribute('data-map')); } catch (e) { return; }
+  loadLeaflet().then((Lf) => {
+    if (!document.body.contains(el)) return;
+    el.innerHTML = '';
+    const map = Lf.map(el, { scrollWheelZoom: false, zoomControl: true, attributionControl: true });
+    Lf.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '&copy; OpenStreetMap' }).addTo(map);
+    const pts = (cfg.pts || []).filter(hasLL);
+    pts.forEach((p, i) => { const mk = Lf.marker([p.lat, p.lng], { icon: pinIcon(Lf, cfg.pick ? '' : i + 1, i === 0 && !cfg.pick ? 'first' : ''), keyboard: true, title: p.name || '' }).addTo(map); if (p.name) mk.bindTooltip(esc(p.name), { direction: 'top' }); });
+    if (cfg.route && pts.length > 1) Lf.polyline(pts.map((p) => [p.lat, p.lng]), { color: '#C8A96E', weight: 4, opacity: 0.9, dashArray: '8 10' }).addTo(map);
+    if (pts.length > 1) map.fitBounds(pts.map((p) => [p.lat, p.lng]), { padding: [36, 36] });
+    else if (pts.length === 1) map.setView([pts[0].lat, pts[0].lng], 15);
+    else map.setView([26.8, 30.8], 5); // Egypt
+    if (cfg.pick) {
+      let pin = null;
+      el._setPin = (ll, pan) => { if (pin) pin.setLatLng([ll.lat, ll.lng]); else pin = Lf.marker([ll.lat, ll.lng], { icon: pinIcon(Lf, '', 'first') }).addTo(map); if (pan) map.setView([ll.lat, ll.lng], Math.max(map.getZoom(), 15)); };
+      map.eachLayer((ly) => { if (ly instanceof Lf.Marker) pin = ly; });
+      map.on('click', (e) => {
+        const ll = { lat: Math.round(e.latlng.lat * 1e6) / 1e6, lng: Math.round(e.latlng.lng * 1e6) / 1e6 }; el._setPin(ll, false);
+        const box = el.closest('.map-pick'); box.querySelector(`[name=${cfg.pick}_lat]`).value = ll.lat; box.querySelector(`[name=${cfg.pick}_lng]`).value = ll.lng;
+        box.querySelector(`[name=${cfg.pick}_link]`).value = llStr(ll); box.classList.remove('err'); $('.err-msg', box).textContent = '';
+      });
+    }
+    setTimeout(() => map.invalidateSize(), 60);
+  }).catch(() => {
+    el.classList.add('map-off');
+    el.innerHTML = `<div class="map-msg">${ic('map')}<span>${cfg.pick ? tr('الخريطة مش متاحة دلوقتي. الصق لينك جوجل ماب أو الإحداثيات في الخانة اللي فوق.', 'The map isn’t available right now. Paste a Google Maps link or coordinates above.') : tr('الخريطة مش متاحة دلوقتي. افتح الأماكن في خرائط جوجل من القائمة اللي تحت.', 'The map isn’t available right now. Open the places in Google Maps from the list below.')}</span></div>`;
+  });
+}
+function mapsEnhance() { document.querySelectorAll('.map-box:not([data-mounted])').forEach(mountMap); }
+new MutationObserver(() => mapsEnhance()).observe(document.documentElement, { childList: true, subtree: true });
+/* Egyptian airports for the company form (codes + approximate terminal-area coordinates) */
+const AIRPORTS = [
+  ['CAI', 'مطار القاهرة الدولي', 'Cairo International', 30.1118, 31.4000], ['SPX', 'مطار سفنكس الدولي', 'Sphinx International', 30.1097, 30.8944],
+  ['HBE', 'مطار برج العرب', 'Borg El Arab', 30.9177, 29.6964], ['HRG', 'مطار الغردقة الدولي', 'Hurghada International', 27.1783, 33.7994],
+  ['SSH', 'مطار شرم الشيخ الدولي', 'Sharm El Sheikh International', 27.9773, 34.3950], ['LXR', 'مطار الأقصر الدولي', 'Luxor International', 25.6710, 32.7066],
+  ['ASW', 'مطار أسوان الدولي', 'Aswan International', 23.9644, 32.8200], ['RMF', 'مطار مرسى علم الدولي', 'Marsa Alam International', 25.5571, 34.5837],
+  ['DBB', 'مطار العلمين الدولي', 'El Alamein International', 30.9245, 28.4613], ['TCP', 'مطار طابا الدولي', 'Taba International', 29.5878, 34.7781]
+];
 
 /* ---------- 6. Public website ---------- */
 function header() {
@@ -2458,17 +3970,35 @@ function viewTrip(id) {
     <div class="detail-layout"><div>
       <div class="facts"><div><small>${tr('المدة', 'Duration')}</small><b>${nightsLabel(t.days)}</b></div><div><small>${tr('أقرب موعد', 'Next departure')}</small><b>${s.next ? fmtDS(s.next.start) : '—'}</b></div><div><small>${tr('السعر يبدأ من', 'From')}</small><b class="num">${money(offerPrice(s.minPrice, camp))}</b>${camp ? ` <s class="was">${money(s.minPrice)}</s>` : ''}</div><div><small>${tr('المقاعد المتاحة', 'Seats left')}</small><b class="num">${s.next ? s.remaining : 0}</b></div></div>
       <section class="dsec"><h2>${tr('عن الرحلة', 'About this trip')}</h2><p>${esc(L(t.desc))}</p></section>
-      <section class="dsec"><h2>${tr('البرنامج يوم بيوم', 'Day by day')}</h2><div class="itin">${t.itinerary.map((x) => `<div class="itin-day"><h4><small>${tr('اليوم', 'Day')} ${x.day}</small>${esc(L(x.title))}</h4><p class="muted small" style="margin-top:4px">${esc(L(x.text))}</p></div>`).join('')}</div></section>
+      ${tripMeetSection(t, s.next)}
+      <section class="dsec"><h2>${tr('البرنامج يوم بيوم', 'Day by day')}</h2><div class="itin">${t.itinerary.map((x) => `<div class="itin-day"><h4><small>${tr('اليوم', 'Day')} ${x.day}</small>${esc(L(x.title))}</h4><p class="muted small" style="margin-top:4px">${esc(L(x.text))}</p>${hasLL(x.place) ? `<a class="itin-place" href="${gmapsPlace(x.place)}" target="_blank" rel="noopener">${ic('pin')}${esc(x.place.name || '')}</a>` : ''}</div>`).join('')}</div></section>
+      ${routePoints(t).length > 1 ? `<section class="dsec" id="route"><h2>${tr('خط سير الرحلة على الخريطة', 'The route on the map')}</h2><p class="muted small" style="margin:-4px 0 12px">${tr('من نقطة التجمع لكل محطة في البرنامج بالترتيب. قرّب وبعّد واضغط على أي رقم.', 'From the meeting point to every stop in order. Zoom in and tap any number.')}</p>${mapBlock(routePoints(t), { height: 360, title: tr('خط سير الرحلة', 'Trip route') })}</section>` : ''}
       <section class="dsec grid g2"><div><h2 style="font-size:17px" class="row">${ic('bed')}${tr('الإقامة', 'Accommodation')}</h2><p class="muted">${esc(L(t.accommodation))}</p></div><div><h2 style="font-size:17px" class="row">${ic('bus')}${tr('الانتقالات', 'Transport')}</h2><p class="muted">${esc(L(t.transport))}</p></div></section>
       <section class="dsec grid g2"><div><h2 style="font-size:17px">${tr('السعر يشمل', 'Included')}</h2><ul class="ticklist tick-ok">${t.included.map((x) => `<li>${ic('check')}${esc(L(x))}</li>`).join('')}</ul></div><div><h2 style="font-size:17px">${tr('السعر لا يشمل', 'Not included')}</h2><ul class="ticklist tick-no">${t.excluded.map((x) => `<li>${ic('x')}${esc(L(x))}</li>`).join('')}</ul></div></section>
+      ${childBands(t).length ? `<section class="dsec" id="kids"><h2>${tr('أسعار الأطفال', 'Child prices')}</h2><div class="kid-prices">${childBands(t).map((b) => `<div><small>${bandLabel(b)}</small><b class="num">${+b.price ? money(offerPrice(+b.price, camp)) : tr('مجانًا', 'Free')}</b></div>`).join('')}<div><small>${tr('١٢ سنة فأكثر', '12 and over')}</small><b>${tr('سعر الفرد', 'Adult price')}</b></div></div><p class="muted small" style="margin-top:8px">${tr('السعر بيتحسب تلقائيًا من سن كل مسافر وقت الحجز، وسعر الطفل عمره ما يزيد عن سعر الفرد.', 'Prices are worked out from each traveller’s age when you book; a child never pays more than an adult.')}</p></section>` : ''}
       <section class="dsec"><h2>${tr('سياسة الحجز والإلغاء', 'Booking & cancellation policy')}</h2><p>${esc(L(t.policy))}</p></section>
-      <section class="dsec"><h2>${tr('كل المواعيد', 'All departures')}</h2>${s.deps.length ? `<div class="tbl-wrap card"><table class="tbl"><thead><tr><th>${tr('السفر', 'Departs')}</th><th>${tr('العودة', 'Returns')}</th><th>${tr('السعر للفرد', 'Per person')}</th><th>${tr('المقاعد', 'Seats')}</th><th></th></tr></thead><tbody>${s.deps.map((dp) => { const si = seatInfo(dp); return `<tr><td>${fmtD(dp.start, { weekday: 'short', day: 'numeric', month: 'short' })}</td><td>${fmtDS(dp.end)}</td><td class="num"><b style="color:var(--navy)">${money(offerPrice(dp.price, camp))}</b>${camp ? ` <s class="was">${money(dp.price)}</s>` : ''}</td><td>${si.remaining ? `<span class="seats ${si.remaining <= 5 ? 'low' : 'ok'}">${tr(`${si.remaining} متاح`, `${si.remaining} left`)}</span>` : badge(DSTAT, 'full')}</td><td>${si.remaining ? `<button class="btn btn-soft btn-sm" data-a="bw-pick" data-id="${dp.id}">${tr('اختر', 'Select')}</button>` : ''}</td></tr>`; }).join('')}</tbody></table></div>` : `<p class="muted">${tr('لا توجد مواعيد قادمة حاليًا.', 'No upcoming departures right now.')}</p>`}</section>
+      <section class="dsec"><h2>${tr('كل المواعيد', 'All departures')}</h2>${s.deps.length ? `<div class="tbl-wrap card"><table class="tbl"><thead><tr><th>${tr('السفر', 'Departs')}</th><th>${tr('العودة', 'Returns')}</th><th>${(t.meet || {}).mode === 'flight' ? tr('الطيارة', 'Flight') : tr('التجمع', 'Meeting')}</th><th>${tr('السعر للفرد', 'Per person')}</th><th>${tr('المقاعد', 'Seats')}</th><th></th></tr></thead><tbody>${s.deps.map((dp) => { const si = seatInfo(dp); return `<tr><td>${fmtD(dp.start, { weekday: 'short', day: 'numeric', month: 'short' })}</td><td>${fmtDS(dp.end)}</td><td class="num">${dp.flightAt ? `${fmtTime(new Date(dp.flightAt))}<div class="xs muted">${tr('في المطار', 'at airport')} ${fmtTime(new Date(dp.meetAt))}</div>` : dp.meetAt ? fmtTime(new Date(dp.meetAt)) : '—'}</td><td class="num"><b style="color:var(--navy)">${money(offerPrice(dp.price, camp))}</b>${camp ? ` <s class="was">${money(dp.price)}</s>` : ''}</td><td>${si.remaining ? `<span class="seats ${si.remaining <= 5 ? 'low' : 'ok'}">${tr(`${si.remaining} متاح`, `${si.remaining} left`)}</span>` : badge(DSTAT, 'full')}</td><td>${si.remaining ? `<button class="btn btn-soft btn-sm" data-a="bw-pick" data-id="${dp.id}">${tr('اختر', 'Select')}</button>` : ''}</td></tr>`; }).join('')}</tbody></table></div>` : `<p class="muted">${tr('لا توجد مواعيد قادمة حاليًا.', 'No upcoming departures right now.')}</p>`}</section>
       <section class="dsec" id="reviews"><h2>${tr('تقييمات المسافرين', 'Traveller reviews')}</h2>
         ${revs.length ? `<div class="grid g2" style="align-items:center;margin-bottom:8px"><div class="row"><b style="font-family:var(--f-disp);font-size:44px;color:var(--navy);line-height:1">${r1(s.rating)}</b><div>${starsHTML(s.rating)}<div class="small muted">${tr(`${revs.length} تقييم من حجوزات مكتملة`, `${revs.length} reviews from completed bookings`)}</div></div></div><div class="rbars">${ratingBars.map(([k, v]) => `<div class="rbar"><span>${rlabels[k]}</span><i><b style="width:${(v / 5) * 100}%"></b></i><span class="num">${r1(v)}</span></div>`).join('')}</div></div>${revs.slice(0, 6).map(reviewItem).join('')}` : `<p class="muted">${tr('لسه مفيش تقييمات. التقييم بيكون متاح للمسافرين بعد انتهاء الرحلة.', 'No reviews yet. Travellers can review after the trip ends.')}</p>`}</section>
       <section class="dsec" style="border:0"><h2>${tr('الشركة المنظمة', 'Organised by')}</h2><div class="card card-pad"><div class="row wrapx">${coLogo(c, 'md')}<div class="grow"><h3><a href="#/company/${c.id}">${esc(L(c.name))}</a></h3><div class="small muted">${esc(c.license)} · ${tr('منذ', 'since')} ${c.founded}</div></div><div class="row wrapx">${prate(c)}${starsHTML(cr.avg, cr.count)}</div></div><p class="muted small" style="margin-top:10px">${esc(L(c.desc))}</p><div class="row wrapx small" style="margin-top:12px;gap:18px"><span class="row" style="gap:6px">${ic('phone')}<span dir="ltr">${esc(c.phone)}</span></span><span class="row" style="gap:6px">${ic('mail')}${esc(c.email)}</span><span class="row" style="gap:6px">${ic('pin')}${esc(L(c.city))}</span></div></div></section>
     </div>
     <aside><div class="bw" id="bw">${bookingWidget(t)}</div></aside></div></div>
     ${s.avail.length ? `<div class="m-book" id="m-book"><div class="price num"><small>${tr('يبدأ من / للفرد', 'From / person')}</small>${camp ? `<s>${money(s.minPrice)}</s> ` : ''}${money(offerPrice(s.minPrice, camp))}</div><button class="btn btn-teal" data-a="m-book">${ic('cal')}${tr('اختار الموعد واحجز', 'Pick a date & book')}</button></div>` : ''}`);
+}
+/** "Meeting & travel" on the trip page */
+function tripMeetSection(t, nextDep) {
+  const m = t.meet; if (!m) return '';
+  const mi = meetInfo(t, nextDep);
+  if (m.mode === 'flight') {
+    const a = m.airport || {};
+    return `<section class="dsec" id="meet"><h2>${tr('السفر والتجمع', 'Travel & meeting')}</h2><div class="meet-card">${ic('flag')}<div class="grow"><b>${tr('السفر بالطيران', 'By air')} – ${esc(a.name || '')}${a.terminal ? ` · ${tr('صالة', 'Terminal')} ${esc(a.terminal)}` : ''}</b>
+      <p class="small muted">${mi.flightAt ? tr(`أقرب موعد: الطيارة الساعة ${fmtTime(mi.flightAt)}${mi.flightNo ? ' (' + esc(mi.flightNo) + ')' : ''}، والوصول للمطار قبل الساعة ${fmtTime(mi.meetAt)}.`, `Next date: take‑off ${fmtTime(mi.flightAt)}${mi.flightNo ? ' (' + esc(mi.flightNo) + ')' : ''}; be at the airport by ${fmtTime(mi.meetAt)}.`) : tr('ميعاد الطيارة بيظهر لكل موعد في جدول المواعيد.', 'Flight times are listed for each date below.')}</p>
+      <p class="small" style="color:var(--warn);font-weight:600">${tr('لازم توصل المطار قبل ميعاد الطيارة بـ٣ ساعات على الأقل.', 'Be at the airport at least 3 hours before take‑off.')}</p></div></div>${hasLL(a) ? mapBlock([{ name: a.name, lat: a.lat, lng: a.lng, tag: tr('المطار', 'Airport') }], { height: 220, route: false, title: tr('المطار', 'Airport') }) : ''}</section>`;
+  }
+  const p = m.point || {};
+  if (m.mode === 'self' && !p.name) return '';
+  return `<section class="dsec" id="meet"><h2>${m.mode === 'self' ? tr('مكان الاستقبال', 'Where we meet you') : tr('نقطة التجمع', 'Meeting point')}</h2><div class="meet-card">${ic(m.mode === 'self' ? 'pin' : 'bus')}<div class="grow"><b>${esc(p.name || '')}</b>${p.address ? `<p class="small muted">${esc(p.address)}</p>` : ''}
+    <p class="small">${mi.meetAt ? tr(`أقرب موعد: ${m.mode === 'self' ? 'الاستقبال' : 'التجمع'} الساعة ${fmtTime(mi.meetAt)} يوم ${fmtDS(nextDep.start)}.`, `Next date: ${m.mode === 'self' ? 'check‑in' : 'meet'} at ${fmtTime(mi.meetAt)} on ${fmtDS(nextDep.start)}.`) : tr('ميعاد التجمع بيظهر لكل موعد في جدول المواعيد.', 'Meeting times are listed for each date below.')}</p></div></div>${hasLL(p) ? mapBlock([{ name: p.name, lat: p.lat, lng: p.lng, tag: tr('التجمع', 'Meeting') }], { height: 240, route: false, title: tr('نقطة التجمع', 'Meeting point') }) : ''}</section>`;
 }
 function reviewItem(r) {
   const u = { name: r.customerName || userById(r.customerId).name }; const c = compById(r.companyId) || { name: '' };
@@ -2484,7 +4014,7 @@ function bookingWidget(t) {
     <div class="bw-bot stack">
       <div><div class="lbl" style="margin-bottom:8px">${tr('اختر موعد السفر', 'Choose a departure')}</div>${s.deps.length ? `<div class="dep-list" role="radiogroup">${s.deps.map((dp) => { const x = seatInfo(dp); return `<button class="dep ${dp.id === st.depId ? 'on' : ''} ${x.remaining ? '' : 'full'}" data-a="bw-pick" data-id="${dp.id}" ${x.remaining ? '' : 'disabled'} role="radio" aria-checked="${dp.id === st.depId}"><span class="dd"><b>${fmtD(dp.start, { weekday: 'short', day: 'numeric', month: 'short' })}</b><div class="xs muted">${tr('العودة', 'Back')} ${fmtDS(dp.end)} · ${x.remaining ? `<span class="${x.remaining <= 5 ? 'seats low' : ''}">${tr(`${x.remaining} مقعد`, `${x.remaining} seats`)}</span>` : tr('مكتمل', 'Sold out')}</div></span><span class="num" style="font-weight:700;color:var(--navy);font-size:14px;text-align:end">${money(offerPrice(dp.price, camp))}${camp ? `<s class="was" style="display:block">${money(dp.price)}</s>` : ''}</span></button>`; }).join('')}</div>` : `<p class="muted small">${tr('لا توجد مواعيد متاحة حاليًا.', 'No dates available right now.')}</p>`}</div>
       ${dep ? `<div class="row between"><span class="lbl">${tr('عدد المسافرين', 'Travellers')}</span><div class="qty"><button data-a="bw-n" data-d="-1" aria-label="${tr('أقل', 'Fewer')}" ${st.n <= 1 ? 'disabled' : ''}>−</button><span class="num" aria-live="polite">${st.n}</span><button data-a="bw-n" data-d="1" aria-label="${tr('أكثر', 'More')}" ${st.n >= Math.min(10, si.remaining) ? 'disabled' : ''}>+</button></div></div>
-      <div class="calc"><div class="row"><span class="muted">${money(dep.price)} × ${st.n}</span><span class="num">${money(q.subtotal)}</span></div>${q.discount ? `<div class="row" style="color:var(--ok)"><span>${esc(L(q.campaign.title))}</span><span class="num">− ${money(q.discount)}</span></div>` : ''}<div class="row"><span class="muted">${tr('رسوم الخدمة', 'Service fee')}</span><span>${tr('بدون', 'None')}</span></div><div class="row" style="border-top:1px solid var(--line-2);padding-top:8px;margin-top:4px"><b>${tr('الإجمالي', 'Total')}</b><span class="total num">${money(q.total)}</span></div></div>
+      <div class="calc"><div class="row"><span class="muted">${money(dep.price)} × ${st.n}</span><span class="num">${money(q.subtotal)}</span></div>${q.discount ? `<div class="row" style="color:var(--ok)"><span>${esc(L(q.campaign.title))}</span><span class="num">− ${money(q.discount)}</span></div>` : ''}${childBands(t).length ? `<div class="row xs muted" style="justify-content:flex-start;gap:6px">${ic('users')}${tr('أسعار الأطفال بتتحسب من السن في الخطوة الجاية.', 'Child prices are applied by age in the next step.')}</div>` : ''}<div class="row"><span class="muted">${tr('رسوم الخدمة', 'Service fee')}</span><span>${tr('بدون', 'None')}</span></div><div class="row" style="border-top:1px solid var(--line-2);padding-top:8px;margin-top:4px"><b>${tr('الإجمالي', 'Total')}</b><span class="total num">${money(q.total)}</span></div></div>
       <button class="btn btn-teal btn-lg btn-block" data-a="bw-book">${tr('احجز الآن', 'Book now')}</button>
       <p class="xs faint" style="text-align:center">${tr(`المقاعد بتتحجز لك ${db.settings.holdMinutes} دقيقة لحد ما تدفع`, `Seats are held for ${db.settings.holdMinutes} minutes while you pay`)}</p>` : ''}
     </div>`;
@@ -3465,7 +4995,7 @@ function viewCheckout(tripId) {
   const co = UI.co, dep = depById(co.depId), c = compById(t.companyId);
   if (!dep) return viewNotFound(tr('اختر موعدًا من صفحة الرحلة', 'Pick a date on the trip page'));
   const b = co.bookingId && byId(db.bookings, co.bookingId);
-  const q2 = priceQuote(dep, co.n, co.code, t);
+  const q2 = priceQuote(dep, co.n, co.code, t, co.travelers);
   const steps = [tr('بيانات المسافرين', 'Travellers'), tr('المراجعة والشروط', 'Review & terms'), tr('الدفع', 'Payment'), tr('التأكيد', 'Confirmation')];
   let body = '';
   if (co.step === 1) body = coStep1(t, dep);
@@ -3478,7 +5008,7 @@ function viewCheckout(tripId) {
     <aside class="card" style="position:sticky;top:88px;overflow:hidden"><img src="${imgSrc(t.images[0])}" alt="" style="aspect-ratio:16/8;object-fit:cover;width:100%"><div class="card-pad stack">
       <h3 style="font-size:16px">${esc(L(t.title))}</h3><div class="row small muted">${coLogo(c)}${esc(L(c.name))}</div>
       <dl class="dl" style="grid-template-columns:110px 1fr;font-size:14px"><dt>${tr('السفر', 'Departs')}</dt><dd>${fmtD(dep.start, { weekday: 'long', day: 'numeric', month: 'long' })}</dd><dt>${tr('العودة', 'Returns')}</dt><dd>${fmtD(dep.end, { day: 'numeric', month: 'long' })}</dd><dt>${tr('المسافرون', 'Travellers')}</dt><dd>${co.n}</dd></dl>
-      <div class="calc" style="border-top:1px dashed var(--line);padding-top:12px"><div class="row"><span class="muted">${money(dep.price)} × ${co.n}</span><span class="num">${money(b ? b.subtotal : q2.subtotal)}</span></div>${(b ? b.discount : q2.discount) ? `<div class="row" style="color:var(--ok)"><span>${tr('خصم', 'Discount')} ${esc(b ? b.promo : (q2.campaign ? L(q2.campaign.title) : co.code.toUpperCase()))}</span><span class="num">− ${money(b ? b.discount : q2.discount)}</span></div>` : ''}<div class="row"><b>${tr('الإجمالي', 'Total')}</b><span class="total num">${money(b ? b.total : q2.total)}</span></div></div>
+      <div class="calc" style="border-top:1px dashed var(--line);padding-top:12px">${linesSummary(b ? bookingLines(b) : q2.lines, b ? b.unitPrice : dep.price)}${(b ? b.discount : q2.discount) ? `<div class="row" style="color:var(--ok)"><span>${tr('خصم', 'Discount')} ${esc(b ? b.promo : (q2.campaign ? L(q2.campaign.title) : co.code.toUpperCase()))}</span><span class="num">− ${money(b ? b.discount : q2.discount)}</span></div>` : ''}<div class="row"><b>${tr('الإجمالي', 'Total')}</b><span class="total num">${money(b ? b.total : q2.total)}</span></div></div>
       ${b && b.status === 'pending_payment' ? `<div class="callout warn">${ic('clock')}<div>${tr('المقاعد محجوزة لك لمدة', 'Seats held for')} <span class="timer" id="hold-timer" data-until="${b.holdUntil}">--:--</span></div></div>` : ''}
     </div></aside></div></div></main>`;
 }
@@ -3490,6 +5020,12 @@ function coStep1(t, dep) {
     <p class="muted small" style="margin:6px 0 18px">${tr('الأسماء زي البطاقة أو جواز السفر. بيانات المسافر الأول هي اللي هنتواصل عليها.', 'Names as on ID or passport. We’ll contact the first traveller.')}</p>
     ${co.travelers.map((x, i) => `<fieldset style="border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:0 0 12px"><legend class="lbl" style="padding:0 6px">${i === 0 ? tr('المسافر الأساسي', 'Lead traveller') : tr(`مسافر ${i + 1}`, `Traveller ${i + 1}`)}</legend><div class="form-grid" style="grid-template-columns:2fr 1fr ${i === 0 ? '1.4fr' : ''}">${inp('name_' + i, tr('الاسم بالكامل', 'Full name'), x.name)}${inp('age_' + i, tr('السن', 'Age'), x.age, { type: 'number', attrs: 'min="0" max="100" inputmode="numeric"' })}${i === 0 ? inp('phone_0', tr('الموبايل', 'Mobile'), x.phone, { type: 'tel', attrs: 'dir="ltr"' }) : ''}</div></fieldset>`).join('')}
     <div class="row" style="justify-content:flex-end;margin-top:8px"><button class="btn btn-primary btn-lg" type="submit">${tr('متابعة للمراجعة', 'Continue to review')}</button></div></form>`;
+}
+/** "2 adults × 8,000 · Child 2–5 yrs × 1 = 4,000" rows for the price box */
+function linesSummary(lines, adult) {
+  if (!lines || !lines.length) return '';
+  const groups = {}; lines.forEach((x) => { const k = x.kind === 'child' ? 'c' + x.band + ':' + x.price : 'a:' + x.price; (groups[k] = groups[k] || { ...x, n: 0 }).n++; });
+  return Object.values(groups).map((g) => { const lbl = g.kind === 'child' ? `${tr('طفل', 'Child')} (${bandLabel(g.band)})` : tr('بالغ', 'Adult'); return `<div class="row"><span class="muted">${lbl} · ${g.price ? money(g.price) : tr('مجانًا', 'free')} × ${g.n}</span><span class="num">${money(g.price * g.n)}</span></div>`; }).join('');
 }
 function saveTravelers(f) { UI.co.travelers = UI.co.travelers.map((x, i) => ({ name: (f.elements['name_' + i] || {}).value?.trim() || '', age: (f.elements['age_' + i] || {}).value || '', phone: i === 0 ? (f.elements.phone_0 || {}).value?.trim() : '' })); }
 ACTIONS['co-n'] = (el) => { const f = el.closest('form'); saveTravelers(f); const co = UI.co; const pt = tripById(co.tripId); co.n = pt && isMyPrivate(pt) ? privSeats(pt) : clamp(co.n + +el.dataset.d, 1, 10); while (co.travelers.length < co.n) co.travelers.push({ name: '', age: '', phone: '' }); co.travelers.length = co.n; render(); };
@@ -3504,7 +5040,7 @@ FORMS['co-1'] = (f) => {
 function coStep2(t, dep, q) {
   const co = UI.co;
   return `<form class="card card-pad stack" data-f="co-2" novalidate><h2 style="font-size:20px">${tr('راجع حجزك', 'Review your booking')}</h2>
-    <div class="tbl-wrap"><table class="tbl"><thead><tr><th>#</th><th>${tr('الاسم', 'Name')}</th><th>${tr('السن', 'Age')}</th><th>${tr('الموبايل', 'Mobile')}</th></tr></thead><tbody>${co.travelers.map((x, i) => `<tr><td>${i + 1}</td><td>${esc(x.name)}</td><td class="num">${esc(x.age)}</td><td dir="ltr" style="text-align:start">${esc(x.phone || '—')}</td></tr>`).join('')}</tbody></table></div>
+    <div class="tbl-wrap"><table class="tbl"><thead><tr><th>#</th><th>${tr('الاسم', 'Name')}</th><th>${tr('السن', 'Age')}</th><th>${tr('الفئة', 'Fare')}</th><th>${tr('السعر', 'Price')}</th></tr></thead><tbody>${(q.lines || priceLines(t, dep, co.travelers)).map((x, i) => `<tr><td>${i + 1}</td><td>${esc(x.name)}${i === 0 ? ` <span class="badge b-info">${tr('الأساسي', 'Lead')}</span>` : ''}</td><td class="num">${esc(x.age)}</td><td>${x.kind === 'child' ? `<span class="badge b-ok">${tr('طفل', 'Child')} ${bandLabel(bandOf(t, x.age))}</span>` : tr('بالغ', 'Adult')}</td><td class="num">${x.price ? money(x.price) : tr('مجانًا', 'Free')}</td></tr>`).join('')}</tbody></table></div>
     <button type="button" class="btn-link small" data-a="co-back" data-s="1" style="align-self:flex-start">${tr('تعديل البيانات', 'Edit details')}</button>
     <div class="field" style="max-width:420px"><label for="f-code">${tr('كود خصم (اختياري)', 'Promo code (optional)')}</label><div class="row"><input class="input" id="f-code" name="code" value="${esc(co.code)}" dir="ltr" placeholder="NILE10"><button type="button" class="btn btn-soft" data-a="co-code">${tr('تطبيق', 'Apply')}</button></div><span class="hint">${q.campaign && co.code && q.codeOffer ? tr(`عرض "${esc(L(q.campaign.title))}" (${q.campaign.percent}٪) أكبر من الكود، فطبقنا العرض. الخصومات مش بتتجمع.`, `The “${esc(L(q.campaign.title))}” offer (${q.campaign.percent}%) beats the code, so we applied it. Discounts don’t stack.`) : q.campaign ? tr(`عرض "${esc(L(q.campaign.title))}" متطبق تلقائيًا (${q.campaign.percent}٪). الكود هيتطبق بس لو خصمه أكبر.`, `“${esc(L(q.campaign.title))}” is applied automatically (${q.campaign.percent}%). A code only applies if it’s bigger.`) : co.code ? (q.offer ? tr(`تم تطبيق خصم ${q.offer.percent}٪`, `${q.offer.percent}% off applied`) : tr('الكود غير صالح لهذه الرحلة.', 'This code isn’t valid for this trip.')) : tr('جرّب NILE10 على رحلات الأقصر وأسوان، أو WELCOME5', 'Try NILE10 on Luxor & Aswan trips, or WELCOME5')}</span></div>
     <div class="callout">${ic('info')}<div><b>${tr('سياسة الإلغاء:', 'Cancellation policy:')}</b> ${esc(L(t.policy))}</div></div>
@@ -3612,6 +5148,7 @@ function viewMe() {
   const next = up[0];
   const nd = next && depById(next.departureId), nt = next && tripById(next.tripId);
   return dashLayout('me', tr(`أهلًا ${me().name.split(' ')[0]}`, `Hi ${me().name.split(' ')[0]}`), `
+    ${soonTrips().map((x) => `<div style="margin-bottom:16px">${reminderCard(x, true)}</div>`).join('')}
     <div style="margin-bottom:16px">${meRequestsCard()}</div>
     ${pend.map((b) => `<div class="callout warn m-stack" style="margin-bottom:12px">${ic('clock')}<div class="grow">${tr('عندك حجز في انتظار الدفع', 'You have a booking awaiting payment')}: <b>${esc(L(tripById(b.tripId).title))}</b> — ${tr('المقاعد محجوزة لحد', 'seats held until')} ${fmtDT(b.holdUntil)}</div><button class="btn btn-sm btn-sand" data-a="resume" data-id="${b.id}">${tr('أكمل الدفع', 'Complete payment')}</button></div>`).join('')}
     <div class="kpis">${kpi(tr('رحلات قادمة', 'Upcoming trips'), up.length, '', 'cal', true)}${kpi(tr('رحلات مكتملة', 'Completed trips'), done.length, '', 'check')}${kpi(tr('إجمالي المدفوع', 'Total paid'), money(spent), '', 'wallet')}${kpi(tr('بانتظار تقييمك', 'Awaiting your review'), toReview.length, toReview.length ? `<a class="btn-link" href="#/me/reviews">${tr('قيّم الآن', 'Review now')}</a>` : '', 'star')}</div>
@@ -3641,26 +5178,40 @@ function viewMyBooking(ref) {
   const pays = db.payments.filter((p) => p.bookingId === b.id), rf = db.refunds.filter((r) => r.bookingId === b.id), rev = db.reviews.find((r) => r.bookingId === b.id);
   const pol = b.status === 'confirmed' ? refundPolicy(b) : null;
   return dashLayout('me', tr('تفاصيل الحجز', 'Booking details'), `
+  ${['confirmed'].includes(b.status) && (d.start === iso(new Date()) || d.start === iso(addDays(new Date(), 1))) ? `<div style="margin-bottom:16px">${reminderCard({ b, d, t }, false)}</div>` : ''}
   ${isNew ? `<div class="callout ok" style="margin-bottom:16px">${ic('check')}<div><b>${tr('تم تأكيد حجزك!', 'Your booking is confirmed!')}</b> ${tr(`بعتنا الإشعار لك ولشركة ${esc(L(c.name))}. هتلاقي التأكيد والفاتورة هنا في أي وقت.`, `We notified you and ${esc(L(c.name))}. Your confirmation and invoice are always here.`)}</div></div>` : ''}
   <div class="pass"><div class="pass-main"><div class="row between wrapx">${badge(BSTAT, b.status)}${badge(PSTAT, b.paymentStatus)}</div><h2 style="margin-top:12px;font-size:22px">${esc(L(t.title))}</h2><div class="row small muted" style="margin-top:6px">${coLogo(c)}${esc(L(c.name))} · <span dir="ltr">${esc(c.phone)}</span></div>
     <div class="kv"><div><small>${tr('السفر', 'Departs')}</small><b>${fmtD(d.start, { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' })}</b></div><div><small>${tr('العودة', 'Returns')}</small><b>${fmtD(d.end)}</b></div><div><small>${tr('الوجهة', 'Destination')}</small><b>${esc(L(destById(t.destId).name))}</b></div><div><small>${tr('المسافرون', 'Travellers')}</small><b>${b.count}</b></div><div><small>${tr('الإقامة', 'Stay')}</small><b class="small">${esc(L(t.accommodation)).slice(0, 48)}</b></div><div><small>${tr('الانتقالات', 'Transport')}</small><b class="small">${esc(L(t.transport)).slice(0, 48)}</b></div></div></div>
     <div class="pass-stub"><div><small>${tr('رقم الحجز', 'Booking ref')}</small><b dir="ltr">${b.ref}</b></div><div><small>${tr('الإجمالي', 'Total')}</small><b class="num">${money(b.total)}</b></div><div class="barcode" aria-hidden="true"></div></div></div>
   <div class="row wrapx no-print" style="margin:16px 0 20px">
     ${b.status === 'pending_payment' ? `<button class="btn btn-teal" data-a="resume" data-id="${b.id}">${tr('أكمل الدفع', 'Complete payment')}</button>` : ''}
-    ${['confirmed', 'completed', 'refund_pending'].includes(b.status) ? `<button class="btn btn-primary" data-a="dl-confirm" data-id="${b.id}">${ic('download')}${tr('تحميل تأكيد الحجز', 'Download confirmation')}</button>` : ''}
+    ${['confirmed', 'completed'].includes(b.status) ? `<a class="btn btn-primary" href="#/me/booking/${b.ref}" data-a="tk-goto">${ic('ticket')}${tr('التذكرة', 'Ticket')}</a><button class="btn btn-ghost" data-a="tk-download" data-id="${b.id}">${ic('download')}${tr('تنزيل التذكرة', 'Download ticket')}</button>` : ''}
     ${pays.some((p) => p.status === 'paid') ? `<button class="btn btn-ghost" data-a="dl-invoice" data-id="${b.id}">${ic('doc')}${tr('الفاتورة', 'Invoice')}</button>` : ''}
-    <button class="btn btn-ghost" onclick="window.print()">${ic('print')}${tr('طباعة', 'Print')}</button>
+    ${['confirmed', 'completed'].includes(b.status) ? `<button class="btn btn-ghost" data-a="tk-print">${ic('print')}${tr('اطبع التذكرة / PDF', 'Print ticket / PDF')}</button>` : `<button class="btn btn-ghost" onclick="window.print()">${ic('print')}${tr('طباعة', 'Print')}</button>`}
     ${b.status === 'completed' && !rev ? `<button class="btn btn-sand" data-a="review-open" data-id="${b.id}">${ic('star')}${tr('قيّم الرحلة', 'Review this trip')}</button>` : ''}
     ${['confirmed', 'pending_payment'].includes(b.status) ? `<button class="btn btn-danger-soft" data-a="cancel-open" data-id="${b.id}" style="margin-inline-start:auto">${tr('طلب إلغاء', 'Request cancellation')}</button>` : ''}
   </div>
   <div class="grid g2" style="align-items:start">
-    <div class="card"><div class="card-h"><h3>${tr('المسافرون', 'Travellers')}</h3></div><div class="tbl-wrap"><table class="tbl"><tbody>${b.travelers.map((x, i) => `<tr><td class="faint">${i + 1}</td><td><b style="color:var(--navy)">${esc(x.name)}</b></td><td class="num">${esc(x.age)} ${tr('سنة', 'yrs')}</td><td dir="ltr">${esc(x.phone || '')}</td></tr>`).join('')}</tbody></table></div></div>
-    <div class="card"><div class="card-h"><h3>${tr('الدفع', 'Payment')}</h3></div><div class="card-pad"><div class="calc"><div class="row"><span class="muted">${money(b.unitPrice)} × ${b.count}</span><span class="num">${money(b.subtotal || b.unitPrice * b.count)}</span></div>${b.discount ? `<div class="row" style="color:var(--ok)"><span>${tr('خصم', 'Discount')} ${esc(b.promo)}</span><span class="num">− ${money(b.discount)}</span></div>` : ''}<div class="row"><b>${tr('الإجمالي', 'Total')}</b><b class="num">${money(b.total)}</b></div>${b.refunded ? `<div class="row" style="color:var(--teal-700)"><span>${tr('تم رد', 'Refunded')}</span><span class="num">${money(b.refunded)}</span></div>` : ''}</div>
+    <div class="card"><div class="card-h"><h3>${tr('المسافرون', 'Travellers')}</h3></div><div class="tbl-wrap"><table class="tbl"><tbody>${bookingLines(b).map((x, i) => `<tr><td class="faint">${i + 1}</td><td><b style="color:var(--navy)">${esc(x.name)}</b>${(b.travelers[i] || {}).phone ? `<div class="xs muted" dir="ltr">${esc(b.travelers[i].phone)}</div>` : ''}</td><td class="num">${esc(x.age)} ${tr('سنة', 'yrs')}</td><td>${x.kind === 'child' ? `<span class="badge b-ok">${tr('طفل', 'Child')}</span>` : tr('بالغ', 'Adult')}</td><td class="num">${x.price ? money(x.price) : tr('مجانًا', 'Free')}</td></tr>`).join('')}</tbody></table></div></div>
+    <div class="card"><div class="card-h"><h3>${tr('الدفع', 'Payment')}</h3></div><div class="card-pad"><div class="calc">${linesSummary(bookingLines(b), b.unitPrice)}${b.discount ? `<div class="row" style="color:var(--ok)"><span>${tr('خصم', 'Discount')} ${esc(b.promo)}</span><span class="num">− ${money(b.discount)}</span></div>` : ''}<div class="row"><b>${tr('الإجمالي', 'Total')}</b><b class="num">${money(b.total)}</b></div>${b.refunded ? `<div class="row" style="color:var(--teal-700)"><span>${tr('تم رد', 'Refunded')}</span><span class="num">${money(b.refunded)}</span></div>` : ''}</div>
       ${pays.length ? `<div style="margin-top:14px;border-top:1px solid var(--line-2);padding-top:10px">${pays.map((p) => `<div class="row between small" style="padding:6px 0"><span>${esc(L(GATEWAYS[p.method].name))}${p.meta && p.meta.last4 ? ` •••• ${p.meta.last4}` : ''} · ${fmtDT(p.createdAt)}</span><span class="row">${badge(PSTAT, p.status)}<b class="num">${money(p.amount)}</b></span></div>`).join('')}</div>` : ''}</div></div>
     ${rf.length ? `<div class="card"><div class="card-h"><h3>${tr('طلبات الاسترداد', 'Refund requests')}</h3></div><div class="card-pad stack">${rf.map((r) => `<div class="row between"><span class="small">${fmtD(r.createdAt)} · ${esc(r.reason || '')}</span><span class="row">${badge({ pending: { c: 'b-warn', l: { ar: 'قيد المراجعة', en: 'Under review' } }, approved: { c: 'b-ok', l: { ar: 'تمت الموافقة', en: 'Approved' } }, rejected: { c: 'b-bad', l: { ar: 'مرفوض', en: 'Declined' } } }, r.status)}<b class="num">${money(r.amount)}</b></span></div>`).join('')}</div></div>` : ''}
     ${rev ? `<div class="card"><div class="card-h"><h3>${tr('تقييمك', 'Your review')}</h3>${starsHTML(rev.ratings.overall)}</div><div class="card-pad"><p>${esc(rev.text)}</p>${rev.reply ? `<div class="rev"><div class="reply"><b class="small">${tr('رد الشركة', 'Company reply')}</b><p class="small">${esc(rev.reply.text)}</p></div></div>` : ''}</div></div>` : ''}
+    ${bookingMeetCard(t, d)}
     ${pol ? `<div class="card card-pad"><h3 style="font-size:15.5px">${tr('لو ألغيت النهارده', 'If you cancel today')}</h3><p class="small muted" style="margin-top:4px">${tr(`باقي ${pol.days} يوم على السفر، فهتسترد ${pol.pct}٪ = `, `${pol.days} days before departure, so you’d get ${pol.pct}% = `)}<b class="num" style="color:var(--navy)">${money(pol.amount)}</b></p></div>` : ''}
-  </div>`, `<a class="btn btn-ghost btn-sm" href="#/trip/${t.id}">${tr('صفحة الرحلة', 'Trip page')}</a>`);
+  </div>
+  ${['confirmed', 'completed'].includes(b.status) ? `<section class="tk-section" id="ticket-sec" aria-label="${tr('التذكرة', 'Ticket')}"><div class="row between wrapx no-print" style="margin:26px 0 12px"><h2 style="font-size:20px">${tr('تذكرتك', 'Your ticket')}</h2><span class="small muted">${tr('الوجه والظهر. اطبعها أو احفظها PDF أو اعرضها من الموبايل.', 'Front and back. Print it, save as PDF or show it on your phone.')}</span></div>${ticketHTML(b)}</section>`
+    : b.status === 'pending_payment' ? `<div class="callout" style="margin-top:20px">${ic('ticket')}<div>${tr('التذكرة هتظهر هنا أول ما الدفع يتم.', 'Your ticket appears here as soon as payment is done.')}</div></div>` : ''}`, `<a class="btn btn-ghost btn-sm" href="#/trip/${t.id}">${tr('صفحة الرحلة', 'Trip page')}</a>`);
+}
+ACTIONS['tk-goto'] = (el, e) => { const s = $('#ticket-sec'); if (s) { if (e) e.preventDefault(); s.scrollIntoView({ behavior: 'smooth', block: 'start' }); } };
+/** meeting details + maps on the booking page */
+function bookingMeetCard(t, d) {
+  const mi = meetInfo(t, d), place = mi.place, route = routePoints(t);
+  if (!t.meet && route.length < 2) return '';
+  return `<div class="card" style="grid-column:1/-1"><div class="card-h"><h3>${mi.mode === 'flight' ? tr('السفر بالطيران', 'Your flight') : tr('التجمع وخط السير', 'Meeting & route')}</h3>${route.length > 1 ? `<a class="btn-link small" href="#/trip/${t.id}" data-a="none">${tr('البرنامج كامل', 'Full itinerary')}</a>` : ''}</div><div class="card-pad">
+    ${tkMeetBlock(t, d)}
+    <div class="grid g2" style="gap:16px;align-items:start">${hasLL(place) ? `<div><h4 class="small" style="margin-bottom:6px">${mi.mode === 'flight' ? tr('المطار', 'Airport') : tr('نقطة التجمع', 'Meeting point')}</h4>${mapBlock([{ name: place.name, lat: place.lat, lng: place.lng, tag: mi.mode === 'flight' ? tr('المطار', 'Airport') : tr('التجمع', 'Meeting') }], { height: 220, route: false, title: tr('نقطة التجمع', 'Meeting point') })}</div>` : ''}
+    ${route.length > 1 ? `<div><h4 class="small" style="margin-bottom:6px">${tr('خط سير الرحلة', 'Trip route')}</h4>${mapBlock(route, { height: 220, title: tr('خط سير الرحلة', 'Trip route') })}</div>` : ''}</div></div></div>`;
 }
 ACTIONS['cancel-open'] = async (el) => {
   const b = byId(db.bookings, el.dataset.id); let text;
@@ -3735,6 +5286,175 @@ FORMS['me-pass'] = async (f) => {
   finally { busy(btn, false); }
 };
 
+/* ---------- 7b. Trip ticket (front + back), QR verification page, trip-day reminders card ----------
+   The ticket is proof of a booking made through UTravel. Anti-forgery: a QR with the booking's secret
+   token that opens #/verify/<ref>.<token> (checked on the server), a watermark built from the booking
+   code, and micro-text along the edges. */
+const TICKET_CSS = `
+.tk-wrap{display:grid;gap:18px;justify-items:center}
+.tk{position:relative;width:100%;max-width:820px;background:#FFFDF8;border-radius:22px;overflow:hidden;color:#23303D;box-shadow:0 10px 34px rgba(20,31,42,.14),0 0 0 1px #E7DFCD;isolation:isolate;font-size:14px;line-height:1.55}
+.tk-wm{position:absolute;inset:0;z-index:-1;opacity:1;pointer-events:none;background-repeat:repeat}
+.tk-emb{position:absolute;inset-inline-start:50%;top:52%;width:300px;height:300px;transform:translate(-50%,-50%);opacity:.05;z-index:-1;pointer-events:none}
+[dir=rtl] .tk-emb{transform:translate(50%,-50%)}
+.tk-emb svg{width:100%;height:100%}
+.tk-micro{position:absolute;inset-inline:0;height:12px;font:600 7px/12px ui-monospace,Menlo,monospace;letter-spacing:.18em;color:#9B8656;white-space:nowrap;overflow:hidden;opacity:.85;direction:ltr;text-align:left}
+.tk-micro.t{top:0}.tk-micro.b{bottom:0}
+.tk-h{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 24px 16px;background:linear-gradient(120deg,#14212D,#1E3F5B 62%,#2B5A80);color:#fff;margin-top:12px}
+.tk-h .ut-word{font-size:30px}.tk-h .ut-tag{font-size:11px}
+.tk-kind{text-align:center;font-size:12px;letter-spacing:.14em;color:#E5D3A8;text-transform:uppercase}
+.tk-kind b{display:block;font-size:18px;letter-spacing:0;color:#fff;text-transform:none}
+.tk-co{display:flex;align-items:center;gap:10px;font-weight:700;font-size:14px;text-align:end}
+.tk-co small{display:block;font-weight:500;color:#C9D6E2;font-size:11.5px}
+.tk-body{display:grid;grid-template-columns:1fr 210px}
+.tk-main{padding:18px 24px 16px}
+.tk-stub{position:relative;border-inline-start:2px dashed #D9CDB2;padding:18px 18px 16px;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;background:rgba(246,238,221,.45)}
+.tk-stub::before,.tk-stub::after{content:"";position:absolute;inset-inline-start:-13px;width:24px;height:24px;border-radius:50%;background:var(--tk-bg,#F7F5F0);box-shadow:inset 0 0 0 1px #E7DFCD}
+.tk-stub::before{top:-12px}.tk-stub::after{bottom:-12px}
+.tk-ref{font:700 19px/1.2 ui-monospace,Menlo,monospace;color:#1E3F5B;letter-spacing:.04em;direction:ltr}
+.tk-stub .qr{width:150px;height:150px;border-radius:10px;box-shadow:0 0 0 1px #E7DFCD}
+.tk-lbl{font-size:11px;color:#6B7580;font-weight:600;letter-spacing:.02em}
+.tk-title{font-size:20px;font-weight:800;color:#1E3F5B;line-height:1.4;margin:0}
+.tk-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 16px;margin:14px 0}
+.tk-grid b{display:block;color:#1E3F5B;font-size:14.5px}
+.tk-meet{display:flex;gap:12px;align-items:flex-start;background:#F2F6FA;border:1px solid #DCE6EF;border-radius:14px;padding:10px 14px;margin:4px 0 14px}
+.tk-meet .tk-ic{width:34px;height:34px;border-radius:10px;background:#1E3F5B;color:#fff;display:grid;place-items:center;flex:none}
+.tk-meet .tk-ic svg{width:18px;height:18px}
+.tk-meet b{color:#1E3F5B}.tk-meet .warn{color:#8F6420;font-weight:700;font-size:12.5px}
+.tk-lead{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:13px;margin-bottom:8px}
+.tk-lead b{color:#1E3F5B}
+.tk table{width:100%;border-collapse:collapse;font-size:13px;margin:6px 0 10px}
+.tk th{font-size:11.5px;color:#6B7580;font-weight:600;text-align:start;padding:6px 8px;border-bottom:1px solid #E3DAC6;background:rgba(246,238,221,.6)}
+.tk td{padding:6px 8px;border-bottom:1px solid #EFE8D9;text-align:start}
+.tk .num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.tk-kid{display:inline-block;background:#E8F2EE;color:#2C7560;border-radius:6px;padding:0 6px;font-size:11.5px;font-weight:700}
+.tk-sum{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:6px}
+.tk-sum div{background:#fff;border:1px solid #E7DFCD;border-radius:12px;padding:8px 10px}
+.tk-sum b{display:block;color:#1E3F5B;font-size:15px}
+.tk-sum .tot{background:#1E3F5B;border-color:#1E3F5B}.tk-sum .tot .tk-lbl{color:#C9D6E2}.tk-sum .tot b{color:#fff}
+.tk-sum .due b{color:#2C7560}.tk-sum .due.owed b{color:#A8443F}
+.tk-seal{display:inline-flex;align-items:center;gap:6px;border:1.5px solid #2C7560;color:#2C7560;border-radius:999px;padding:3px 10px;font-weight:800;font-size:11.5px;transform:rotate(-3deg)}
+.tk-seal svg{width:14px;height:14px}
+.tk-f{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:10px 24px 22px;border-top:1px dashed #E3DAC6;font-size:11.5px;color:#6B7580}
+.tk-back .tk-main{padding:22px 28px 18px}
+.tk-back h3{font-size:15px;color:#1E3F5B;margin:14px 0 6px;display:flex;gap:8px;align-items:center}
+.tk-back h3 svg{width:17px;height:17px;color:#C8A96E}
+.tk-back ul{margin:0;padding-inline-start:20px}
+.tk-back li{margin:3px 0}
+.tk-proof{margin-top:16px;border:1.5px solid #C8A96E;border-radius:14px;padding:12px 14px;background:rgba(246,238,221,.55);display:flex;gap:12px;align-items:center}
+.tk-proof .qr{width:84px;height:84px;flex:none}
+.tk-url{font:11px ui-monospace,Menlo,monospace;color:#3D6C93;word-break:break-all;direction:ltr;display:block;text-align:left}
+.tk-void{position:absolute;inset:0;display:grid;place-items:center;z-index:3;pointer-events:none}
+.tk-void span{border:4px solid #A8443F;color:#A8443F;font-weight:900;font-size:40px;padding:6px 22px;border-radius:14px;transform:rotate(-14deg);background:rgba(255,255,255,.75)}
+@media (max-width:640px){.tk{font-size:13px;border-radius:18px}.tk-body{grid-template-columns:1fr}.tk-stub{border-inline-start:0;border-top:2px dashed #D9CDB2;flex-direction:row;flex-wrap:wrap;justify-content:center}.tk-stub::before,.tk-stub::after{display:none}.tk-grid{grid-template-columns:1fr 1fr}.tk-sum{grid-template-columns:1fr 1fr}.tk-h{flex-wrap:wrap;padding:14px 16px}.tk-h .ut-word{font-size:24px}.tk-main{padding:14px 14px 12px}.tk-co{text-align:start}.tk table{font-size:12px}.tk-f{flex-direction:column;align-items:flex-start;padding:10px 14px 20px}}
+@media print{.tk{box-shadow:none;border:1px solid #D9CDB2;break-inside:avoid}.tk-back{break-before:page}.tk-h,.tk-sum .tot,.tk-meet .tk-ic{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+`;
+/** background watermark: the booking code + UTravel repeated diagonally (unique to each ticket) */
+function tkWatermark(b) {
+  const txt = `UTravel · ${b.ref} · UTravel`;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="360" height="150"><defs><pattern id="g" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M0 12 Q6 0 12 12 T24 12" fill="none" stroke="#C8A96E" stroke-opacity=".16" stroke-width=".7"/></pattern></defs><rect width="360" height="150" fill="url(#g)"/><text x="10" y="92" transform="rotate(-16 180 75)" font-family="Georgia,serif" font-size="17" font-weight="700" fill="#1E3F5B" fill-opacity=".055" letter-spacing="2">${txt}</text></svg>`;
+  return `background-image:url('data:image/svg+xml;utf8,${encodeURIComponent(svg).replace(/'/g, '%27')}')`;
+}
+const tkMicro = (b) => Array(14).fill(`UTRAVEL · VERIFIED BOOKING · ${b.ref} · `).join('');
+function tkMeetBlock(t, d) {
+  const mi = meetInfo(t, d);
+  if (mi.mode === 'flight') {
+    const a = mi.airport || {};
+    return `<div class="tk-meet"><span class="tk-ic">${ic('flag')}</span><div><b>${tr('الطيارة', 'Flight')} ${mi.flightNo ? `<span dir="ltr">${esc(mi.flightNo)}</span> ` : ''}${mi.flightAt ? tr('الساعة ', 'at ') + fmtTime(mi.flightAt) : ''}</b><div>${esc(a.name || '')}${a.terminal ? ` – ${tr('صالة', 'Terminal')} ${esc(a.terminal)}` : ''}</div>
+      ${mi.meetAt ? `<div class="warn">${tr(`لازم توصل المطار قبل الساعة ${fmtTime(mi.meetAt)} (٣ ساعات على الأقل قبل الطيارة).`, `Be at the airport by ${fmtTime(mi.meetAt)} (at least 3 hours before take‑off).`)}</div>` : ''}</div></div>`;
+  }
+  const p = mi.point || {};
+  if (!p.name && !mi.meetAt) return '';
+  return `<div class="tk-meet"><span class="tk-ic">${ic(mi.mode === 'self' ? 'pin' : 'bus')}</span><div><b>${mi.mode === 'self' ? tr('الاستقبال', 'Check‑in') : tr('تجمع الأتوبيس', 'Coach meeting')}${mi.meetAt ? ' ' + tr('الساعة ', 'at ') + fmtTime(mi.meetAt) : ''}</b><div>${esc(p.name || '')}${p.address ? ` – ${esc(p.address)}` : ''}</div>${mi.meetAt ? `<div class="warn">${tr('اوصل قبل الميعاد بربع ساعة. الأتوبيس مش بيستنى.', 'Arrive 15 minutes early — the coach won’t wait.')}</div>` : ''}</div></div>`;
+}
+/** front + back of the ticket */
+function ticketHTML(b) {
+  const t = tripById(b.tripId), d = depById(b.departureId), c = compById(b.companyId), u = userById(b.customerId) || {};
+  const lines = bookingLines(b), lead = b.travelers[0] || {}, kids = lines.filter((x) => x.kind === 'child').length, adults = lines.length - kids;
+  const paidAmt = ['paid', 'partially_refunded', 'refunded'].includes(b.paymentStatus) ? b.total : 0, due = Math.max(0, (b.total || 0) - paidAmt), valid = ['confirmed', 'completed'].includes(b.status);
+  const url = ticketUrl(b), qr = qrSVG(url), wm = tkWatermark(b), emb = `<div class="tk-emb" aria-hidden="true">${brandT()}</div>`, micro = `<div class="tk-micro t" aria-hidden="true">${tkMicro(b)}</div><div class="tk-micro b" aria-hidden="true">${tkMicro(b)}</div>`;
+  const voidStamp = valid ? '' : `<div class="tk-void"><span>${b.status === 'cancelled' || b.status === 'refunded' ? tr('ملغاة', 'CANCELLED') : tr('غير سارية', 'NOT VALID')}</span></div>`;
+  const pol = L(t.policy), polShort = pol.length > 260 ? pol.slice(0, 257) + '…' : pol;
+  const notes = L(t.ticketNotes || {}), mi = meetInfo(t, d);
+  const steps = mi.mode === 'flight'
+    ? [tr('اوصل المطار قبل ميعاد الطيارة بـ٣ ساعات على الأقل، ومعاك بطاقة الرقم القومي أو جواز السفر لكل مسافر.', 'Reach the airport at least 3 hours before take‑off with ID or passport for every traveller.'), tr('اتوجه لصالة السفر المكتوبة على التذكرة، ومندوب الشركة هيقابلك عند كاونتر السفر.', 'Go to the terminal on your ticket; the company rep meets you at check‑in.')]
+    : [tr('اوصل نقطة التجمع قبل الميعاد بربع ساعة على الأقل. الأتوبيس بيتحرك في ميعاده.', 'Be at the meeting point at least 15 minutes early. The coach leaves on time.'), tr('خلي معاك بطاقة الرقم القومي لكل مسافر بالغ، وشهادة ميلاد أو صورة منها للأطفال.', 'Carry ID for every adult and a birth certificate (or copy) for children.')];
+  steps.push(tr('اعرض التذكرة (مطبوعة أو على الموبايل) على مشرف الرحلة علشان يمسح الكود.', 'Show this ticket (printed or on your phone) so the host can scan the code.'), tr('أي تغيير في الميعاد بيوصلك كإشعار على المنصة. التذكير بيوصلك قبل الرحلة بيوم ويوم الرحلة.', 'Any change is sent to you on UTravel; you’re reminded the day before and on the day.'));
+  const front = `<article class="tk tk-front" aria-label="${tr('التذكرة – الوجه', 'Ticket – front')}"><div class="tk-wm" style="${wm}"></div>${emb}${micro}${voidStamp}
+    <header class="tk-h">${brandLogo({ variant: 'dark', tagline: true })}<div class="tk-kind">${tr('تذكرة رحلة', 'Trip ticket')}<b>${tr('إثبات حجز', 'Booking proof')}</b></div><div class="tk-co">${coLogo(c)}<div>${esc(L(c.name))}<small>${tr('الشركة المنظمة', 'Tour operator')} · <span dir="ltr">${esc(c.phone || '')}</span></small></div></div></header>
+    <div class="tk-body"><div class="tk-main">
+      <h2 class="tk-title">${esc(L(t.title))}</h2>
+      <div class="tk-grid"><div><span class="tk-lbl">${tr('السفر', 'Departs')}</span><b>${fmtD(d.start, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}</b></div><div><span class="tk-lbl">${tr('العودة', 'Returns')}</span><b>${fmtD(d.end, { weekday: 'long', day: 'numeric', month: 'long' })}</b></div><div><span class="tk-lbl">${tr('الوجهة والمدة', 'Destination & length')}</span><b>${esc(L(destById(t.destId).name))} · ${nightsLabel(t.days)}</b></div>
+        <div><span class="tk-lbl">${tr('الإقامة', 'Stay')}</span><b class="small">${esc(L(t.accommodation)).slice(0, 70)}</b></div><div><span class="tk-lbl">${tr('الانتقالات', 'Transport')}</span><b class="small">${esc(L(t.transport)).slice(0, 70)}</b></div><div><span class="tk-lbl">${tr('عدد الأفراد', 'Travellers')}</span><b>${tr(`${lines.length} (${adults} بالغ${kids ? '، ' + kids + ' طفل' : ''})`, `${lines.length} (${adults} adult${adults === 1 ? '' : 's'}${kids ? ', ' + kids + ' child' + (kids === 1 ? '' : 'ren') : ''})`)}</b></div></div>
+      ${tkMeetBlock(t, d)}
+      <div class="tk-lead"><span class="tk-lbl">${tr('صاحب الحجز', 'Booked by')}:</span><b>${esc(lead.name || u.name || '')}</b>${lead.phone || u.phone ? `<span dir="ltr">${esc(lead.phone || u.phone)}</span>` : ''}${u.email ? `<span dir="ltr">${esc(u.email)}</span>` : ''}</div>
+      <table><thead><tr><th>#</th><th>${tr('الاسم', 'Name')}</th><th>${tr('السن', 'Age')}</th><th>${tr('الفئة', 'Fare')}</th><th>${tr('السعر', 'Price')}</th></tr></thead><tbody>${lines.map((x, i) => `<tr><td>${i + 1}</td><td><b>${esc(x.name)}</b>${i === 0 ? ` <small>(${tr('الأساسي', 'lead')})</small>` : ''}</td><td class="num">${esc(x.age)}</td><td>${x.kind === 'child' ? `<span class="tk-kid">${tr('طفل', 'Child')} ${bandLabel(x.band)}</span>` : tr('بالغ', 'Adult')}</td><td class="num">${x.price ? money(x.price) : tr('مجانًا', 'Free')}</td></tr>`).join('')}</tbody></table>
+      <div class="tk-sum"><div><span class="tk-lbl">${tr('السعر للفرد (بالغ)', 'Per adult')}</span><b class="num">${money(b.unitPrice)}</b></div><div><span class="tk-lbl">${b.discount ? tr('الخصم', 'Discount') : tr('قبل الخصم', 'Subtotal')}</span><b class="num">${b.discount ? '− ' + money(b.discount) : money(b.subtotal || b.total)}</b></div><div class="tot"><span class="tk-lbl">${tr('إجمالي الحجز', 'Booking total')}</span><b class="num">${money(b.total)}</b></div><div class="due ${due ? 'owed' : ''}"><span class="tk-lbl">${tr('المتبقي على العميل', 'Balance due')}</span><b class="num">${due ? money(due) : tr('٠ – مدفوع بالكامل', '0 – paid in full')}</b></div></div>
+      ${b.refunded ? `<p class="tk-lbl" style="margin-top:6px">${tr(`تم رد ${money(b.refunded)} للعميل.`, `${money(b.refunded)} refunded.`)}</p>` : ''}
+    </div>
+    <aside class="tk-stub"><span class="tk-lbl">${tr('كود الحجز', 'Booking code')}</span><span class="tk-ref">${esc(b.ref)}</span>${qr}<span class="tk-lbl">${tr('امسح الكود للتحقق من الحجز', 'Scan to verify this booking')}</span>${valid ? `<span class="tk-seal">${ic('check')}${tr('عميل UTravel – حجز مؤكد', 'UTravel customer – confirmed')}</span>` : ''}</aside></div>
+    <footer class="tk-f"><span>${tr('صادرة من منصة UTravel', 'Issued by UTravel')} · ${fmtD(b.paidAt || b.createdAt)}</span><span>${tr('التذكرة دي إثبات إن الحجز اتعمل ودُفع عن طريق المنصة.', 'This ticket proves the booking was made and paid through UTravel.')}</span></footer></article>`;
+  const back = `<article class="tk tk-back" aria-label="${tr('التذكرة – الظهر', 'Ticket – back')}"><div class="tk-wm" style="${wm}"></div>${emb}${micro}
+    <div class="tk-main">
+      <div class="row between"><b style="color:#1E3F5B;font-size:16px">${tr('تعليمات وملاحظات', 'Instructions & notes')}</b><span class="tk-ref" style="font-size:14px">${esc(b.ref)}</span></div>
+      <h3>${ic('info')}${tr('قبل السفر', 'Before you go')}</h3><ul>${steps.map((x) => `<li>${x}</li>`).join('')}</ul>
+      ${notes ? `<h3>${ic('doc')}${tr('ملاحظات من الشركة', 'Notes from the company')}</h3><p>${esc(notes)}</p>` : ''}
+      <h3>${ic('refund')}${tr('سياسة الإلغاء (مختصرة)', 'Cancellation policy (short)')}</h3><p>${esc(polShort)}</p><p class="tk-lbl">${tr('طلب الإلغاء بيتعمل من حسابك على UTravel (حجوزاتي ← الحجز ← طلب إلغاء)، والمبلغ بيرجع بنفس طريقة الدفع.', 'Cancel from your UTravel account (My bookings → booking → Request cancellation); refunds go back to the original payment method.')}</p>
+      <div class="tk-proof">${qr}<div><b style="color:#1E3F5B">${tr('إثبات الحجز عن طريق المنصة', 'Proof of booking through UTravel')}</b><p style="margin:2px 0 4px">${tr('الحجز ده اتعمل واتدفع عن طريق منصة UTravel. لأي شك، امسح الكود أو افتح الرابط: هيظهر لك إذا كان الحجز صحيح وساري. أي تذكرة الكود بتاعها مش بيفتح صفحة التحقق على UTravel تعتبر غير صحيحة.', 'This booking was made and paid through UTravel. Scan the code or open the link to check it’s genuine and valid. A ticket whose code doesn’t open the UTravel verification page is not valid.')}</p><span class="tk-url">${esc(url)}</span></div></div>
+      <h3>${ic('phone')}${tr('للتواصل', 'Contacts')}</h3><p>${esc(L(c.name))}: <span dir="ltr">${esc(c.phone || '')}</span> · UTravel: <span dir="ltr">16xxx</span> · <span dir="ltr">support@utravel.eg</span></p>
+    </div></article>`;
+  return `<style>${TICKET_CSS}</style><div class="tk-wrap" id="ticket">${front}${back}</div>`;
+}
+ACTIONS['tk-print'] = () => { document.body.classList.add('print-ticket'); const off = () => { document.body.classList.remove('print-ticket'); window.removeEventListener('afterprint', off); }; window.addEventListener('afterprint', off); window.print(); setTimeout(off, 1500); };
+ACTIONS['tk-download'] = (el) => {
+  const b = byId(db.bookings, el.dataset.id);
+  const html = `<!doctype html><html lang="${LANG}" dir="${LANG === 'ar' ? 'rtl' : 'ltr'}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(tr('تذكرة', 'Ticket') + ' ' + b.ref)}</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Marcellus&display=swap">
+    <style>:root{--f-brand:"Marcellus",Georgia,serif}body{margin:24px;background:#F7F5F0;font-family:"IBM Plex Sans Arabic",Tahoma,sans-serif}.row{display:flex;gap:8px;align-items:center}.between{justify-content:space-between}.small{font-size:13px}svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.ut-logo{display:inline-flex;flex-direction:column;line-height:1}.ut-word{font-family:var(--f-brand);color:#fff;display:inline-flex;align-items:baseline}.ut-t{height:.97em}.ut-tag{font-family:var(--f-brand);color:#E5D3A8;margin-top:.35em;white-space:nowrap}.co-logo{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;color:#fff;font-weight:700;overflow:hidden}.co-logo img{width:100%;height:100%;object-fit:cover}@media print{body{margin:0;background:#fff}@page{size:A4;margin:12mm}}</style>
+    </head><body>${ticketHTML(b)}<script>window.onload=()=>setTimeout(()=>window.print(),400)<\/script></body></html>`;
+  download(`UTravel-ticket-${b.ref}.html`, html, 'text/html;charset=utf-8');
+  toast(tr('تم تنزيل التذكرة. افتحها واطبعها أو احفظها PDF.', 'Ticket downloaded. Open it to print or save as PDF.'));
+};
+
+/* ---- trip-day reminder (dashboard + booking page) ---- */
+function soonTrips() {
+  if (role() !== 'customer') return [];
+  const today = iso(new Date()), tomorrow = iso(addDays(new Date(), 1));
+  return myBookings().filter((b) => b.status === 'confirmed').map((b) => ({ b, d: depById(b.departureId), t: tripById(b.tripId) })).filter((x) => x.d && x.t && (x.d.start === today || x.d.start === tomorrow)).sort((a, c) => a.d.start.localeCompare(c.d.start));
+}
+function reminderCard(x, withMap) {
+  const { b, d, t } = x, mi = meetInfo(t, d), isToday = d.start === iso(new Date()), place = mi.place || {};
+  const what = mi.mode === 'flight' && mi.flightAt ? tr(`الطيارة ${mi.flightNo ? esc(mi.flightNo) + ' ' : ''}الساعة ${fmtTime(mi.flightAt)} – اوصل ${esc(place.name || 'المطار')}${place.terminal ? ' صالة ' + esc(place.terminal) : ''} قبل الساعة ${fmtTime(mi.meetAt)}`, `Flight ${mi.flightNo ? esc(mi.flightNo) + ' ' : ''}at ${fmtTime(mi.flightAt)} — be at ${esc(place.name || 'the airport')}${place.terminal ? ' terminal ' + esc(place.terminal) : ''} by ${fmtTime(mi.meetAt)}`)
+    : mi.meetAt ? tr(`التجمع الساعة ${fmtTime(mi.meetAt)}${place.name ? ' في ' + esc(place.name) : ''}`, `Meet at ${fmtTime(mi.meetAt)}${place.name ? ' – ' + esc(place.name) : ''}`) : tr('شوف تفاصيل التجمع في الحجز.', 'See the meeting details in your booking.');
+  return `<div class="trip-remind ${isToday ? 'today' : ''}" role="status"><div class="tr-h"><span class="tr-ic">${ic('clock')}</span><div class="grow"><b>${isToday ? tr('النهارده رحلتك!', 'Your trip is today!') : tr('رحلتك بكرة!', 'Your trip is tomorrow!')}</b><div class="small">${esc(L(t.title))}</div></div></div>
+    <p class="tr-what">${what}</p>
+    ${withMap && hasLL(place) ? mapBlock([{ name: place.name, lat: place.lat, lng: place.lng, tag: mi.mode === 'flight' ? tr('المطار', 'Airport') : tr('التجمع', 'Meeting') }], { height: 200, route: false, title: tr('مكان التجمع', 'Meeting place') }) : ''}
+    <div class="row wrapx">${hasLL(place) && !withMap ? `<a class="btn btn-sand btn-sm" href="${gmapsDirections(place)}" target="_blank" rel="noopener">${ic('compass')}${tr('الاتجاهات للمكان', 'Directions')}</a>` : ''}<a class="btn btn-ghost btn-sm" href="#/me/booking/${b.ref}">${ic('ticket')}${tr('التذكرة', 'Ticket')}</a></div></div>`;
+}
+
+/* ---- public QR check: #/verify/<ref>.<token> ---- */
+function verifyTicket(code) {
+  const [ref, token] = String(code || '').split('.');
+  const b = db.bookings.find((x) => x.ref === String(ref || '').toUpperCase());
+  if (!b || !b.ticketToken || b.ticketToken !== token) return Promise.resolve({ valid: false });
+  const t = tripById(b.tripId), d = depById(b.departureId), c = compById(b.companyId), u = me();
+  const full = !!u && (u.role === 'admin' || u.id === b.customerId || (u.role === 'company' && u.companyId === b.companyId));
+  const leadFull = (b.travelers[0] || {}).name || '', parts = leadFull.split(' ');
+  return Promise.resolve({ valid: ['confirmed', 'completed'].includes(b.status) && ['paid', 'partially_refunded'].includes(b.paymentStatus), status: b.status, paymentStatus: b.paymentStatus, ref: b.ref, count: b.count, lead: full ? leadFull : parts[0] + (parts[1] ? ' ' + parts[1][0] + '.' : ''), full, trip: t.title, company: c.name, start: d.start, end: d.end, travelers: full ? bookingLines(b) : null });
+}
+function viewVerify(code) {
+  UI.verify = UI.verify && UI.verify.code === code ? UI.verify : { code, res: null, err: null };
+  if (!UI.verify.res && !UI.verify.err && !UI.verify.loading) { UI.verify.loading = true; verifyTicket(code).then((r) => { UI.verify.res = r; }).catch((e) => { UI.verify.err = e; }).finally(() => { UI.verify.loading = false; if (location.hash.startsWith('#/verify/')) render(); }); }
+  const v = UI.verify, r = v.res;
+  const body = !r && !v.err ? `<div class="vf-box"><span class="spin" style="color:var(--teal)"></span><p class="muted">${tr('بنتحقق من الحجز…', 'Checking the booking…')}</p></div>`
+    : v.err ? `<div class="vf-box bad">${ic('alert', 'lg')}<h1>${tr('مش قادرين نتحقق دلوقتي', 'Can’t check right now')}</h1><p>${esc(v.err.message || '')}</p></div>`
+    : !r.valid && !r.ref ? `<div class="vf-box bad"><span class="vf-ic">${ic('x', 'lg')}</span><h1>${tr('التذكرة دي مش صحيحة', 'This ticket is not genuine')}</h1><p>${tr('الكود مش مطابق لأي حجز على UTravel. ممكن تكون التذكرة مزوّرة أو الكود اتنسخ غلط. اطلب من العميل يفتح الحجز من حسابه.', 'The code doesn’t match any UTravel booking. The ticket may be forged or the code copied wrongly. Ask the traveller to open the booking in their account.')}</p></div>`
+    : `<div class="vf-box ${r.valid ? 'ok' : 'warn'}"><span class="vf-ic">${ic(r.valid ? 'check' : 'alert', 'lg')}</span><h1>${r.valid ? tr('حجز صحيح ومؤكد على UTravel', 'Genuine, confirmed UTravel booking') : tr('الحجز موجود بس مش ساري', 'Booking found but not valid')}</h1>
+        ${r.valid ? '' : `<p>${tr('حالة الحجز', 'Status')}: <b>${esc(L((BSTAT[r.status] || {}).l || { ar: r.status, en: r.status }))}</b></p>`}
+        <dl class="dl vf-dl"><dt>${tr('كود الحجز', 'Booking code')}</dt><dd dir="ltr">${esc(r.ref)}</dd><dt>${tr('الرحلة', 'Trip')}</dt><dd>${esc(L(r.trip))}</dd><dt>${tr('الشركة', 'Operator')}</dt><dd>${esc(L(r.company))}</dd><dt>${tr('السفر', 'Departs')}</dt><dd>${fmtD(r.start, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}</dd><dt>${tr('صاحب الحجز', 'Booked by')}</dt><dd>${esc(r.lead)}</dd><dt>${tr('عدد الأفراد', 'Travellers')}</dt><dd>${r.count}</dd></dl>
+        ${r.full && r.travelers ? `<table class="tbl" style="margin-top:10px"><thead><tr><th>#</th><th>${tr('الاسم', 'Name')}</th><th>${tr('السن', 'Age')}</th><th>${tr('الفئة', 'Fare')}</th></tr></thead><tbody>${r.travelers.map((x, i) => `<tr><td>${i + 1}</td><td>${esc(x.name)}</td><td class="num">${esc(x.age)}</td><td>${x.kind === 'child' ? tr('طفل', 'Child') : tr('بالغ', 'Adult')}</td></tr>`).join('')}</tbody></table>` : `<p class="xs muted" style="margin-top:10px">${tr('الأسماء الكاملة بتظهر لصاحب الحجز والشركة المنظمة بس بعد تسجيل الدخول.', 'Full names are shown only to the traveller and the operator when logged in.')}</p>`}</div>`;
+  return publicLayout(`<div class="wrap sec" style="max-width:640px">${body}<p class="small muted" style="text-align:center;margin-top:16px">${tr('صفحة التحقق الرسمية من تذاكر UTravel.', 'The official UTravel ticket check.')}</p></div>`);
+}
+
 /* ---------- 9. Company dashboard (every read goes through the company scope) ---------- */
 const coTrips = () => db.trips.filter((t) => t.companyId === me().companyId && t.status !== 'private');
 const coBookings = () => db.bookings.filter((b) => b.companyId === me().companyId);
@@ -3792,7 +5512,8 @@ function viewCoTripForm(id) {
   const g = coGate(); if (g) return g;
   const t = id ? tripById(id) : null;
   if (id && (!t || t.companyId !== me().companyId)) return dashLayout('co', tr('غير مسموح', 'Not allowed'), `<div class="card">${empty('lock', tr('الرحلة دي مش تبع شركتك', 'This trip doesn’t belong to your company'), '')}</div>`);
-  UI.tf = UI.tf && UI.tf.id === (id || 'new') ? UI.tf : { id: id || 'new', images: t ? t.images.slice() : [], itinerary: t ? t.itinerary.map((x) => ({ ...x })) : [{ day: 1, title: { ar: '', en: '' }, text: { ar: '', en: '' } }] };
+  UI.tf = UI.tf && UI.tf.id === (id || 'new') ? UI.tf : { id: id || 'new', images: t ? t.images.slice() : [], itinerary: t ? t.itinerary.map((x) => ({ ...x, place: x.place ? { ...x.place } : null })) : [{ day: 1, title: { ar: '', en: '' }, text: { ar: '', en: '' } }],
+    meet: t && t.meet ? JSON.parse(JSON.stringify(t.meet)) : { mode: 'bus', point: {}, airport: {} }, bands: t && t.childBands ? t.childBands.map((b) => ({ ...b })) : [], notes: t && t.ticketNotes ? L(t.ticketNotes) : '' };
   const f = UI.tf, lines = (arr) => (arr || []).map((x) => L(x)).join('\n');
   return dashLayout('co', t ? tr('تعديل الرحلة', 'Edit trip') : tr('رحلة جديدة', 'New trip'), `<form data-f="co-trip" novalidate class="stack" data-id="${id || ''}">
     <div class="card card-pad"><h3 style="margin-bottom:14px">${tr('المعلومات الأساسية', 'Basics')}</h3><div class="form-grid">
@@ -3805,17 +5526,66 @@ function viewCoTripForm(id) {
       <label class="upload" style="margin-top:12px">${ic('upload', 'lg')}<div style="margin-top:6px">${tr('اسحب الصور هنا أو اضغط للاختيار (JPG/PNG، أكثر من صورة)', 'Drop photos here or click to choose (JPG/PNG, multiple)')}</div><input type="file" accept="image/*" multiple class="sr" data-ch="tf-img"></label>
       <div class="thumbs" id="tf-thumbs">${f.images.map((im, i) => `<div class="th"><img src="${imgSrc(im)}" alt=""><button type="button" data-a="tf-img-del" data-i="${i}" aria-label="${tr('حذف الصورة', 'Remove photo')}">×</button></div>`).join('')}</div>
       <span class="hint" style="display:block;margin-top:6px">${tr('لو ما رفعتش صور هنستخدم الرسم الخاص بالوجهة.', 'If you don’t upload photos, the destination artwork is used.')}</span></div>
-    <div class="card card-pad"><div class="row between"><h3>${tr('البرنامج اليومي', 'Daily itinerary')}</h3><button type="button" class="btn btn-soft btn-sm" data-a="tf-day-add">${ic('plus')}${tr('إضافة يوم', 'Add day')}</button></div><div style="margin-top:12px" id="tf-days">${f.itinerary.map((x, i) => `<div class="rep-row"><b style="color:var(--teal-700);padding-top:10px">${tr('اليوم', 'Day')} ${i + 1}</b><input class="input" name="it_title_${i}" value="${esc(L(x.title))}" placeholder="${tr('عنوان اليوم', 'Day title')}" aria-label="${tr('عنوان اليوم', 'Day title')}"><textarea class="textarea" name="it_text_${i}" rows="2" style="min-height:44px" placeholder="${tr('تفاصيل اليوم', 'What happens')}" aria-label="${tr('تفاصيل اليوم', 'Details')}">${esc(L(x.text))}</textarea><button type="button" class="icon-btn" data-a="tf-day-del" data-i="${i}" aria-label="${tr('حذف اليوم', 'Remove day')}" ${f.itinerary.length < 2 ? 'disabled' : ''}>${ic('trash')}</button></div>`).join('')}</div></div>
+    <div class="card card-pad"><div class="row between"><h3>${tr('البرنامج اليومي', 'Daily itinerary')}</h3><button type="button" class="btn btn-soft btn-sm" data-a="tf-day-add">${ic('plus')}${tr('إضافة يوم', 'Add day')}</button></div><div style="margin-top:12px" id="tf-days">${f.itinerary.map((x, i) => `<div class="rep-row"><b style="color:var(--teal-700);padding-top:10px">${tr('اليوم', 'Day')} ${i + 1}</b><input class="input" name="it_title_${i}" value="${esc(L(x.title))}" placeholder="${tr('عنوان اليوم', 'Day title')}" aria-label="${tr('عنوان اليوم', 'Day title')}"><textarea class="textarea" name="it_text_${i}" rows="2" style="min-height:44px" placeholder="${tr('تفاصيل اليوم', 'What happens')}" aria-label="${tr('تفاصيل اليوم', 'Details')}">${esc(L(x.text))}</textarea><button type="button" class="icon-btn" data-a="tf-day-del" data-i="${i}" aria-label="${tr('حذف اليوم', 'Remove day')}" ${f.itinerary.length < 2 ? 'disabled' : ''}>${ic('trash')}</button>
+      <div class="rep-place">${ic('pin')}<input class="input" name="it_place_${i}" value="${esc(x.place && x.place.name || '')}" placeholder="${tr('مكان اليوم على الخريطة (اختياري) – مثال: جزيرة الجفتون', 'Place for this day on the map (optional)')}" aria-label="${tr('مكان اليوم', 'Place for this day')}"><input class="input" name="it_ll_${i}" dir="ltr" value="${hasLL(x.place) ? llStr(x.place) : ''}" placeholder="${tr('لينك جوجل ماب أو إحداثيات', 'Google Maps link or coordinates')}" aria-label="${tr('موقع اليوم', 'Location for this day')}"></div></div>`).join('')}</div>
+      ${routePoints({ meet: f.meet, itinerary: f.itinerary }).length ? `<h4 style="margin:16px 0 8px">${tr('معاينة خط السير', 'Route preview')}</h4>${mapBlock(routePoints({ meet: f.meet, itinerary: f.itinerary }), { height: 260, title: tr('معاينة خط السير', 'Route preview') })}` : `<p class="hint" style="margin-top:10px">${tr('لو حددت مكان لكل يوم، العميل هيشوف خريطة تفاعلية بخط سير الرحلة.', 'Add a place for each day and customers get an interactive route map.')}</p>`}</div>
+    ${tripMeetCard(f)}
+    ${tripBandsCard(f)}
     <div class="card card-pad"><h3 style="margin-bottom:14px">${tr('الإقامة والخدمات والسياسة', 'Stay, services & policy')}</h3><div class="form-grid">
       ${inp('accommodation', tr('تفاصيل الإقامة', 'Accommodation'), t ? L(t.accommodation) : '', { full: true })}${inp('transport', tr('تفاصيل الانتقالات', 'Transport'), t ? L(t.transport) : '', { full: true })}
       ${txa('included', tr('يشمل (كل بند في سطر)', 'Included (one per line)'), t ? lines(t.included) : '', { rows: 5 })}${txa('excluded', tr('لا يشمل (كل بند في سطر)', 'Not included (one per line)'), t ? lines(t.excluded) : '', { rows: 5 })}
+      ${txa('ticket_notes', tr('تعليمات وملاحظات للعميل (بتتطبع على ظهر التذكرة)', 'Instructions & notes for the traveller (printed on the back of the ticket)'), f.notes, { full: true, rows: 3, hint: tr('مثال: الشنطة المسموحة، اللبس المناسب، رقم المشرف…', 'e.g. luggage allowance, what to wear, the host’s number…') })}
       ${txa('policy', tr('سياسة الحجز والإلغاء', 'Booking & cancellation policy'), t ? L(t.policy) : tr('إلغاء مجاني حتى ١٤ يومًا قبل السفر واسترداد كامل المبلغ. من ١٤ إلى ٧ أيام يُسترد ٥٠٪. أقل من ٧ أيام لا يوجد استرداد.', 'Free cancellation up to 14 days before with a full refund. 50% between 14 and 7 days. No refund within 7 days.'), { full: true, rows: 3 })}
     </div></div>
     <div class="row" style="justify-content:flex-end;position:sticky;bottom:0;background:var(--bg);padding:12px 0"><a class="btn btn-ghost" href="#/co/trips">${tr('إلغاء', 'Cancel')}</a><button class="btn btn-primary btn-lg" type="submit">${t ? tr('حفظ التعديلات', 'Save changes') : tr('حفظ وإرسال للاعتماد', 'Save & submit for approval')}</button></div>
   </form>`);
 }
-function captureDays(form) { UI.tf.itinerary = UI.tf.itinerary.map((x, i) => ({ day: i + 1, title: { ar: form.elements['it_title_' + i].value, en: LANG === 'en' ? form.elements['it_title_' + i].value : (x.title.en || '') }, text: { ar: form.elements['it_text_' + i].value, en: LANG === 'en' ? form.elements['it_text_' + i].value : (x.text.en || '') } })); }
-const keepForm = (fn) => { const f = $('form[data-f="co-trip"]'); const vals = formData(f); captureDays(f); fn(); render(); const nf = $('form[data-f="co-trip"]'); Object.entries(vals).forEach(([k, v]) => { if (nf.elements[k] && !/^it_/.test(k) && typeof v === 'string') nf.elements[k].value = v; }); };
+function captureDays(form) {
+  UI.tf.itinerary = UI.tf.itinerary.map((x, i) => {
+    const pn = (form.elements['it_place_' + i] || {}).value?.trim() || '', ll = parseLatLng((form.elements['it_ll_' + i] || {}).value);
+    return { day: i + 1, title: { ar: form.elements['it_title_' + i].value, en: LANG === 'en' ? form.elements['it_title_' + i].value : (x.title.en || '') }, text: { ar: form.elements['it_text_' + i].value, en: LANG === 'en' ? form.elements['it_text_' + i].value : (x.text.en || '') }, place: ll ? { name: pn || form.elements['it_title_' + i].value, lat: ll.lat, lng: ll.lng } : null };
+  });
+  captureMeet(form);
+}
+function captureMeet(form) {
+  const v = (n) => (form.elements[n] ? String(form.elements[n].value).trim() : null), m = UI.tf.meet;
+  if (v('meet_name') !== null) m.point = Object.assign({}, m.point, { name: v('meet_name'), address: v('meet_address') || '', lat: v('meet_lat') === '' ? null : +v('meet_lat'), lng: v('meet_lng') === '' ? null : +v('meet_lng') });
+  if (v('airport_code') !== null) { const code = v('airport_code'), ap = AIRPORTS.find((a) => a[0] === code); m.airport = ap ? { code: ap[0], name: LANG === 'en' ? ap[2] : ap[1], terminal: v('airport_terminal') || '', lat: ap[3], lng: ap[4] } : { code: '', name: v('airport_name') || '', terminal: v('airport_terminal') || '', lat: null, lng: null }; m.airportOther = code === 'OTHER'; }
+  UI.tf.bands = UI.tf.bands.map((b, i) => ({ from: v('band_from_' + i), to: v('band_to_' + i), price: v('band_price_' + i) }));
+  if (v('ticket_notes') !== null) UI.tf.notes = v('ticket_notes');
+}
+/* meeting point / flight */
+function tripMeetCard(f) {
+  const m = f.meet, mode = m.mode || 'bus', ap = m.airport || {}, code = m.airportOther ? 'OTHER' : (ap.code || (ap.name ? 'OTHER' : 'CAI'));
+  const seg = [['bus', 'bus', tr('أتوبيس من نقطة تجمع', 'Coach from a meeting point')], ['flight', 'flag', tr('طيران', 'Flight')], ['self', 'pin', tr('وصول ذاتي للمكان', 'Travellers get there themselves')]];
+  const body = mode === 'flight'
+    ? `<div class="form-grid">${sel('airport_code', tr('مطار السفر', 'Departure airport'), [...AIRPORTS.map((a) => [a[0], (LANG === 'en' ? a[2] : a[1]) + ' (' + a[0] + ')']), ['OTHER', tr('مطار تاني…', 'Another airport…')]], code, { attrs: 'data-ch="tf-airport"' })}${inp('airport_terminal', tr('رقم الصالة', 'Terminal'), ap.terminal || '', { ph: tr('مثال: 3', 'e.g. 3') })}${code === 'OTHER' ? inp('airport_name', tr('اسم المطار', 'Airport name'), ap.name || '', { full: true }) : ''}</div>
+       <div class="callout" style="margin-top:12px">${ic('clock')}<div>${tr('ميعاد الطيارة ورقم الرحلة بتحددهم لكل موعد في صفحة المواعيد. ميعاد وصول العميل للمطار لازم يكون قبل الطيارة بـ<b>٣ ساعات على الأقل</b>، والمنصة بتحسبه تلقائيًا.', 'Flight time and number are set per departure. Travellers must reach the airport <b>at least 3 hours</b> before take‑off; we work that time out for you.')}</div></div>`
+    : `<div class="form-grid">${inp('meet_name', mode === 'self' ? tr('مكان الاستقبال (اختياري)', 'Reception point (optional)') : tr('اسم نقطة تجمع الأتوبيس', 'Coach meeting point'), (m.point || {}).name || '', { ph: tr('مثال: ميدان التحرير – أمام المتحف المصري', 'e.g. Tahrir Square – outside the Egyptian Museum') })}${inp('meet_address', tr('العنوان أو علامة مميزة', 'Address or landmark'), (m.point || {}).address || '')}
+       ${mapPicker('meet', m.point, { label: mode === 'self' ? tr('مكان الاستقبال على الخريطة', 'Reception point on the map') : tr('نقطة التجمع على الخريطة', 'Meeting point on the map'), required: mode === 'bus' })}</div>
+       ${mode === 'bus' ? `<p class="hint" style="margin-top:8px">${ic('clock')} ${tr('ميعاد التجمع بتحدده لكل موعد في صفحة المواعيد.', 'The meeting time is set per departure on the Departures page.')}</p>` : ''}`;
+  return `<div class="card card-pad" id="tf-meet"><h3>${tr('التجمع والسفر', 'Meeting & travel')}</h3><p class="hint" style="margin:4px 0 12px">${tr('بيظهر للعميل في صفحة الرحلة وعلى التذكرة وفي التذكير قبل الرحلة بيوم ويومها.', 'Shown on the trip page, on the ticket and in the reminders the day before and on the day.')}</p>
+    <div class="seg seg-block" role="radiogroup" aria-label="${tr('طريقة السفر', 'How travellers get there')}" style="margin-bottom:14px">${seg.map(([v, i, l]) => `<button type="button" role="radio" aria-checked="${mode === v}" class="${mode === v ? 'on' : ''}" data-a="tf-mode" data-v="${v}">${ic(i)}${l}</button>`).join('')}</div>${body}</div>`;
+}
+ACTIONS['tf-mode'] = (el) => keepForm(() => { UI.tf.meet.mode = el.dataset.v; });
+CHANGES['tf-airport'] = () => keepForm(() => {});
+/* child prices by age */
+function tripBandsCard(f) {
+  return `<div class="card card-pad" id="tf-bands"><div class="row between wrapx"><h3>${tr('أسعار الأطفال حسب السن', 'Child prices by age')}</h3>${f.bands.length < 5 ? `<button type="button" class="btn btn-soft btn-sm" data-a="tf-band-add">${ic('plus')}${tr('إضافة شريحة', 'Add age band')}</button>` : ''}</div>
+    <p class="hint" style="margin:4px 0 12px">${tr('حدد كل شريحة سن والسعر بالجنيه للطفل فيها. أي حد سنه برا الشرائح بيدفع سعر الفرد العادي، وسعر الطفل عمره ما يزيد عن سعر الفرد في الموعد.', 'Set each age band and its price in EGP. Anyone outside the bands pays the normal per‑person price, and a child is never charged more than an adult.')}</p>
+    ${f.bands.length ? `<div class="bands">${f.bands.map((b, i) => `<div class="band-row"><span class="lbl">${tr('من سن', 'From age')}</span><input class="input" type="number" min="0" max="17" name="band_from_${i}" value="${esc(b.from ?? '')}" aria-label="${tr('من سن', 'From age')}"><span class="lbl">${tr('لحد سن', 'To age')}</span><input class="input" type="number" min="0" max="17" name="band_to_${i}" value="${esc(b.to ?? '')}" aria-label="${tr('لحد سن', 'To age')}"><span class="lbl">${tr('السعر (ج.م)', 'Price (EGP)')}</span><input class="input" type="number" min="0" step="50" name="band_price_${i}" value="${esc(b.price ?? '')}" aria-label="${tr('سعر الطفل', 'Child price')}"><button type="button" class="icon-btn" data-a="tf-band-del" data-i="${i}" aria-label="${tr('حذف الشريحة', 'Remove band')}">${ic('trash')}</button></div>`).join('')}</div><span class="err-msg" id="bands-err" role="alert"></span>`
+      : `<p class="muted small">${tr('مفيش أسعار أطفال. كل المسافرين بيدفعوا نفس السعر.', 'No child prices — everyone pays the same.')} <button type="button" class="btn-link" data-a="tf-band-preset">${tr('استخدم شرائح جاهزة (تحت ٢ مجانًا، ٢–٥، ٦–١١)', 'Use a starter set (under 2 free, 2–5, 6–11)')}</button></p>`}</div>`;
+}
+ACTIONS['tf-band-add'] = () => keepForm(() => { const last = UI.tf.bands[UI.tf.bands.length - 1]; const from = last && last.to !== '' && last.to != null ? Math.min(17, +last.to + 1) : 0; UI.tf.bands.push({ from, to: Math.min(17, from + 3), price: '' }); });
+ACTIONS['tf-band-del'] = (el) => keepForm(() => UI.tf.bands.splice(+el.dataset.i, 1));
+ACTIONS['tf-band-preset'] = () => keepForm(() => { const bp = +(($('form[data-f="co-trip"]').elements.basePrice || {}).value) || 0; UI.tf.bands = [{ from: 0, to: 1, price: 0 }, { from: 2, to: 5, price: Math.round(bp * 0.5 / 50) * 50 }, { from: 6, to: 11, price: Math.round(bp * 0.75 / 50) * 50 }]; });
+function checkBands(bands) {
+  const bs = bands.map((b) => ({ from: b.from === '' || b.from == null ? NaN : +b.from, to: b.to === '' || b.to == null ? NaN : +b.to, price: b.price === '' || b.price == null ? NaN : +b.price }));
+  for (const b of bs) { if (![b.from, b.to, b.price].every(Number.isFinite)) return { err: tr('كمّل كل خانات الشرائح (من، لحد، السعر).', 'Fill every band (from, to, price).') }; if (!Number.isInteger(b.from) || !Number.isInteger(b.to) || b.from < 0 || b.to > 17 || b.from > b.to) return { err: tr('السن من ٠ لـ ١٧، و"من" قبل "لحد".', 'Ages run 0–17, and “from” must not be after “to”.') }; if (b.price < 0) return { err: tr('السعر مينفعش يكون بالسالب.', 'Price can’t be negative.') }; }
+  const s = bs.slice().sort((a, b) => a.from - b.from); for (let i = 1; i < s.length; i++) if (s[i].from <= s[i - 1].to) return { err: tr('الشرائح متداخلة. كل سن يكون في شريحة واحدة بس.', 'Bands overlap — each age belongs to one band only.') };
+  return { bands: s };
+}
+const keepForm = (fn) => { const f = $('form[data-f="co-trip"]'); const vals = formData(f); captureDays(f); fn(); render(); const nf = $('form[data-f="co-trip"]'); Object.entries(vals).forEach(([k, v]) => { if (nf.elements[k] && !/^(it_|band_|meet_|airport_|ticket_notes)/.test(k) && typeof v === 'string') nf.elements[k].value = v; }); };
 ACTIONS['tf-day-add'] = () => keepForm(() => UI.tf.itinerary.push({ day: UI.tf.itinerary.length + 1, title: { ar: '', en: '' }, text: { ar: '', en: '' } }));
 ACTIONS['tf-day-del'] = (el) => keepForm(() => UI.tf.itinerary.splice(+el.dataset.i, 1));
 ACTIONS['tf-img-del'] = (el) => keepForm(() => UI.tf.images.splice(+el.dataset.i, 1));
@@ -3824,13 +5594,27 @@ FORMS['co-trip'] = (f) => {
   captureDays(f);
   const d = validate(f, { title_ar: ['req', (v) => v.length >= 10 || tr('العنوان قصير جدًا.', 'Title is too short.')], destId: ['req'], catId: ['req'], days: ['req', 'int', (v) => (+v >= 1 && +v <= 21) || tr('من ١ إلى ٢١ يوم.', '1 to 21 days.')], basePrice: ['req', 'pos'], summary: ['req'], desc: ['req', (v) => v.length >= 40 || tr('اكتب وصفًا أوضح (٤٠ حرف على الأقل).', 'Write a fuller description (40+ characters).')], accommodation: ['req'], transport: ['req'], included: ['req'], policy: ['req'] }); if (!d) return;
   if (UI.tf.itinerary.some((x) => !x.title.ar.trim())) return toast(tr('اكتب عنوان لكل يوم في البرنامج.', 'Give every itinerary day a title.'), 'bad');
+  const badLL = UI.tf.itinerary.findIndex((x, i) => (f.elements['it_ll_' + i] || {}).value?.trim() && !x.place);
+  if (badLL >= 0) { toast(tr(`مش قادرين نقرا موقع اليوم ${badLL + 1}. الصق اللينك الطويل أو الإحداثيات.`, `Couldn’t read the location for day ${badLL + 1}. Paste the long link or coordinates.`), 'bad'); f.elements['it_ll_' + badLL].focus(); return; }
+  const m = UI.tf.meet, fieldErr = (name, msg) => { const fe = (f.elements[name] || {}).closest ? f.elements[name].closest('.field') : null; if (fe) { fe.classList.add('err'); $('.err-msg', fe).textContent = msg; fe.scrollIntoView({ block: 'center' }); } else toast(msg, 'bad'); };
+  if (m.mode === 'bus') {
+    if (!(m.point && m.point.name)) return fieldErr('meet_name', tr('اكتب اسم نقطة التجمع.', 'Name the meeting point.'));
+    if (!hasLL(m.point)) return fieldErr('meet_link', tr('حدد نقطة التجمع على الخريطة أو الصق لينك جوجل ماب.', 'Pin the meeting point on the map or paste a Google Maps link.'));
+  }
+  if (m.mode === 'flight') {
+    if (!(m.airport && m.airport.name)) return fieldErr('airport_name', tr('اكتب اسم المطار.', 'Enter the airport name.'));
+    if (!(m.airport.terminal || '').trim()) return fieldErr('airport_terminal', tr('اكتب رقم الصالة.', 'Enter the terminal.'));
+  }
+  const bandsOk = checkBands(UI.tf.bands); if (bandsOk.err) { const e = $('#bands-err'); if (e) { e.textContent = bandsOk.err; e.closest('.card').scrollIntoView({ block: 'center' }); } return; }
+  const meetOut = m.mode === 'flight' ? { mode: 'flight', airport: { code: m.airport.code || '', name: m.airport.name, terminal: m.airport.terminal, lat: m.airport.lat ?? null, lng: m.airport.lng ?? null } }
+    : { mode: m.mode, point: hasLL(m.point) || (m.point && m.point.name) ? { name: m.point.name || '', address: m.point.address || '', lat: hasLL(m.point) ? +m.point.lat : null, lng: hasLL(m.point) ? +m.point.lng : null } : null };
   const P2 = (v, old) => (LANG === 'en' ? { ar: (old && old.ar) || v, en: v } : { ar: v, en: (old && old.en) || '' });
   const split = (s) => s.split('\n').map((x) => x.trim()).filter(Boolean).map((x) => ({ ar: x, en: LANG === 'en' ? x : '' }));
   const id = f.dataset.id; const destArt = destById(d.destId).art;
   const saved = tx((x) => {
     let t = id && byId(x.trips, id);
     if (t) assertCompanyOwns(x, t);
-    const data = { title: { ar: d.title_ar, en: d.title_en }, destId: d.destId, catId: d.catId, days: +d.days, basePrice: +d.basePrice, summary: P2(d.summary, t && t.summary), desc: P2(d.desc, t && t.desc), accommodation: P2(d.accommodation, t && t.accommodation), transport: P2(d.transport, t && t.transport), included: split(d.included), excluded: split(d.excluded || ''), policy: P2(d.policy, t && t.policy), itinerary: UI.tf.itinerary, images: UI.tf.images.length ? UI.tf.images : ['art:' + destArt + ':0', 'art:' + destArt + ':1', 'art:' + destArt + ':2'] };
+    const data = { title: { ar: d.title_ar, en: d.title_en }, destId: d.destId, catId: d.catId, days: +d.days, basePrice: +d.basePrice, summary: P2(d.summary, t && t.summary), desc: P2(d.desc, t && t.desc), accommodation: P2(d.accommodation, t && t.accommodation), transport: P2(d.transport, t && t.transport), included: split(d.included), excluded: split(d.excluded || ''), policy: P2(d.policy, t && t.policy), itinerary: UI.tf.itinerary, meet: meetOut, childBands: bandsOk.bands, ticketNotes: P2(UI.tf.notes || '', t && t.ticketNotes), images: UI.tf.images.length ? UI.tf.images : ['art:' + destArt + ':0', 'art:' + destArt + ':1', 'art:' + destArt + ':2'] };
     if (t) { Object.assign(t, data); if (t.status === 'rejected') t.status = 'pending'; return t; }
     t = { id: uid('t'), companyId: me().companyId, status: 'pending', createdAt: new Date().toISOString(), popular: 0, seats: 30, ...data };
     x.trips.push(t);
@@ -3854,7 +5638,7 @@ function viewCoDepartures(id) {
     ${t.status === 'pending' ? `<div class="callout warn" style="margin-bottom:16px">${ic('clock')}<div>${tr('الرحلة بانتظار اعتماد الإدارة. تقدر تضيف مواعيدها دلوقتي، وهتظهر للعملاء أول ما تتعتمد.', 'This trip is awaiting approval. Add its dates now — they’ll be visible once it’s approved.')}</div></div>` : ''}
     ${dataTable({ id: 'codeps-' + id, rows, defaultSort: 'start', defaultDir: 'asc', search: false, emptyIcon: 'cal', emptyTitle: tr('مفيش مواعيد لسه', 'No departures yet'), emptyText: tr('أضف أول موعد بسعره وعدد مقاعده علشان العملاء يقدروا يحجزوا.', 'Add the first date with its price and seats so customers can book.'),
       filters: [{ key: 'when', label: tr('كل المواعيد', 'All dates'), options: [['up', tr('القادمة', 'Upcoming')], ['past', tr('السابقة', 'Past')]], test: (r, v) => (v === 'up' ? new Date(r.start) > TODAY : new Date(r.start) <= TODAY) }],
-      cols: [{ key: 'start', label: tr('السفر', 'Departs'), render: (r) => `<b style="color:var(--navy)">${fmtD(r.start, { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' })}</b>` }, { key: 'end', label: tr('العودة', 'Returns'), render: (r) => fmtD(r.end) }, { key: 'price', label: tr('السعر للفرد', 'Per person'), render: (r) => `<span class="num">${money(r.price)}</span>` }, { key: 'seats', label: tr('الإجمالي', 'Total seats'), render: (r) => `<span class="num">${r.seats}</span>` }, { key: 'booked', label: tr('محجوز', 'Booked'), sortVal: (r) => r.si.booked, render: (r) => `<span class="num">${r.si.booked}</span>${r.si.held ? `<div class="xs" style="color:var(--warn)">+${r.si.held} ${tr('معلق', 'on hold')}</div>` : ''}` }, { key: 'remaining', label: tr('متبقي', 'Left'), sortVal: (r) => r.si.remaining, render: (r) => `<b class="num" style="color:${r.si.remaining <= 3 ? 'var(--bad)' : 'var(--teal-700)'}">${r.si.remaining}</b>` }, { key: 'status', label: tr('حالة الحجز', 'Booking status'), render: (r) => badge(DSTAT, r.status === 'open' && r.si.remaining === 0 ? 'full' : r.status) },
+      cols: [{ key: 'start', label: tr('السفر', 'Departs'), render: (r) => `<b style="color:var(--navy)">${fmtD(r.start, { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' })}</b>` }, { key: 'end', label: tr('العودة', 'Returns'), render: (r) => fmtD(r.end) }, { key: 'price', label: tr('السعر للفرد', 'Per person'), render: (r) => `<span class="num">${money(r.price)}</span>` }, { key: 'meetAt', label: (t.meet && t.meet.mode) === 'flight' ? tr('الطيارة / الوصول للمطار', 'Flight / at airport') : tr('التجمع', 'Meeting'), render: (r) => r.flightAt ? `<span class="num">${fmtTime(new Date(r.flightAt))}</span>${r.flightNo ? ` <small class="faint" dir="ltr">${esc(r.flightNo)}</small>` : ''}<div class="xs muted">${tr('في المطار', 'at airport')} ${fmtTime(new Date(r.meetAt))}</div>` : r.meetAt ? `<span class="num">${fmtTime(new Date(r.meetAt))}</span>` : `<span class="xs" style="color:var(--warn)">${tr('لسه متحددش', 'Not set')}</span>` }, { key: 'seats', label: tr('الإجمالي', 'Total seats'), render: (r) => `<span class="num">${r.seats}</span>` }, { key: 'booked', label: tr('محجوز', 'Booked'), sortVal: (r) => r.si.booked, render: (r) => `<span class="num">${r.si.booked}</span>${r.si.held ? `<div class="xs" style="color:var(--warn)">+${r.si.held} ${tr('معلق', 'on hold')}</div>` : ''}` }, { key: 'remaining', label: tr('متبقي', 'Left'), sortVal: (r) => r.si.remaining, render: (r) => `<b class="num" style="color:${r.si.remaining <= 3 ? 'var(--bad)' : 'var(--teal-700)'}">${r.si.remaining}</b>` }, { key: 'status', label: tr('حالة الحجز', 'Booking status'), render: (r) => badge(DSTAT, r.status === 'open' && r.si.remaining === 0 ? 'full' : r.status) },
         { key: '', label: '', sort: false, render: (r) => r.status === 'open' ? `<div class="row" style="gap:6px;justify-content:flex-end"><button class="icon-btn" data-a="dep-open" data-trip="${t.id}" data-id="${r.id}" aria-label="${tr('تعديل', 'Edit')}">${ic('edit')}</button><button class="icon-btn" style="color:var(--bad)" data-a="dep-cancel" data-id="${r.id}" aria-label="${tr('إلغاء الموعد', 'Cancel departure')}">${ic(r.si.booked ? 'ban' : 'trash')}</button></div>` : '' }] })}`,
     `<a class="btn btn-ghost btn-sm" href="#/co/trips">${tr('كل الرحلات', 'All trips')}</a>`);
 }
@@ -3863,23 +5647,47 @@ ACTIONS['dep-open'] = (el) => {
   modal({ title: d ? tr('تعديل الموعد', 'Edit departure') : tr('موعد جديد', 'New departure'), body: `<form data-f="dep" id="dep-form" data-trip="${t.id}" data-id="${d ? d.id : ''}" novalidate class="form-grid">
     ${inp('start', tr('تاريخ السفر', 'Departure date'), d ? d.start : '', { type: 'date', attrs: `min="${iso(addDays(TODAY, 1))}" data-on="dep-start" data-days="${t.days}"` })}${inp('end', tr('تاريخ العودة', 'Return date'), d ? d.end : '', { type: 'date', hint: tr(`بيتحسب تلقائيًا (${t.days} أيام)`, `Auto‑filled (${t.days} days)`) })}
     ${inp('price', tr('السعر للفرد (ج.م)', 'Price per person (EGP)'), d ? d.price : t.basePrice, { type: 'number', attrs: 'min="0" step="50"' })}${inp('seats', tr('إجمالي المقاعد', 'Total seats'), d ? d.seats : (t.seats || 30), { type: 'number', attrs: 'min="1" max="500"', hint: si ? tr(`محجوز حاليًا ${si.booked + si.held}`, `${si.booked + si.held} currently booked`) : '' })}
+    ${depMeetFields(t, d)}
     ${d && si.booked ? `<div class="full callout warn">${ic('info')}<div>${tr(`على الموعد ده ${si.booked} مقعد محجوز. لو غيّرت التاريخ هنبعت إشعار لكل العملاء.`, `${si.booked} seats are booked. If you change the date, every customer will be notified.`)}</div></div>` : ''}</form>`,
     foot: `<button class="btn btn-ghost" data-a="close-modal">${tr('إلغاء', 'Cancel')}</button><button class="btn btn-primary" data-a="dep-save">${tr('حفظ الموعد', 'Save departure')}</button>` });
 };
-CHANGES['dep-start'] = (el) => { if (el.value) $('#f-end').value = iso(addDays(el.value, +el.dataset.days - 1)); };
+/* time parts of a departure: coach meeting time, or flight time + airport arrival (>= 3 h before) */
+const hhmm = (s) => (s ? String(s).slice(11, 16) : '');
+const localStamp = (dt) => `${iso(dt)}T${String(dt.getHours()).padStart(2, '0')}:${String(dt.getMinutes()).padStart(2, '0')}`;
+function depMeetFields(t, d) {
+  const mode = (t.meet && t.meet.mode) || 'bus';
+  if (mode === 'flight') {
+    const h = d && d.flightAt && d.meetAt ? Math.round((new Date(d.flightAt) - new Date(d.meetAt)) / 36e5 * 2) / 2 : 3;
+    return `<div class="full callout">${ic('flag')}<div>${tr(`السفر بالطيران من ${esc((t.meet.airport || {}).name || '')}${t.meet.airport && t.meet.airport.terminal ? ' – صالة ' + esc(t.meet.airport.terminal) : ''}.`, `Flying from ${esc((t.meet.airport || {}).name || '')}${t.meet.airport && t.meet.airport.terminal ? ', terminal ' + esc(t.meet.airport.terminal) : ''}.`)}</div></div>
+      ${inp('flight_time', tr('ميعاد إقلاع الطيارة (يوم السفر)', 'Take‑off time (on the departure date)'), hhmm(d && d.flightAt), { type: 'time', attrs: 'data-on="dep-arrive"' })}${inp('flight_no', tr('رقم الرحلة (اختياري)', 'Flight number (optional)'), (d && d.flightNo) || '', { ph: 'MS 123', attrs: 'dir="ltr" maxlength="12"' })}
+      ${sel('arrive_h', tr('العميل يوصل المطار قبل الطيارة بـ', 'Travellers reach the airport before take‑off'), [[3, tr('٣ ساعات (الحد الأدنى)', '3 hours (minimum)')], [3.5, tr('٣ ساعات ونص', '3½ hours')], [4, tr('٤ ساعات', '4 hours')], [5, tr('٥ ساعات', '5 hours')]], Math.max(3, h), { attrs: 'data-ch="dep-arrive"' })}
+      <p class="full hint" id="arrive-hint" aria-live="polite">${d && d.meetAt ? tr(`العميل لازم يوصل المطار الساعة ${fmtTime(new Date(d.meetAt))}.`, `Travellers must be at the airport by ${fmtTime(new Date(d.meetAt))}.`) : ''}</p>`;
+  }
+  return inp('meet_time', mode === 'bus' ? tr('ميعاد تجمع الأتوبيس (يوم السفر)', 'Coach meeting time (on the departure date)') : tr('ميعاد الوصول أو الاستقبال (اختياري)', 'Arrival / check‑in time (optional)'), hhmm(d && d.meetAt), { type: 'time', hint: mode === 'bus' && t.meet && t.meet.point ? tr(`في ${esc(t.meet.point.name || '')}`, `At ${esc(t.meet.point.name || '')}`) : '' });
+}
+CHANGES['dep-arrive'] = () => { const f = $('#dep-form'); if (!f || !f.elements.flight_time || !f.elements.arrive_h) return; const st = f.elements.start.value, ft = f.elements.flight_time.value, h = +f.elements.arrive_h.value || 3; const el = $('#arrive-hint'); if (!el) return; if (!st || !ft) { el.textContent = ''; return; } const at = new Date(new Date(`${st}T${ft}`).getTime() - h * 36e5); el.textContent = tr(`العميل لازم يوصل المطار ${iso(at) !== st ? 'يوم ' + fmtDS(iso(at)) + ' ' : ''}الساعة ${fmtTime(at)}.`, `Travellers must be at the airport ${iso(at) !== st ? 'on ' + fmtDS(iso(at)) + ' ' : ''}by ${fmtTime(at)}.`); };
+CHANGES['dep-start'] = (el) => { if (el.value) $('#f-end').value = iso(addDays(el.value, +el.dataset.days - 1)); CHANGES['dep-arrive'](); };
 ACTIONS['dep-save'] = () => $('#dep-form').requestSubmit();
 FORMS.dep = (f) => {
   const id = f.dataset.id, old = id ? depById(id) : null, si = old ? seatInfo(old) : { booked: 0, held: 0 };
   const d = validate(f, { start: ['req', 'future'], end: ['req', (v, a) => v >= a.start || tr('العودة لازم تكون بعد السفر.', 'Return must be after departure.')], price: ['req', 'pos'], seats: ['req', 'int', 'pos', (v) => +v >= si.booked + si.held || tr(`مينفعش أقل من المحجوز (${si.booked + si.held}).`, `Can’t be below seats booked (${si.booked + si.held}).`)] }); if (!d) return;
-  const t = tripById(f.dataset.trip);
+  const t = tripById(f.dataset.trip), mode = (t.meet && t.meet.mode) || 'bus'; let times = {};
+  if (mode === 'flight') {
+    if (!validate(f, { flight_time: ['req'], flight_no: [(v) => !v || /^[A-Za-z0-9 ]{2,12}$/.test(v) || tr('حروف وأرقام بس (مثال MS 123).', 'Letters and numbers only (e.g. MS 123).')] })) return;
+    const fl = `${d.start}T${f.elements.flight_time.value}`, h = Math.max(3, +f.elements.arrive_h.value || 3);
+    times = { flightAt: fl, meetAt: localStamp(new Date(new Date(fl).getTime() - h * 36e5)), flightNo: f.elements.flight_no.value.trim().toUpperCase() };
+  } else {
+    if (mode === 'bus' && !validate(f, { meet_time: ['req'] })) return;
+    times = { meetAt: f.elements.meet_time.value ? `${d.start}T${f.elements.meet_time.value}` : '', flightAt: '', flightNo: '' };
+  }
   tx((x) => {
     const tt = byId(x.trips, t.id); assertCompanyOwns(x, tt);
     if (x.departures.some((y) => y.tripId === t.id && y.start === d.start && y.id !== id && y.status !== 'cancelled')) throw new AppError('DUP_DATE', tr('فيه موعد بنفس التاريخ بالفعل.', 'A departure on this date already exists.'));
     if (old) {
       const dep = byId(x.departures, id); const moved = dep.start !== d.start;
-      Object.assign(dep, { start: d.start, end: d.end, price: +d.price, seats: +d.seats });
+      Object.assign(dep, { start: d.start, end: d.end, price: +d.price, seats: +d.seats }, times);
       if (moved) x.bookings.filter((b) => b.departureId === id && b.status === 'confirmed').forEach((b) => notify(x, b.customerId, { ar: 'تغيير موعد الرحلة', en: 'Trip date changed' }, { ar: `موعد ${tt.title.ar} اتغير إلى ${d.start}. لو الموعد الجديد مش مناسب تقدر تطلب إلغاء.`, en: `${tt.title.en || tt.title.ar} moved to ${d.start}. You can request cancellation if it doesn’t suit you.` }, '#/me/booking/' + b.ref));
-    } else x.departures.push({ id: uid('d'), tripId: t.id, start: d.start, end: d.end, price: +d.price, seats: +d.seats, status: 'open' });
+    } else x.departures.push({ id: uid('d'), tripId: t.id, start: d.start, end: d.end, price: +d.price, seats: +d.seats, status: 'open', ...times });
   });
   closeModal(); toast(old ? tr('تم تحديث الموعد.', 'Departure updated.') : tr('تمت إضافة الموعد.', 'Departure added.')); render();
 };
@@ -4263,6 +6071,7 @@ const ROUTES = [
   ['/me', () => viewMe(), 'customer'],
   ['/me/bookings', () => viewMyBookings(), 'customer'],
   ['/me/booking/:ref', (p) => viewMyBooking(p.ref), 'customer'],
+  ['/verify/:code', (p) => viewVerify(p.code)],
   ['/me/payments', () => viewMyPayments(), 'customer'],
   ['/me/cancellations', () => viewMyCancellations(), 'customer'],
   ['/me/favorites', () => viewMyFavorites(), 'customer'],
@@ -4339,7 +6148,7 @@ async function boot() {
     catch (e) { console.error(e); if (!navigator.onLine) return bootScreen(`<h2 style="font-size:20px">${tr('مفيش اتصال بالإنترنت', 'You’re offline')}</h2><p class="muted">${tr('UTravel محتاج إنترنت علشان يعرض الرحلات المتاحة والأسعار الحالية. اتصل بالإنترنت وحاول تاني.', 'UTravel needs a connection to show current trips and prices. Connect and try again.')}</p><button class="btn btn-primary" onclick="location.reload()">${tr('حاول تاني', 'Try again')}</button>`); return bootScreen(`<h2 style="font-size:20px">${tr('السيرفر مش بيرد دلوقتي', 'The server isn’t responding')}</h2><p class="muted">${esc(cloudMsg(e))}</p><div class="row"><button class="btn btn-primary" onclick="location.reload()">${tr('حاول تاني', 'Try again')}</button><a class="btn btn-ghost" href="?demo=1">${tr('افتح العرض التجريبي', 'Open the offline demo')}</a></div>`); }
     if (RECOVERY_IN_URL && AUTH_UID) { RESET.recovering = AUTH_UID; history.replaceState(null, '', location.pathname + location.search + '#/reset-password'); }
     else if (RECOVERY_ERROR_IN_URL) history.replaceState(null, '', location.pathname + location.search + '#/forgot?expired=1');
-  } else { initDB(); if (SESSION && !me()) setSession(null); }
+  } else { initDB(); if (SESSION && !me()) setSession(null); try { tx((d) => runLocalReminders(d)); } catch (e) { console.warn(e); } }
   render();
 }
 boot();

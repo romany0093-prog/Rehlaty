@@ -16,6 +16,22 @@ function writeDB(d) {
   catch (e) { const err = new Error('STORAGE_FULL'); err.code = 'STORAGE_FULL'; throw err; }
 }
 function initDB() { db = readDB(); if (!db) { db = seedDB(); try { writeDB(db); } catch (e) { MEMORY_ONLY = true; } } sweep(); }
+/** Demo mode only (the real platform runs public.send_trip_reminders() every hour): same rules —
+    the day before from 18:00, and on the day by 07:00 (or 2 h before the meeting if that's earlier). */
+function runLocalReminders(d) {
+  const now = new Date(), today = iso(now), tomorrow = iso(addDays(now, 1)); let n = 0;
+  d.bookings.filter((b) => b.status === 'confirmed').forEach((b) => {
+    const dep = byId(d.departures, b.departureId), t = dep && byId(d.trips, dep.tripId); if (!dep || !t) return;
+    const mi = meetInfo(t, dep), where = mi.mode === 'flight' ? [mi.airport && mi.airport.name, mi.airport && mi.airport.terminal ? tr('صالة ', 'Terminal ') + mi.airport.terminal : ''].filter(Boolean).join(' – ') : (mi.point && mi.point.name) || '';
+    const body = mi.mode === 'flight' && mi.flightAt ? { ar: `طيارتك ${mi.flightNo ? mi.flightNo + ' ' : ''}الساعة ${fmtTime(mi.flightAt)} من ${where}. لازم توصل المطار قبل الساعة ${fmtTime(mi.meetAt)}.`, en: `Your flight ${mi.flightNo ? mi.flightNo + ' ' : ''}leaves at ${fmtTime(mi.flightAt)}. Be at the airport by ${fmtTime(mi.meetAt)}.` }
+      : mi.meetAt ? { ar: `التجمع الساعة ${fmtTime(mi.meetAt)}${where ? ' في ' + where : ''}. اوصل قبلها بربع ساعة ومعاك التذكرة.`, en: `Meeting at ${fmtTime(mi.meetAt)}${where ? ' – ' + where : ''}. Arrive 15 minutes early with your ticket.` }
+      : { ar: 'افتح الحجز علشان تشوف تفاصيل التجمع والتذكرة.', en: 'Open your booking for the meeting details and ticket.' };
+    const seven = new Date(today + 'T07:00'), early = mi.meetAt ? new Date(mi.meetAt.getTime() - 2 * 36e5) : seven;
+    if (dep.start === tomorrow && now.getHours() >= 18 && !b.rem1) { notify(d, b.customerId, { ar: 'تذكير: رحلتك بكرة – ' + t.title.ar, en: 'Reminder: your trip is tomorrow' }, body, '#/me/booking/' + b.ref); b.rem1 = true; n++; }
+    else if (dep.start === today && !b.rem0 && now >= (early < seven ? early : seven)) { notify(d, b.customerId, { ar: 'النهارده رحلتك – ' + t.title.ar, en: 'Your trip is today' }, body, '#/me/booking/' + b.ref); b.rem0 = true; n++; }
+  });
+  return n;
+}
 function resetDB() { db = seedDB(); try { writeDB(db); } catch (e) { } }
 class AppError extends Error { constructor(code, msg) { super(msg || code); this.code = code; } }
 function tx(fn) {
@@ -151,9 +167,35 @@ function campaignState(c) { const t = iso(TODAY); return !c.active ? 'off' : t <
 const liveCampaigns = () => campaigns().filter((c) => campaignState(c) === 'live' && (compById(c.companyId) || {}).status === 'approved');
 const tripCampaign = (t) => (t ? liveCampaigns().filter((c) => c.companyId === t.companyId && (c.tripIds || []).includes(t.id)).sort((a, b) => b.percent - a.percent)[0] || null : null);
 const offerPrice = (price, camp) => (camp ? price - Math.round(price * camp.percent / 100) : price);
-/** Same rule as the server: the bigger of (seasonal offer, promo code) applies — they never stack. */
-function priceQuote(dep, count, code, trip) {
-  const subtotal = dep.price * count;
+/* ---------- child prices (same rules as the server's _traveller_price) ---------- */
+const childBands = (t) => (t && Array.isArray(t.childBands) ? t.childBands.slice().sort((a, b) => a.from - b.from) : []);
+const bandOf = (t, age) => { if (!/^\d{1,3}$/.test(String(age ?? ''))) return null; const a = +age; return childBands(t).find((b) => a >= b.from && a <= b.to) || null; };
+const travellerPrice = (t, age, adult) => { const b = bandOf(t, age); return b ? Math.min(adult, Math.max(0, +b.price)) : adult; };
+/** "من ٢ لـ ٥ سنين" / "2–5 yrs" — Arabic wording avoids the RTL reordering of "2–5"; accepts a band or "2-5" */
+const bandLabel = (b) => { if (!b) return ''; if (typeof b === 'string') { const [f, t] = b.split('-'); b = { from: f, to: t }; } b = { from: parseInt(b.from, 10) || 0, to: parseInt(b.to, 10) || 0 }; return b.from === b.to ? tr(`${b.from} سنة`, `${b.from} yrs`) : tr(`من ${b.from} لـ ${b.to} سنين`, `${b.from}–${b.to} yrs`); };
+function priceLines(trip, dep, travelers) { return (travelers || []).map((x) => { const b = bandOf(trip, x.age); return { name: x.name, age: x.age, kind: b ? 'child' : 'adult', band: b ? `${b.from}-${b.to}` : null, price: travellerPrice(trip, x.age, dep.price) }; }); }
+/** a booking's lines (old bookings: everyone at the unit price) */
+const bookingLines = (b) => (Array.isArray(b.lines) && b.lines.length ? b.lines : (b.travelers || []).map((x) => ({ name: x.name, age: x.age, kind: 'adult', band: null, price: b.unitPrice })));
+
+/* ---------- meeting point / flight for a departure ---------- */
+const hasLL = (p) => !!p && p.lat !== '' && p.lat != null && p.lng != null && p.lng !== '' && isFinite(+p.lat) && isFinite(+p.lng);
+function meetInfo(t, dep) {
+  const m = (t && t.meet) || {}, mode = m.mode || 'bus';
+  const at = (s) => { const x = s ? new Date(s) : null; return x && !isNaN(x) ? x : null; };
+  return { mode, point: mode === 'bus' ? m.point || null : null, airport: mode === 'flight' ? m.airport || null : null,
+    meetAt: at(dep && dep.meetAt), flightAt: at(dep && dep.flightAt), flightNo: (dep && dep.flightNo) || '',
+    place: mode === 'flight' ? m.airport : m.point };
+}
+const fmtTime = (d) => (d && !isNaN(d) ? new Intl.DateTimeFormat(locale(), { hour: 'numeric', minute: '2-digit' }).format(d) : '');
+const ticketCode = (b) => (b.ticketToken ? `${b.ref}.${b.ticketToken}` : b.ref);
+const ticketUrl = (b) => location.href.split('#')[0].split('?')[0] + (DEMO_QS() ? '?demo=1' : '') + '#/verify/' + ticketCode(b);
+function DEMO_QS() { return /[?&]demo=1\b/.test(location.search); }
+
+/** Same rule as the server: the bigger of (seasonal offer, promo code) applies — they never stack.
+    With travellers, children are priced by the trip's age bands. */
+function priceQuote(dep, count, code, trip, travelers) {
+  const lines = travelers && travelers.length ? priceLines(trip, dep, travelers) : null;
+  const subtotal = lines ? lines.reduce((s, x) => s + x.price, 0) : dep.price * count;
   let codeDisc = 0, codeOffer = null;
   if (code) {
     codeOffer = (db.settings.offers || []).find((o) => o.active && o.code.toUpperCase() === String(code).trim().toUpperCase() && o.until >= iso(TODAY) && (!o.dests.length || o.dests.includes(trip.destId))) || null;
@@ -162,7 +204,7 @@ function priceQuote(dep, count, code, trip) {
   const camp = tripCampaign(trip), campDisc = camp ? Math.round(subtotal * camp.percent / 100) : 0;
   const useCamp = campDisc > 0 && campDisc >= codeDisc;
   const discount = useCamp ? campDisc : codeDisc;
-  return { subtotal, discount, total: subtotal - discount, offer: useCamp ? null : codeOffer, codeOffer, campaign: useCamp ? camp : null, promo: useCamp ? camp.title.ar : (codeOffer ? codeOffer.code : '') };
+  return { subtotal, discount, total: subtotal - discount, lines, offer: useCamp ? null : codeOffer, codeOffer, campaign: useCamp ? camp : null, promo: useCamp ? camp.title.ar : (codeOffer ? codeOffer.code : '') };
 }
 /* ---------- company ranking: UTravel's own rating (set by the admin) first, then customer reviews ---------- */
 function rankedCompanies() {
@@ -185,9 +227,9 @@ function createBooking({ depId, travelers, code }) {
     if (dup) throw new AppError('DUPLICATE', tr(`لديك حجز على نفس الموعد بالفعل (${dup.ref}).`, `You already have a booking on this date (${dup.ref}).`), dup);
     const si = seatInfo(dep, d);
     if (si.remaining < n) throw new AppError('NO_SEATS', si.remaining ? tr(`المتاح الآن ${si.remaining} مقاعد فقط.`, `Only ${si.remaining} seats are left.`) : tr('اكتملت المقاعد في هذا الموعد.', 'This date is fully booked.'));
-    const q = priceQuote(dep, n, code, trip);
+    const q = priceQuote(dep, n, code, trip, travelers);
     const rate = comp.commission != null && comp.commission !== '' ? +comp.commission : +d.settings.commission;
-    const b = { id: uid('b'), ref: 'RH-' + dep.start.slice(2, 4) + dep.start.slice(5, 7) + '-' + (1000 + d.bookings.length + Math.floor(Math.random() * 900)), customerId: u.id, companyId: trip.companyId, tripId: trip.id, departureId: dep.id, count: n, travelers, unitPrice: dep.price, subtotal: q.subtotal, discount: q.discount, promo: q.promo, campaignId: q.campaign ? q.campaign.id : null, total: q.total, commissionRate: rate, commission: Math.round(q.total * rate / 100), status: 'pending_payment', paymentStatus: 'pending', requestId: priv ? trip.requestId : undefined, createdAt: new Date().toISOString(), holdUntil: new Date(Date.now() + d.settings.holdMinutes * 6e4).toISOString() };
+    const b = { id: uid('b'), ref: 'RH-' + dep.start.slice(2, 4) + dep.start.slice(5, 7) + '-' + (1000 + d.bookings.length + Math.floor(Math.random() * 900)), customerId: u.id, companyId: trip.companyId, tripId: trip.id, departureId: dep.id, count: n, travelers, lines: q.lines, ticketToken: Array.from(crypto.getRandomValues(new Uint8Array(9)), (x) => x.toString(16).padStart(2, '0')).join(''), unitPrice: dep.price, subtotal: q.subtotal, discount: q.discount, promo: q.promo, campaignId: q.campaign ? q.campaign.id : null, total: q.total, commissionRate: rate, commission: Math.round(q.total * rate / 100), status: 'pending_payment', paymentStatus: 'pending', requestId: priv ? trip.requestId : undefined, createdAt: new Date().toISOString(), holdUntil: new Date(Date.now() + d.settings.holdMinutes * 6e4).toISOString() };
     d.bookings.push(b);
     return b;
   });

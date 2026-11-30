@@ -1,7 +1,7 @@
 
 /* ---------- 3. Seed data (Egyptian demo content) ---------- */
 const DB_KEY = 'rehlati_db_v1';
-const DB_VERSION = 5;
+const DB_VERSION = 6;
 
 function seedDB() {
   const R = rng(42);
@@ -163,6 +163,33 @@ function seedDB() {
   ].map((t, i) => ({ ...t, policy: STD_POLICY, status: t.status || 'active', createdAt: T(-160 + i * 11), images: t.img }));
   trips.forEach((t) => delete t.img);
 
+  // meeting points, flights, child prices and places on the route ---------------------
+  const TAHRIR = { name: 'ميدان التحرير – أمام المتحف المصري', address: 'وسط البلد، القاهرة', lat: 30.0478, lng: 31.2336 };
+  const ARABIA = { name: 'مول العرب – البوابة ٢', address: '٦ أكتوبر، الجيزة', lat: 29.9722, lng: 30.9437 };
+  const CAI3 = { code: 'CAI', name: 'مطار القاهرة الدولي', terminal: '3', lat: 30.1118, lng: 31.4000 };
+  const PLACES = {
+    hurghada: [['منتجع السهل حشيش', 27.0393, 33.8970], ['جزيرة الجفتون', 27.2100, 33.9500], ['مارينا الغردقة', 27.2306, 33.8459]],
+    sharm: [['خليج نعمة', 27.9126, 34.3290], ['محمية رأس محمد', 27.7333, 34.2500], ['السوق القديم', 27.8619, 34.2925]],
+    dahab: [['ممشى دهب', 28.4945, 34.5165], ['البلو هول', 28.5722, 34.5371], ['دير سانت كاترين', 28.5559, 33.9761]],
+    luxor: [['معبد الكرنك', 25.7188, 32.6573], ['وادي الملوك', 25.7402, 32.6014], ['معبد الأقصر', 25.6995, 32.6391]],
+    aswan: [['معبد فيلة', 24.0256, 32.8846], ['معبد أبو سمبل', 22.3372, 31.6258], ['قرية غرب سهيل', 24.0712, 32.8681]],
+    siwa: [['قلعة شالي', 29.2041, 25.5197], ['عين كليوباترا', 29.1960, 25.5465], ['جبل الدكرور', 29.1793, 25.5588]],
+    whitedesert: [['الواحات البحرية', 28.3523, 28.8667], ['الصحراء السوداء', 28.1700, 28.6400], ['الصحراء البيضاء', 27.3256, 28.1663]],
+    fayoum: [['قرية تونس', 29.4209, 30.4380], ['وادي الريان', 29.1872, 30.4097], ['وادي الحيتان', 29.2706, 30.0436]],
+    northcoast: [['العلمين الجديدة', 30.8310, 28.9550], ['متحف العلمين الحربي', 30.8364, 28.9437]],
+    marsaalam: [['مرسى علم', 25.0676, 34.8790], ['شعاب صمداي', 24.9878, 35.0010], ['أبو دباب', 25.3530, 34.7380]],
+    cairo: [['أهرامات الجيزة', 29.9792, 31.1342], ['المتحف المصري الكبير', 29.9946, 31.1184], ['خان الخليلي', 30.0477, 31.2623]],
+    sokhna: [['العين السخنة', 29.6000, 32.3333]]
+  };
+  const FLY = { sharm: 1, luxor: 1, aswan: 1, marsaalam: 1 };
+  trips.forEach((t, i) => {
+    t.meet = FLY[t.destId] ? { mode: 'flight', airport: { ...CAI3 } } : { mode: 'bus', point: { ...(i % 3 === 2 ? ARABIA : TAHRIR) } };
+    const pl = PLACES[t.destId] || [];
+    t.itinerary.forEach((d, k) => { if (k < pl.length) d.place = { name: pl[k][0], lat: pl[k][1], lng: pl[k][2] }; });
+    t.childBands = [{ from: 0, to: 1, price: 0 }, { from: 2, to: 5, price: Math.round(t.basePrice * 0.5 / 50) * 50 }, { from: 6, to: 11, price: Math.round(t.basePrice * 0.75 / 50) * 50 }];
+    t.ticketNotes = P('ممنوع اصطحاب الحيوانات الأليفة. الشنطة الكبيرة واحدة لكل فرد. المشرف بيتواصل معاك قبل السفر بيوم.', 'No pets. One large bag per person. Your host will call you the day before.');
+  });
+
   // departures ----------------------------------------------------------
   const departures = [];
   const futureOffsets = [7, 14, 21, 35, 49, 63, 84, 105];
@@ -179,6 +206,12 @@ function seedDB() {
       const peak = start.getMonth() === 11 && start.getDate() > 20 || start.getMonth() === 0 && start.getDate() < 5;
       departures.push({ id: `d_${t.id}_${k}`, tripId: t.id, start: iso(start), end: iso(addDays(start, t.days - 1)), price: Math.round(t.basePrice * (peak ? 1.18 : 0.96 + R() * 0.1) / 50) * 50, seats: t.seats, status: 'open' });
     }
+  });
+
+  departures.forEach((d, k) => {
+    const t = trips.find((x) => x.id === d.tripId);
+    if (t.meet.mode === 'flight') { d.flightAt = d.start + 'T09:30'; d.meetAt = d.start + 'T06:30'; d.flightNo = 'MS ' + (101 + (k % 80)); }
+    else d.meetAt = d.start + (t.days === 1 ? 'T06:30' : 'T07:00');
   });
 
   // bookings ----------------------------------------------------------
@@ -327,5 +360,6 @@ function seedDB() {
     { id: 'of2', requestId: 'rq1', companyId: 'c1', status: 'sent', createdAt: tISO(-6), updatedAt: tISO(-6), title: 'دهب وسانت كاترين', destId: 'dahab', catId: 'adventure', start: dISO(31), end: dISO(34), price: 6800, total: 20400, validUntil: dISO(7), stayLevel: '5', stay: 'منتجع ٥ نجوم', transportType: 'flight', transport: 'طيران لشرم ثم ليموزين', program: prog([['الوصول', 'استقبال في المطار'], ['البلو هول', 'سنوركل'], ['سانت كاترين', 'صعود الجبل وقت الشروق'], ['العودة', '']]), included: [{ ar: 'تذاكر الطيران', en: '' }, { ar: 'إقامة كاملة', en: '' }], excluded: [{ ar: 'رسوم المحمية', en: '' }], notes: '', tripId: null, departureId: null }
   ];
   const requestMessages = [{ id: 'm1', requestId: 'rq1', companyId: 'c2', sender: 'company', text: 'أهلًا! هل تفضلوا غرفة واحدة عائلية ولا غرفتين متصلتين؟', createdAt: tISO(-19) }];
+  bookings.forEach((b) => { if (!b.ticketToken) b.ticketToken = Array.from({ length: 18 }, () => '0123456789abcdef'[Math.floor(R() * 16)]).join(''); });
   return { version: DB_VERSION, seededAt: now.toISOString(), settings, users, companies, destinations, categories, trips, departures, bookings, payments, refunds, reviews, notifications, settlements, disputes, activity, tripRequests, requestOffers, requestMessages };
 }

@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: file:; connect-src 'self' https://soysfbirinxmkivenvnp.supabase.co wss://soysfbirinxmkivenvnp.supabase.co https://cdn.jsdelivr.net https://fonts.googleapis.com https://fonts.gstatic.com; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src https://fonts.gstatic.com; img-src 'self' data: blob: file: https://tile.openstreetmap.org https://*.tile.openstreetmap.org; connect-src 'self' https://soysfbirinxmkivenvnp.supabase.co wss://soysfbirinxmkivenvnp.supabase.co https://cdn.jsdelivr.net https://fonts.googleapis.com https://fonts.gstatic.com; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>UTravel | Your Choice. Your Journey. – احجز رحلتك في مصر</title>
@@ -897,6 +897,60 @@ body.ofc-on .toasts{bottom:calc(20px + env(safe-area-inset-bottom))}
 @media(min-width:901px) and (max-width:1199px){body.ofc-top .hero h1{max-width:calc(100% - 300px)}body.ofc-top .ofc{width:280px}body.ofc-top .ofc-h b{font-size:14px}body.ofc-top .ofc-go{flex-wrap:wrap}body.ofc-top .ofc-track{height:140px}}
 body.ofc-away .ofc{opacity:0;transform:translateY(40px) scale(.96);pointer-events:none}
 @media(max-width:640px){.ofc-track{height:170px}.ofc-slide img{width:88px;height:104px}.ofc-big{width:88px;height:88px;font-size:26px}}
+
+/* ===== maps, meeting point, child prices, reminders, ticket verification (Nov 2026) ===== */
+.map-wrap{display:grid;gap:8px}
+.map-box{position:relative;border-radius:16px;overflow:hidden;background:linear-gradient(135deg,#E8EEF3,#F4EFE4);border:1px solid var(--line);z-index:0}
+.map-box .map-msg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:8px;padding:16px;text-align:center;color:var(--muted);font-size:13.5px;direction:rtl}
+[dir=ltr] .map-box .map-msg{direction:ltr}
+.map-box .map-msg svg{width:20px;height:20px;flex:none;color:var(--teal-700)}
+.map-actions{gap:8px}
+.map-stops{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.map-stops li{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line-2);border-radius:12px;padding:8px 12px}
+.map-stops b{color:var(--navy);font-size:14px}.map-stops small{display:block;color:var(--muted);font-size:12px}
+.ms-n{width:26px;height:26px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-size:12.5px;font-weight:700;flex:none}
+.map-stops li:first-child .ms-n{background:var(--sand);color:var(--navy-950)}
+.map-pin{background:none;border:0}
+.map-pin span{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;position:relative;background:#1E3F5B;color:#fff;font:700 13px/1 system-ui;box-shadow:0 3px 10px rgba(20,31,42,.35);border:2px solid #fff}
+.map-pin span::after{content:"";position:absolute;bottom:-8px;left:50%;margin-left:-5px;border:5px solid transparent;border-top:6px solid #fff}
+.map-pin.first span{background:#C8A96E;color:#14212D}
+.leaflet-container{font-family:var(--f-body,inherit)}
+.meet-card{display:flex;gap:12px;align-items:flex-start;background:var(--teal-50);border:1px solid #D8E5EF;border-radius:16px;padding:12px 14px;margin-bottom:12px}
+.meet-card>svg{width:22px;height:22px;color:var(--teal-700);flex:none;margin-top:2px}
+.meet-card b{color:var(--navy)}
+.itin-place{display:inline-flex;align-items:center;gap:4px;margin-top:6px;font-size:12.5px;color:var(--teal-700);font-weight:600}
+.itin-place svg{width:14px;height:14px}
+.kid-prices{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
+.kid-prices div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.kid-prices small{display:block;color:var(--muted);font-size:12px}.kid-prices b{color:var(--navy);font-size:16px}
+.rep-place{grid-column:1/-1;display:grid;grid-template-columns:auto 1fr 1fr;gap:8px;align-items:center;margin-top:-2px}
+.rep-place>svg{width:16px;height:16px;color:var(--teal-700)}
+.bands{display:grid;gap:8px}
+.band-row{display:grid;grid-template-columns:auto 90px auto 90px auto 130px auto;gap:8px;align-items:center}
+.band-row .lbl{margin:0;font-size:12.5px}
+#bands-err{display:block;margin-top:6px}
+.trip-remind{border-radius:20px;padding:16px 18px;background:linear-gradient(120deg,#FFF6E4,#fff 70%);border:1.5px solid var(--sand);display:grid;gap:10px;box-shadow:var(--sh-1)}
+.trip-remind.today{background:linear-gradient(120deg,#E9F4EF,#fff 70%);border-color:#2C7560}
+.tr-h{display:flex;gap:12px;align-items:center}.tr-h b{font-size:17px;color:var(--navy)}
+.tr-ic{width:40px;height:40px;border-radius:12px;background:var(--sand);color:var(--navy-950);display:grid;place-items:center;flex:none}
+.trip-remind.today .tr-ic{background:#2C7560;color:#fff}
+.tr-what{font-weight:700;color:var(--navy);margin:0}
+.vf-box{background:#fff;border:1px solid var(--line);border-radius:22px;padding:28px 24px;text-align:center;box-shadow:var(--sh-2);display:grid;gap:10px;justify-items:center}
+.vf-box h1{font-size:22px}
+.vf-ic{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;color:#fff}
+.vf-box.ok{border-color:#2C7560}.vf-box.ok .vf-ic{background:#2C7560}
+.vf-box.bad{border-color:#A8443F}.vf-box.bad .vf-ic{background:#A8443F}
+.vf-box.warn{border-color:#8F6420}.vf-box.warn .vf-ic{background:#8F6420}
+.vf-dl{text-align:start;width:100%;max-width:440px;grid-template-columns:120px 1fr}
+.tk-section{--tk-bg:var(--bg)}
+@media(max-width:640px){.rep-place{grid-template-columns:auto 1fr}.rep-place input:last-child{grid-column:2}.band-row{grid-template-columns:auto 1fr auto 1fr;}.band-row .lbl:nth-of-type(3){grid-column:1}.band-row input[name^=band_price]{grid-column:2/4}}
+@media print{
+  body.print-ticket *{visibility:hidden}
+  body.print-ticket #ticket,body.print-ticket #ticket *{visibility:visible}
+  body.print-ticket #ticket{position:absolute;inset:0 0 auto 0;width:100%}
+  body.print-ticket .dash,body.print-ticket .main,body.print-ticket .content{display:block!important;padding:0!important}
+  @page{size:A4;margin:10mm}
+}
 </style>
 </head>
 <body>

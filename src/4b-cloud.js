@@ -117,7 +117,7 @@ function cloudMsg(e) {
     BAD_USERNAME: tr('اسم المستخدم من ٣ إلى ٢٤ حرف إنجليزي صغير أو أرقام أو _ .', 'Username: 3–24 lowercase letters, numbers, _ or .'), WEAK_PASSWORD: tr('كلمة المرور ٨ أحرف على الأقل.', 'Password must be at least 8 characters.'),
     SEATS_BELOW_BOOKED: tr('مينفعش تقلل المقاعد عن المحجوز.', 'Seats can’t go below seats booked.'), DATE_IN_PAST: tr('اختر تاريخًا بعد اليوم.', 'Pick a date after today.'),
     ...Object.fromEntries(Object.keys(REQ_ERR).map((k) => [k, REQ_ERR[k]()])), NOT_FOUND: tr('غير موجود أو مبقاش متاح.', 'Not found or no longer available.'),
-    PHONE_TAKEN: tr('رقم الموبايل ده مسجل بحساب تاني. سجّل الدخول بيه أو استرجع كلمة المرور.', 'This mobile number is already registered. Log in or recover your password.'),
+    BAD_CHILD_BANDS: tr('شرائح أسعار الأطفال فيها مشكلة (السن من ٠ لـ ١٧ ومن غير تداخل).', 'The child price bands are invalid (ages 0–17, no overlap).'), BAD_MEET: tr('بيانات التجمع فيها مشكلة. راجع اسم المكان والموقع.', 'The meeting details are invalid. Check the place name and location.'), BAD_PLACE: tr('موقع أحد أيام البرنامج غير صحيح.', 'One of the itinerary locations is invalid.'), AIRPORT_3H: tr('ميعاد الوصول للمطار لازم يكون قبل الطيارة بـ٣ ساعات على الأقل.', 'Airport arrival must be at least 3 hours before take-off.'), BAD_TIME: tr('الميعاد مكتوب بشكل غير صحيح.', 'The time is not valid.'), PHONE_TAKEN: tr('رقم الموبايل ده مسجل بحساب تاني. سجّل الدخول بيه أو استرجع كلمة المرور.', 'This mobile number is already registered. Log in or recover your password.'),
     LOCKED: tr('محاولات دخول كتير غلط. استنى ربع ساعة أو استرجع كلمة المرور.', 'Too many failed attempts. Wait 15 minutes or reset your password.'),
     RATE_LIMIT: tr('اتعمل حسابات كتير من نفس الشبكة. حاول تاني بعد ساعة.', 'Too many sign-ups from this network. Try again in an hour.'),
     BAD_IMAGE: tr('الصورة لازم تكون JPG أو PNG أو WebP.', 'Images must be JPG, PNG or WebP.'), BAD_ID: tr('بيانات غير صالحة.', 'Invalid data.'), BAD_COLOR: tr('لون غير صالح.', 'Invalid colour.'),
@@ -173,6 +173,7 @@ if (CLOUD) {
     const r = await sb.auth.updateUser({ password: newPw }); if (r.error) throw new AppError('PW', cloudMsg(r.error));
   };
   const afterRpc = async (p) => { try { return await p; } finally { await SYNCING; await loadCloud(); } };
+  verifyTicket = (code) => { const [ref, token] = String(code || '').split('.'); return rpc('verify_ticket', { p_ref: ref || '', p_token: token || '' }); };
   createBooking = ({ depId, travelers, code }) => afterRpc(rpc('create_booking', { p_dep: depId, p_travelers: travelers, p_code: code || null }).then((r) => fromRow(MAP.bookings, r)));
   payBooking = ({ bookingId, method, idemKey, details }) => afterRpc(rpc('pay_booking', { p_booking: bookingId, p_method: method, p_idem: idemKey, p_details: details || {} }).then((r) => {
     if (r.error) throw new AppError(r.error, cloudMsg(r.error));
