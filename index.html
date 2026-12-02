@@ -4239,7 +4239,7 @@ function homeOffers() {
 }
 /* ---- traveller: offers up front (top of the dashboard, and under the header on the home page) ---- */
 const livePromos = () => (db.settings.offers || []).filter((o) => o.active && o.until >= iso(TODAY));
-/* "Exclusive offers for you" side drawer (travellers, home + dashboard).
+/* "Exclusive offers for you" side drawer (visitors and travellers: home page, and the traveller's dashboard).
    A tab stays stuck to the side of the screen. The card slides out from that side, shows the live seasonal
    offers and promo codes one after another, slides back in after a while and comes out again later, so it
    keeps catching the eye without staying in the way. Hover/focus holds it open; opening it from the tab
@@ -4260,7 +4260,8 @@ const ofcCalm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 function ofcStop() { clearInterval(OFC.timer); clearTimeout(OFC.show); clearTimeout(OFC.cycle); OFC.timer = OFC.show = OFC.cycle = null; document.body.classList.remove('ofc-on'); }
 function ofcMount() {
   const path = (location.hash.replace(/^#/, '') || '/').split('?')[0].replace(/\/$/, '') || '/';
-  const slides = role() === 'customer' && (path === '/' || path === '/me') ? ofcSlides() : [];
+  const r = role(); // visitors who haven't signed in see it too: they are the travellers we want to win
+  const slides = (r === 'customer' && (path === '/' || path === '/me')) || (r === 'guest' && path === '/') ? ofcSlides() : [];
   const layer = ofcLayer(), key = slides.length ? path + '|' + LANG + '|' + slides.length : '';
   document.body.classList.toggle('ofc-top', path === '/');
   if (key && key === OFC.key && layer.firstChild) return; // same page: keep the drawer as it is
