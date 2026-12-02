@@ -86,7 +86,7 @@ with sync_playwright() as p:
     m.screenshot(path=SHOTS + '/ux-co-bookings-mobile.png')
     # footer e-mail
     m.goto(U + '#/'); m.wait_for_timeout(300)
-    ok('support e-mail uses the new name', 'support@utravel.eg' in m.inner_text('.site-f') and 'rehlati.eg' not in m.inner_text('.site-f'))
+    ok('support e-mail uses the new name', 'support@travelu.eg' in m.inner_text('.site-f') and 'rehlati.eg' not in m.inner_text('.site-f'))
     # desktop unchanged
     d = b.new_page(viewport={'width': 1440, 'height': 900}); d.on('pageerror', lambda e: err.append('d ' + str(e)[:160]))
     d.goto(U + '#/trip/t1'); d.wait_for_timeout(400)

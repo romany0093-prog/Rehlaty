@@ -113,7 +113,7 @@ function ticketHTML(b) {
       ${notes ? `<h3>${ic('doc')}${tr('ملاحظات من الشركة', 'Notes from the company')}</h3><p>${esc(notes)}</p>` : ''}
       <h3>${ic('refund')}${tr('سياسة الإلغاء (مختصرة)', 'Cancellation policy (short)')}</h3><p>${esc(polShort)}</p><p class="tk-lbl">${tr('طلب الإلغاء بيتعمل من حسابك على Travel U (حجوزاتي ← الحجز ← طلب إلغاء)، والمبلغ بيرجع بنفس طريقة الدفع.', 'Cancel from your Travel U account (My bookings → booking → Request cancellation); refunds go back to the original payment method.')}</p>
       <div class="tk-proof">${qr}<div><b style="color:#1E3F5B">${tr('إثبات الحجز عن طريق المنصة', 'Proof of booking through Travel U')}</b><p style="margin:2px 0 4px">${tr('الحجز ده اتعمل واتدفع عن طريق منصة Travel U. لأي شك، امسح الكود أو افتح الرابط: هيظهر لك إذا كان الحجز صحيح وساري. أي تذكرة الكود بتاعها مش بيفتح صفحة التحقق على Travel U تعتبر غير صحيحة.', 'This booking was made and paid through Travel U. Scan the code or open the link to check it’s genuine and valid. A ticket whose code doesn’t open the Travel U verification page is not valid.')}</p><span class="tk-url">${esc(url)}</span></div></div>
-      <h3>${ic('phone')}${tr('للتواصل', 'Contacts')}</h3><p>${esc(L(c.name))}: <span dir="ltr">${esc(c.phone || '')}</span> · Travel U: <span dir="ltr">16xxx</span> · <span dir="ltr">support@utravel.eg</span></p>
+      <h3>${ic('phone')}${tr('للتواصل', 'Contacts')}</h3><p>${esc(L(c.name))}: <span dir="ltr">${esc(c.phone || '')}</span> · Travel U: <span dir="ltr">16xxx</span> · <span dir="ltr">support@travelu.eg</span></p>
     </div></article>`;
   return `<style>${TICKET_CSS}</style><div class="tk-wrap" id="ticket">${front}${back}</div>`;
 }
