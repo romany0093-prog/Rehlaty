@@ -68,6 +68,7 @@ let LAST_PATH = '';
 function render() {
   const h = location.hash.replace(/^#/, '') || '/';
   const path = h.split('?')[0].replace(/\/$/, '') || '/';
+  if (path !== render.last) { render.nav = (render.nav || 0) + 1; render.last = path; } // counts real page changes
   const m = matchRoute(path);
   const r = role();
   if (m && m.guard) {

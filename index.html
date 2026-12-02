@@ -961,6 +961,33 @@ body.ofc-away .ofc{opacity:0;transform:translateY(40px) scale(.96);pointer-event
 .dep-existing{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}.dep-existing .lbl{margin:0}
 #dates-err{display:block;margin-top:8px}
 @media(max-width:900px){.dep-grid{grid-template-columns:1fr 1fr}}
+
+/* ---------- animated cover (home hero) ----------
+   .anim is set only when the visitor arrives on the home page: photo slowly settles, the tagline is
+   wiped in, the headline rises word by word, then the text, search box and numbers follow. */
+.hero .hl{position:relative;white-space:nowrap}
+.hero .hl .hw{background:linear-gradient(100deg,#EBD9B3 0%,#C8A96E 35%,#FFF4DA 50%,#C8A96E 65%,#EBD9B3 100%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;animation:hlShine 7s linear infinite}
+.hero .hl::after{content:'';position:absolute;inset-inline:0;bottom:-.06em;height:.08em;border-radius:9px;background:linear-gradient(90deg,rgba(200,169,110,0),#C8A96E 20%,#EBD9B3 50%,#C8A96E 80%,rgba(200,169,110,0))}
+.hw{display:inline-block}
+.hero.anim .hero-art img{animation:heroKb 14s cubic-bezier(.2,.6,.2,1) both}
+.hero.anim .hero-kicker{animation:heroUp .7s cubic-bezier(.2,.7,.2,1) .1s both}
+.hero.anim .hk-t{display:inline-block;animation:hkWipe 1.1s steps(26,end) .35s both}
+.hero.anim .hw{animation:hwIn .75s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(.45s + var(--i) * .085s)}
+.hero.anim .hl .hw{animation:hwIn .75s cubic-bezier(.2,.7,.2,1) both,hlShine 7s linear 2s infinite;animation-delay:calc(.45s + var(--i) * .085s),2s}
+.hero.anim .hl::after{transform-origin:right;animation:hlLine .9s cubic-bezier(.2,.7,.2,1) 1.35s both}
+[dir=ltr] .hero.anim .hl::after{transform-origin:left}
+.hero.anim p.lead{animation:heroUp .8s cubic-bezier(.2,.7,.2,1) 1.15s both}
+.hero.anim .ticket{animation:heroUp .8s cubic-bezier(.2,.7,.2,1) 1.35s both}
+.hero.anim .hero-plan{animation:heroUp .8s cubic-bezier(.2,.7,.2,1) 1.5s both}
+.hero.anim .hero-stats>span{animation:heroUp .7s cubic-bezier(.2,.7,.2,1) both}
+.hero.anim .hero-stats>span:nth-child(1){animation-delay:1.5s}.hero.anim .hero-stats>span:nth-child(2){animation-delay:1.62s}.hero.anim .hero-stats>span:nth-child(3){animation-delay:1.74s}
+@keyframes heroKb{from{transform:scale(1.09)}to{transform:scale(1)}}
+@keyframes heroUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes hkWipe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes hwIn{from{opacity:0;transform:translateY(.55em) rotate(2deg);filter:blur(8px)}to{opacity:1;transform:none;filter:blur(0)}}
+@keyframes hlLine{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes hlShine{from{background-position:120% 0}to{background-position:-100% 0}}
+@media (prefers-reduced-motion:reduce){.hero .hl .hw,.hero.anim .hero-art img,.hero.anim .hero-kicker,.hero.anim .hk-t,.hero.anim .hw,.hero.anim .hl::after,.hero.anim p.lead,.hero.anim .ticket,.hero.anim .hero-plan,.hero.anim .hero-stats>span{animation:none}}
 </style>
 </head>
 <body>
@@ -3826,12 +3853,15 @@ function viewHome() {
   const revs = db.reviews.filter((r) => r.ratings.overall >= 5 && r.text.length > 40 && tripById(r.tripId)).slice(0, 3);
   const banner = db.settings.banners.find((b) => b.active);
   const heroTrip = featured[0] || trips[0];
+  // the cover plays its intro once per visit to the home page (not on every re-render of it)
+  const anim = render.nav !== viewHome.played; viewHome.played = render.nav;
+  if (anim) setTimeout(heroCountUp, 0);
   const destOpts = db.destinations.map((d) => `<option value="${d.id}">${esc(L(d.name))}</option>`).join('');
   return publicLayout(`
-  <section class="hero"><div class="hero-art"><img src="assets/hero.jpg" srcset="assets/hero-800.jpg 800w, assets/hero.jpg 1376w" sizes="100vw" alt="" fetchpriority="high" onerror="this.onerror=null;this.removeAttribute('srcset');this.src=artURL('nile',1)"></div>
+  <section class="hero${anim ? ' anim' : ''}"><div class="hero-art"><img src="assets/hero.jpg" srcset="assets/hero-800.jpg 800w, assets/hero.jpg 1376w" sizes="100vw" alt="" fetchpriority="high" onerror="this.onerror=null;this.removeAttribute('srcset');this.src=artURL('nile',1)"></div>
     <div class="wrap hero-in" style="position:relative">
-      <p class="hero-kicker" dir="ltr">${BRAND.tagline}</p>
-      <h1>${tr('كل رحلات مصر، من شركات موثوقة، في حجز واحد', 'Every Egyptian trip, from trusted operators, in one booking')}</h1>
+      <p class="hero-kicker" dir="ltr"><span class="hk-t">${BRAND.tagline}</span></p>
+      <h1>${heroWords(tr('كل رحلات مصر، من شركات موثوقة، في حجز واحد', 'Every Egyptian trip, from trusted operators, in one booking'), 2)}</h1>
       <p class="lead">${tr('قارن البرامج والأسعار والمواعيد بين أكثر من شركة سياحة مرخصة، واحجز مقعدك وادفع أونلاين.', 'Compare programmes, prices and dates across licensed tour operators, then book your seat and pay online.')}</p>
       <form class="ticket" data-f="hero-search" role="search">
         <div class="tf"><label for="hs-dest">${tr('رايح فين؟', 'Where to?')}</label><select id="hs-dest" name="dest"><option value="">${tr('كل الوجهات', 'All destinations')}</option>${destOpts}</select></div>
@@ -3840,7 +3870,7 @@ function viewHome() {
         <div class="go"><button class="btn btn-teal btn-lg" type="submit">${ic('search')}${tr('ابحث', 'Search')}</button></div>
       </form>
       <div class="hero-plan"><span>${tr('مش لاقي اللي في دماغك؟', 'Have something specific in mind?')}</span><a href="#/plan" class="hero-plan-link">${ic('compass')}${tr('خطط رحلتك بنفسك والشركات تبعتلك عروض', 'Plan your own trip and get offers from operators')}</a></div>
-      <div class="hero-stats"><span><b class="num">${trips.length}</b>${tr('رحلة متاحة الآن', 'trips available now')}</span><span><b class="num">${comps.length}</b>${tr('شركات مرخصة', 'licensed operators')}</span><span><b class="num">${r1(avg(db.reviews.map((r) => r.ratings.overall)))} ★</b>${tr(`من ${db.reviews.length} تقييم حقيقي`, `from ${db.reviews.length} verified reviews`)}</span></div>
+      <div class="hero-stats"><span><b class="num" data-count="${trips.length}">${trips.length}</b>${tr('رحلة متاحة الآن', 'trips available now')}</span><span><b class="num" data-count="${comps.length}">${comps.length}</b>${tr('شركات مرخصة', 'licensed operators')}</span><span><b class="num">${r1(avg(db.reviews.map((r) => r.ratings.overall)))} ★</b>${tr(`من ${db.reviews.length} تقييم حقيقي`, `from ${db.reviews.length} verified reviews`)}</span></div>
     </div></section>
 
   ${homeOffers()}
@@ -3884,6 +3914,24 @@ function viewHome() {
   <section class="sec"><div class="wrap"><div class="card card-pad row wrapx between" style="gap:20px;padding:28px"><div><h2 style="font-size:22px">${tr('عندك شركة سياحة؟', 'Run a tour company?')}</h2><p class="muted" style="margin-top:6px">${tr('اعرض رحلاتك لآلاف المسافرين وخلّي الحجز والتحصيل علينا. العمولة ' + db.settings.commission + '٪ على الحجز المكتمل فقط.', 'Reach thousands of travellers and let us handle booking and payment. ' + db.settings.commission + '% commission on completed bookings only.')}</p></div><a class="btn btn-primary btn-lg" href="#/register/company">${tr('سجّل شركتك', 'List your company')}</a></div></div></section>`);
 }
 CHANGES['date-from'] = (el) => { const to = document.getElementById(el.dataset.to); if (!to) return; to.min = el.value || to.min; if (to.value && el.value && to.value < el.value) { to.value = ''; to.dispatchEvent(new Event('input')); } };
+/* ---------- animated cover ----------
+   heroWords() wraps every word of the headline so CSS can bring them in one after another; the last
+   `hl` words get the gold highlight. Whole words stay intact, so Arabic letters keep joining. */
+const heroWords = (text, hl) => {
+  const w = String(text).split(/\s+/).filter(Boolean), cut = w.length - (hl || 0);
+  const span = (x, i) => `<span class="hw" style="--i:${i}">${esc(x)}</span>`;
+  return w.slice(0, cut).map(span).join(' ') + (hl ? ` <span class="hl">${w.slice(cut).map((x, j) => span(x, cut + j)).join(' ')}</span>` : '');
+};
+/** counts the hero numbers up from 0 once the cover has come in */
+function heroCountUp() {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  document.querySelectorAll('.hero.anim .hero-stats [data-count]').forEach((el) => {
+    const to = +el.dataset.count; if (!(to > 1)) return;
+    el.textContent = '0'; const t0 = performance.now() + 1500, dur = 1100;
+    const step = (t) => { const k = Math.min(1, Math.max(0, (t - t0) / dur)); el.textContent = String(Math.round(to * (1 - Math.pow(1 - k, 3)))); if (k < 1 && el.isConnected) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  });
+}
 FORMS['hero-search'] = (f) => { const d = formData(f); if (d.date && d.to && d.to < d.date) return toast(tr('تاريخ "إلى" لازم يكون بعد تاريخ "من".', 'The “to” date must be after the “from” date.'), 'bad'); const q = new URLSearchParams(); Object.entries(d).forEach(([k, v]) => v && q.set(k, v)); go('#/trips' + (q.toString() ? '?' + q : '')); };
 function companyCard(c) {
   const cr = companyRating(c.id), n = publicTrips().filter((t) => t.companyId === c.id).length;
@@ -6177,6 +6225,7 @@ let LAST_PATH = '';
 function render() {
   const h = location.hash.replace(/^#/, '') || '/';
   const path = h.split('?')[0].replace(/\/$/, '') || '/';
+  if (path !== render.last) { render.nav = (render.nav || 0) + 1; render.last = path; } // counts real page changes
   const m = matchRoute(path);
   const r = role();
   if (m && m.guard) {

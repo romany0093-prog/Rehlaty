@@ -86,12 +86,15 @@ function viewHome() {
   const revs = db.reviews.filter((r) => r.ratings.overall >= 5 && r.text.length > 40 && tripById(r.tripId)).slice(0, 3);
   const banner = db.settings.banners.find((b) => b.active);
   const heroTrip = featured[0] || trips[0];
+  // the cover plays its intro once per visit to the home page (not on every re-render of it)
+  const anim = render.nav !== viewHome.played; viewHome.played = render.nav;
+  if (anim) setTimeout(heroCountUp, 0);
   const destOpts = db.destinations.map((d) => `<option value="${d.id}">${esc(L(d.name))}</option>`).join('');
   return publicLayout(`
-  <section class="hero"><div class="hero-art"><img src="assets/hero.jpg" srcset="assets/hero-800.jpg 800w, assets/hero.jpg 1376w" sizes="100vw" alt="" fetchpriority="high" onerror="this.onerror=null;this.removeAttribute('srcset');this.src=artURL('nile',1)"></div>
+  <section class="hero${anim ? ' anim' : ''}"><div class="hero-art"><img src="assets/hero.jpg" srcset="assets/hero-800.jpg 800w, assets/hero.jpg 1376w" sizes="100vw" alt="" fetchpriority="high" onerror="this.onerror=null;this.removeAttribute('srcset');this.src=artURL('nile',1)"></div>
     <div class="wrap hero-in" style="position:relative">
-      <p class="hero-kicker" dir="ltr">${BRAND.tagline}</p>
-      <h1>${tr('كل رحلات مصر، من شركات موثوقة، في حجز واحد', 'Every Egyptian trip, from trusted operators, in one booking')}</h1>
+      <p class="hero-kicker" dir="ltr"><span class="hk-t">${BRAND.tagline}</span></p>
+      <h1>${heroWords(tr('كل رحلات مصر، من شركات موثوقة، في حجز واحد', 'Every Egyptian trip, from trusted operators, in one booking'), 2)}</h1>
       <p class="lead">${tr('قارن البرامج والأسعار والمواعيد بين أكثر من شركة سياحة مرخصة، واحجز مقعدك وادفع أونلاين.', 'Compare programmes, prices and dates across licensed tour operators, then book your seat and pay online.')}</p>
       <form class="ticket" data-f="hero-search" role="search">
         <div class="tf"><label for="hs-dest">${tr('رايح فين؟', 'Where to?')}</label><select id="hs-dest" name="dest"><option value="">${tr('كل الوجهات', 'All destinations')}</option>${destOpts}</select></div>
@@ -100,7 +103,7 @@ function viewHome() {
         <div class="go"><button class="btn btn-teal btn-lg" type="submit">${ic('search')}${tr('ابحث', 'Search')}</button></div>
       </form>
       <div class="hero-plan"><span>${tr('مش لاقي اللي في دماغك؟', 'Have something specific in mind?')}</span><a href="#/plan" class="hero-plan-link">${ic('compass')}${tr('خطط رحلتك بنفسك والشركات تبعتلك عروض', 'Plan your own trip and get offers from operators')}</a></div>
-      <div class="hero-stats"><span><b class="num">${trips.length}</b>${tr('رحلة متاحة الآن', 'trips available now')}</span><span><b class="num">${comps.length}</b>${tr('شركات مرخصة', 'licensed operators')}</span><span><b class="num">${r1(avg(db.reviews.map((r) => r.ratings.overall)))} ★</b>${tr(`من ${db.reviews.length} تقييم حقيقي`, `from ${db.reviews.length} verified reviews`)}</span></div>
+      <div class="hero-stats"><span><b class="num" data-count="${trips.length}">${trips.length}</b>${tr('رحلة متاحة الآن', 'trips available now')}</span><span><b class="num" data-count="${comps.length}">${comps.length}</b>${tr('شركات مرخصة', 'licensed operators')}</span><span><b class="num">${r1(avg(db.reviews.map((r) => r.ratings.overall)))} ★</b>${tr(`من ${db.reviews.length} تقييم حقيقي`, `from ${db.reviews.length} verified reviews`)}</span></div>
     </div></section>
 
   ${homeOffers()}
@@ -144,6 +147,24 @@ function viewHome() {
   <section class="sec"><div class="wrap"><div class="card card-pad row wrapx between" style="gap:20px;padding:28px"><div><h2 style="font-size:22px">${tr('عندك شركة سياحة؟', 'Run a tour company?')}</h2><p class="muted" style="margin-top:6px">${tr('اعرض رحلاتك لآلاف المسافرين وخلّي الحجز والتحصيل علينا. العمولة ' + db.settings.commission + '٪ على الحجز المكتمل فقط.', 'Reach thousands of travellers and let us handle booking and payment. ' + db.settings.commission + '% commission on completed bookings only.')}</p></div><a class="btn btn-primary btn-lg" href="#/register/company">${tr('سجّل شركتك', 'List your company')}</a></div></div></section>`);
 }
 CHANGES['date-from'] = (el) => { const to = document.getElementById(el.dataset.to); if (!to) return; to.min = el.value || to.min; if (to.value && el.value && to.value < el.value) { to.value = ''; to.dispatchEvent(new Event('input')); } };
+/* ---------- animated cover ----------
+   heroWords() wraps every word of the headline so CSS can bring them in one after another; the last
+   `hl` words get the gold highlight. Whole words stay intact, so Arabic letters keep joining. */
+const heroWords = (text, hl) => {
+  const w = String(text).split(/\s+/).filter(Boolean), cut = w.length - (hl || 0);
+  const span = (x, i) => `<span class="hw" style="--i:${i}">${esc(x)}</span>`;
+  return w.slice(0, cut).map(span).join(' ') + (hl ? ` <span class="hl">${w.slice(cut).map((x, j) => span(x, cut + j)).join(' ')}</span>` : '');
+};
+/** counts the hero numbers up from 0 once the cover has come in */
+function heroCountUp() {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  document.querySelectorAll('.hero.anim .hero-stats [data-count]').forEach((el) => {
+    const to = +el.dataset.count; if (!(to > 1)) return;
+    el.textContent = '0'; const t0 = performance.now() + 1500, dur = 1100;
+    const step = (t) => { const k = Math.min(1, Math.max(0, (t - t0) / dur)); el.textContent = String(Math.round(to * (1 - Math.pow(1 - k, 3)))); if (k < 1 && el.isConnected) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  });
+}
 FORMS['hero-search'] = (f) => { const d = formData(f); if (d.date && d.to && d.to < d.date) return toast(tr('تاريخ "إلى" لازم يكون بعد تاريخ "من".', 'The “to” date must be after the “from” date.'), 'bad'); const q = new URLSearchParams(); Object.entries(d).forEach(([k, v]) => v && q.set(k, v)); go('#/trips' + (q.toString() ? '?' + q : '')); };
 function companyCard(c) {
   const cr = companyRating(c.id), n = publicTrips().filter((t) => t.companyId === c.id).length;

@@ -961,6 +961,33 @@ body.ofc-away .ofc{opacity:0;transform:translateY(40px) scale(.96);pointer-event
 .dep-existing{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}.dep-existing .lbl{margin:0}
 #dates-err{display:block;margin-top:8px}
 @media(max-width:900px){.dep-grid{grid-template-columns:1fr 1fr}}
+
+/* ---------- animated cover (home hero) ----------
+   .anim is set only when the visitor arrives on the home page: photo slowly settles, the tagline is
+   wiped in, the headline rises word by word, then the text, search box and numbers follow. */
+.hero .hl{position:relative;white-space:nowrap}
+.hero .hl .hw{background:linear-gradient(100deg,#EBD9B3 0%,#C8A96E 35%,#FFF4DA 50%,#C8A96E 65%,#EBD9B3 100%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;animation:hlShine 7s linear infinite}
+.hero .hl::after{content:'';position:absolute;inset-inline:0;bottom:-.06em;height:.08em;border-radius:9px;background:linear-gradient(90deg,rgba(200,169,110,0),#C8A96E 20%,#EBD9B3 50%,#C8A96E 80%,rgba(200,169,110,0))}
+.hw{display:inline-block}
+.hero.anim .hero-art img{animation:heroKb 14s cubic-bezier(.2,.6,.2,1) both}
+.hero.anim .hero-kicker{animation:heroUp .7s cubic-bezier(.2,.7,.2,1) .1s both}
+.hero.anim .hk-t{display:inline-block;animation:hkWipe 1.1s steps(26,end) .35s both}
+.hero.anim .hw{animation:hwIn .75s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(.45s + var(--i) * .085s)}
+.hero.anim .hl .hw{animation:hwIn .75s cubic-bezier(.2,.7,.2,1) both,hlShine 7s linear 2s infinite;animation-delay:calc(.45s + var(--i) * .085s),2s}
+.hero.anim .hl::after{transform-origin:right;animation:hlLine .9s cubic-bezier(.2,.7,.2,1) 1.35s both}
+[dir=ltr] .hero.anim .hl::after{transform-origin:left}
+.hero.anim p.lead{animation:heroUp .8s cubic-bezier(.2,.7,.2,1) 1.15s both}
+.hero.anim .ticket{animation:heroUp .8s cubic-bezier(.2,.7,.2,1) 1.35s both}
+.hero.anim .hero-plan{animation:heroUp .8s cubic-bezier(.2,.7,.2,1) 1.5s both}
+.hero.anim .hero-stats>span{animation:heroUp .7s cubic-bezier(.2,.7,.2,1) both}
+.hero.anim .hero-stats>span:nth-child(1){animation-delay:1.5s}.hero.anim .hero-stats>span:nth-child(2){animation-delay:1.62s}.hero.anim .hero-stats>span:nth-child(3){animation-delay:1.74s}
+@keyframes heroKb{from{transform:scale(1.09)}to{transform:scale(1)}}
+@keyframes heroUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes hkWipe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes hwIn{from{opacity:0;transform:translateY(.55em) rotate(2deg);filter:blur(8px)}to{opacity:1;transform:none;filter:blur(0)}}
+@keyframes hlLine{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes hlShine{from{background-position:120% 0}to{background-position:-100% 0}}
+@media (prefers-reduced-motion:reduce){.hero .hl .hw,.hero.anim .hero-art img,.hero.anim .hero-kicker,.hero.anim .hk-t,.hero.anim .hw,.hero.anim .hl::after,.hero.anim p.lead,.hero.anim .ticket,.hero.anim .hero-plan,.hero.anim .hero-stats>span{animation:none}}
 </style>
 </head>
 <body>
