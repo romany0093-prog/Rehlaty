@@ -43,7 +43,7 @@ with sync_playwright() as p:
         if vw == 'desktop':
             pg.hover('.ofc'); pg.wait_for_timeout(5000)
             ok('desktop: pauses while the mouse is on it', pg.evaluate(cur) == '1')
-            pg.wait_for_timeout(9000); ok('desktop: stays open while the mouse is on it', pg.locator('.ofd.open').count() == 1)
+            pg.wait_for_timeout(16000); ok('desktop: stays open while the mouse is on it', pg.locator('.ofd.open').count() == 1)
         else:
             pass  # phones: no hover; taps must not pause the rotation
         pg.mouse.move(5, 5)
@@ -59,6 +59,7 @@ with sync_playwright() as p:
         ok(f'{vw}: no automatic opening for the rest of the visit (dashboard too)', pg.locator('.ofd.open').count() == 0 and pg.locator('.ofd-tab').is_visible())
         pg.click('.ofd-tab'); pg.wait_for_timeout(900)
         ok(f'{vw}: the side tab opens the card again', pg.locator('.ofc.in').count() == 1 and pg.get_attribute('.ofd-tab', 'aria-expanded') == 'true')
+        pg.evaluate('sessionStorage.clear()')
         pg.goto(U + '#/trips'); pg.wait_for_timeout(500)
         ok(f'{vw}: not shown on other pages', pg.locator('.ofd, .ofc').count() == 0)
         pg.goto(U + '#/'); pg.wait_for_timeout(2400)
@@ -77,12 +78,21 @@ with sync_playwright() as p:
     pg = b.new_page(viewport={'width': 1366, 'height': 768}); pg.goto(U); pg.evaluate('localStorage.clear(); sessionStorage.clear()'); pg.reload(); pg.wait_for_timeout(300)
     login(pg, 'mariam'); pg.mouse.move(700, 700); pg.goto(U + '#/'); pg.wait_for_timeout(2600)
     first = pg.evaluate(cur); ok('auto: opens by itself', pg.locator('.ofd.open').count() == 1)
-    pg.wait_for_timeout(12600)
+    pg.wait_for_timeout(15000); ok('auto: still open after 15 s', pg.locator('.ofd.open').count() == 1)
+    pg.wait_for_timeout(5600)
     ok('auto: slides back into the side after a while, the tab stays', pg.locator('.ofd.open').count() == 0 and pg.locator('.ofd-tab').is_visible())
     tab = pg.locator('.ofd-tab').bounding_box(); ok('auto: closed tab sits on the screen edge', tab['x'] <= 1, tab)
-    pg.wait_for_timeout(15600)
-    ok('auto: comes out again later', pg.locator('.ofd.open').count() == 1)
+    pg.wait_for_timeout(15000); ok('auto: still closed after 15 s', pg.locator('.ofd.open').count() == 0)
+    pg.wait_for_timeout(5600)
+    ok('auto: comes out again 20 s later', pg.locator('.ofd.open').count() == 1)
+    pg.click('.ofd-tab'); pg.wait_for_timeout(20800)
+    ok('auto: closing from the tab does not stop the cycle', pg.locator('.ofd.open').count() == 1)
     pg.close()
+    # 'reduce motion' turned on in the system: it still opens and closes every 20 s
+    ctx = b.new_context(viewport={'width': 1366, 'height': 768}, reduced_motion='reduce'); pg = ctx.new_page(); pg.goto(U); pg.evaluate('localStorage.clear(); sessionStorage.clear()'); pg.reload(); pg.wait_for_timeout(2400)
+    ok('reduced motion: opens by itself', pg.locator('.ofd.open').count() == 1)
+    pg.wait_for_timeout(20600); ok('reduced motion: closes by itself after 20 s', pg.locator('.ofd.open').count() == 0)
+    ctx.close()
     # desktop: never covers the headline, search box or plan link, at common laptop sizes
     COVER = """(c)=>{const out=[];for(const sel of ['.hero h1','.hero .lead','.hero-kicker','form.ticket','.hero-plan']){const el=document.querySelector(sel);if(!el)continue;const r=document.createRange();r.selectNodeContents(el);const rects=sel==='form.ticket'?[el.getBoundingClientRect()]:[...r.getClientRects()];if(rects.some(x=>!(x.right<=c.x||x.left>=c.x+c.width||x.bottom<=c.y||x.top>=c.y+c.height)))out.push(sel)}return out}"""
     bad = {}
