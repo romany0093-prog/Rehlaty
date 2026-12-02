@@ -132,7 +132,7 @@ function registerCustomer(f) {
     if (f.via === 'phone' && d.users.some((u) => u.via === 'phone' && normPhone(u.phone) === normPhone(f.phone))) throw new AppError('PHONE_TAKEN', tr('رقم الموبايل ده مسجل بحساب تاني. سجّل الدخول بيه أو استرجع كلمة المرور.', 'This mobile number is already registered. Log in or recover your password.'));
     const u = { id: uid('u'), role: 'customer', via: f.via === 'phone' ? 'phone' : 'email', username: 'u_' + Math.random().toString(16).slice(2, 12).padEnd(10, '0'), name: f.name, email: f.email, password: f.password, phone: f.phone, city: f.city || '', status: 'active', createdAt: new Date().toISOString(), favorites: [] };
     d.users.push(u);
-    notify(d, u.id, { ar: 'أهلًا بك في UTravel', en: 'Welcome to UTravel' }, { ar: 'حسابك جاهز. ابدأ باكتشاف الرحلات.', en: 'Your account is ready. Start exploring trips.' }, '#/trips');
+    notify(d, u.id, { ar: 'أهلًا بك في Travel U', en: 'Welcome to Travel U' }, { ar: 'حسابك جاهز. ابدأ باكتشاف الرحلات.', en: 'Your account is ready. Start exploring trips.' }, '#/trips');
     return u;
   });
   setSession(nu); return nu;
@@ -206,7 +206,7 @@ function priceQuote(dep, count, code, trip, travelers) {
   const discount = useCamp ? campDisc : codeDisc;
   return { subtotal, discount, total: subtotal - discount, lines, offer: useCamp ? null : codeOffer, codeOffer, campaign: useCamp ? camp : null, promo: useCamp ? camp.title.ar : (codeOffer ? codeOffer.code : '') };
 }
-/* ---------- company ranking: UTravel's own rating (set by the admin) first, then customer reviews ---------- */
+/* ---------- company ranking: Travel U's own rating (set by the admin) first, then customer reviews ---------- */
 function rankedCompanies() {
   return db.companies.filter((c) => c.status === 'approved').map((c) => ({ c, pr: +c.platformRating || 0, cr: companyRating(c.id), trips: publicTrips().filter((t) => t.companyId === c.id).length }))
     .filter((x) => x.trips > 0).sort((a, b) => (b.pr - a.pr) || (b.cr.avg - a.cr.avg) || (b.cr.count - a.cr.count));

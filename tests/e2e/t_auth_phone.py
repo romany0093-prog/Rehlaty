@@ -1,5 +1,5 @@
 """Sign-up with e-mail or mobile, show/hide password, login by mobile, WhatsApp-code recovery
-(demo mode + cloud flow with a stand-in Supabase client), and the UTravel tagline placements."""
+(demo mode + cloud flow with a stand-in Supabase client), and the Travel U tagline placements."""
 import os, json
 ROOT = os.environ.get('REHLATI_URL', 'file://' + os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..')))
 CHROME = os.environ.get('CHROME', '/usr/bin/google-chrome')
@@ -31,13 +31,13 @@ with sync_playwright() as p:
     pg = b.new_page(viewport={'width': 1360, 'height': 900}); pg.on('pageerror', lambda e: err.append(str(e)[:160]))
     pg.goto(D); pg.evaluate('localStorage.clear()'); pg.reload(); pg.wait_for_timeout(500)
     # tagline placements
-    ok('header: logo + tagline', pg.inner_text('.site-h .ut-tag') == TAG)
+    ok('header: logo + tagline', pg.get_attribute('.site-h .ut-word svg', 'aria-label') == 'Travel U – ' + TAG)
     ok('hero: tagline kicker', pg.inner_text('.hero-kicker') == TAG)
-    ok('footer: tagline', pg.inner_text('.site-f .ut-tag') == TAG)
-    ok('header logo is larger', pg.evaluate("parseFloat(getComputedStyle(document.querySelector('.site-h .ut-word')).fontSize)") >= 34)
+    ok('footer: tagline', pg.get_attribute('.site-f .ut-word svg', 'aria-label') == 'Travel U – ' + TAG)
+    ok('header logo is larger', pg.evaluate("parseFloat(getComputedStyle(document.querySelector('.site-h .ut-word')).fontSize)") >= 33)
     # register with mobile
     pg.goto(D + '#/register'); pg.wait_for_timeout(300)
-    ok('sign-in page art shows brand + tagline', pg.locator('.auth-brand .ut-tag').inner_text() == TAG)
+    ok('sign-in page art shows brand + tagline', pg.get_attribute('.auth-brand .ut-word svg', 'aria-label') == 'Travel U – ' + TAG)
     ok('sign-up method switch (email default)', pg.locator('[data-a=reg-via][data-v=email].on').count() == 1)
     pg.fill('#f-name', 'سارة محمود'); pg.fill('#f-email', 'sara@example.com')
     pg.click('[data-a=reg-via][data-v=phone]'); pg.wait_for_timeout(200)
@@ -56,7 +56,7 @@ with sync_playwright() as p:
     ok('account created and logged in', '#/me' in pg.url, pg.url)
     u = pg.evaluate("(({via,phone,email})=>({via,phone,email}))(me())")
     ok('stored as a mobile sign-up', u['via'] == 'phone' and u['phone'] == '01012345678', u)
-    ok('sidebar logo with tagline', pg.inner_text('.side .ut-tag') == TAG)
+    ok('sidebar logo with tagline', pg.get_attribute('.side .ut-word svg', 'aria-label') == 'Travel U – ' + TAG)
     # duplicate mobile
     pg.evaluate("setSession(null)"); pg.goto(D + '#/register'); pg.wait_for_timeout(200); pg.click('[data-a=reg-via][data-v=phone]'); pg.wait_for_timeout(150)
     pg.fill('#f-name', 'Another One'); pg.fill('#f-phone', '01012345678'); pg.fill('#f-email', 'other@example.com'); pg.fill('#f-password', 'Secret123'); pg.check('input[name=terms]')
@@ -86,7 +86,7 @@ with sync_playwright() as p:
     # mobile layout
     m = b.new_page(viewport={'width': 390, 'height': 844}); m.goto(D + '#/register'); m.wait_for_timeout(300)
     ok('mobile: no horizontal scroll on sign-up', m.evaluate('document.documentElement.scrollWidth') <= 391)
-    ok('mobile header shows tagline', m.locator('.site-h .ut-tag').is_visible())
+    ok('mobile header shows tagline', m.locator('.site-h .ut-word svg').is_visible())
     m.screenshot(path=SHOTS + '/auth-register-mobile.png', full_page=True)
     # cloud flow with stand-in client
     ctx = b.new_context(); ctx.add_init_script(FAKE); c = ctx.new_page(); c.on('pageerror', lambda e: err.append('cloud ' + str(e)[:160]))

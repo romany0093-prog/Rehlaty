@@ -65,7 +65,7 @@ with sync_playwright() as p:
 
     # ---------- ticket ----------
     tk = pg.inner_text('.tk-front')
-    ok('ticket: platform + company + trip', 'UTravel' in pg.inner_html('.tk-front .tk-h') and 'بحر وصحرا' in tk and 'الغردقة' in tk)
+    ok('ticket: platform + company + trip', 'Travel U' in pg.inner_html('.tk-front .tk-h') and 'بحر وصحرا' in tk and 'الغردقة' in tk)
     ok('ticket: booking code + lead traveller details', ref in tk and 'مريم عادل حسن' in tk and '01020000000' in tk)
     ok('ticket: count with adults/children', '3 (1 بالغ، 2 طفل)' in tk, re.findall(r'\d \(.*?\)', tk))
     ok('ticket: every traveller with fare + price', pg.locator('.tk-front tbody tr').count() == 3 and 'طفل من 2 لـ 5 سنين' in tk and 'مجانًا' in tk)
@@ -89,7 +89,7 @@ with sync_playwright() as p:
     with pg.expect_download() as dl:
         pg.click('[data-a=tk-download]')
     f = dl.value; path = f.path(); html = open(path, encoding='utf-8').read()
-    ok('download: standalone ticket file with QR and both sides', f.suggested_filename == f'UTravel-ticket-{ref}.html' and 'class="qr"' in html and 'tk-back' in html and ref in html)
+    ok('download: standalone ticket file with QR and both sides', f.suggested_filename == f'TravelU-ticket-{ref}.html' and 'class="qr"' in html and 'tk-back' in html and ref in html)
     pg.evaluate("window.print = () => { window.__printed = document.body.classList.contains('print-ticket'); }")
     pg.click('[data-a=tk-print]'); ok('print: only the ticket is printed (print mode on during print)', pg.evaluate('window.__printed') is True)
     m = ctx.new_page(); m.set_viewport_size({'width': 390, 'height': 844}); m.goto(U + '#/me/booking/' + ref); m.wait_for_timeout(800)

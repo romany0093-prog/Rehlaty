@@ -5,24 +5,24 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src https://fonts.gstatic.com; img-src 'self' data: blob: file: https://tile.openstreetmap.org https://*.tile.openstreetmap.org; connect-src 'self' https://soysfbirinxmkivenvnp.supabase.co wss://soysfbirinxmkivenvnp.supabase.co https://cdn.jsdelivr.net https://fonts.googleapis.com https://fonts.gstatic.com; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>UTravel | Your Choice. Your Journey. – احجز رحلتك في مصر</title>
-<meta name="description" content="UTravel: منصة تجمع شركات السياحة المصرية في مكان واحد. قارن الرحلات واحجز مقعدك وادفع أونلاين.">
+<title>Travel U | Your Choice. Your Journey. – احجز رحلتك في مصر</title>
+<meta name="description" content="Travel U: منصة تجمع شركات السياحة المصرية في مكان واحد. قارن الرحلات واحجز مقعدك وادفع أونلاين.">
 <meta name="theme-color" content="#1E3F5B">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="UTravel">
-<meta name="application-name" content="UTravel">
+<meta name="apple-mobile-web-app-title" content="Travel U">
+<meta name="application-name" content="Travel U">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Marcellus&display=swap" rel="stylesheet">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
-<link rel="icon" type="image/svg+xml" href="assets/brand/utravel-symbol.svg">
+<link rel="icon" type="image/svg+xml" href="assets/brand/travelu-symbol.svg">
 <style>
 :root{
-  /* UTravel brand tokens — Color Palette: Primary Deep Blue #1E3F5B · Secondary Soft Blue #6F9EC6 ·
+  /* Travel U brand tokens — Color Palette: Primary Deep Blue #1E3F5B · Secondary Soft Blue #6F9EC6 ·
      Luxury Gold #C8A96E · Background Cream #F7F5F0 · Deep Charcoal Navy #23303D.
      The *-700 shades are the AA-contrast versions used for text and filled buttons. */
   --navy-950:#141F2A; --navy-900:#1A2E40; --navy:#1E3F5B; --navy-700:#2B5478; --navy-100:#E6EDF3;
@@ -612,8 +612,8 @@ body.install-open .toasts{bottom:110px}
   .msg{max-width:95%}}
 
 /* =========================================================
-   UTRAVEL — Modern Tech identity layer (from the "UTravel Modern Tech" design package),
-   recoloured to the official UTravel Color Palette. Visual only: no routes or logic change.
+   TRAVEL U — Modern Tech identity layer (from the "Travel U Modern Tech" design package),
+   recoloured to the official Travel U Color Palette. Visual only: no routes or logic change.
    ========================================================= */
 :root{
   --r-sm:10px; --r:14px; --r-lg:20px; --r-xl:28px;
@@ -694,22 +694,25 @@ details.faq[open]{border-color:rgba(111,158,198,.6);box-shadow:var(--sh-1)}
   .btn,.icon-btn,.nav a,.chip{transition:background .18s ease,border-color .18s ease,box-shadow .18s ease,transform .18s ease}
 }
 
-/* ---------- UTravel logo ---------- */
+/* ---------- Travel U logo ----------
+   brandLogo() draws one SVG (TRAVEL + U mark, + tagline when asked). Its height is set in em, so the
+   font-size on .ut-word below decides the logo size; colours come from the --ut-* properties. */
 .logo{gap:10px;letter-spacing:0}
-.ut-logo{display:inline-flex;flex-direction:column;align-items:center;line-height:1;color:var(--navy);
-  --ut-star-d:var(--navy);--ut-star-l:var(--teal)}
-.ut-word{display:inline-flex;align-items:baseline;font-family:var(--f-brand);font-weight:400;font-size:34px;letter-spacing:.005em;white-space:nowrap}
-.ut-t{height:.97em;width:auto;margin:0 -.02em 0 0;align-self:baseline;transform:translateY(.045em);overflow:visible}
-.ut-tag{font-family:var(--f-brand);font-weight:400;letter-spacing:.03em;margin-top:.5em;color:inherit;opacity:.92;font-size:12.5px;white-space:nowrap}
-.ut-dark{color:#F7F5F0;--ut-star-d:#F7F5F0;--ut-star-l:var(--teal);--ut-globe-1:rgba(247,241,228,.22);--ut-globe-2:rgba(200,169,110,.30)}
-.ut-mono{color:currentColor;--ut-gold-1:currentColor;--ut-gold-2:currentColor;--ut-gold-3:currentColor;--ut-star-d:currentColor;--ut-star-l:currentColor;--ut-globe-1:transparent;--ut-globe-2:transparent}
-.ut-lg .ut-word{font-size:46px}.ut-lg .ut-tag{font-size:16px}
+.ut-logo{display:inline-flex;flex-direction:column;align-items:flex-start;line-height:1;color:var(--navy);--ut-navy:var(--navy)}
+.ut-word{display:inline-flex;font-size:30px;white-space:nowrap}
+.ut-word svg{display:block;overflow:visible}
+.ut-t{height:1em;width:auto;overflow:visible}
+.ut-dark{color:#F7F5F0;--ut-navy:#F7F5F0;--ut-cream:var(--navy);--ut-tag:#EBD9B3}
+.ut-mono{color:currentColor;--ut-navy:currentColor;--ut-gold-1:currentColor;--ut-gold-2:currentColor;--ut-cream:transparent}
+.ut-lg .ut-word{font-size:42px}
 .side .logo{padding:6px 8px 18px}
-.side .ut-word{font-size:34px}.side .ut-tag{font-size:12px}
-.site-f .ut-word{font-size:42px}.site-f .ut-tag{font-size:14px}
-.logo-mark{width:40px;height:40px;border-radius:12px;background:transparent;box-shadow:none}
-.logo-mark .ut-t{height:36px;transform:none}
-@media(max-width:640px){.site-h .ut-word{font-size:27px}.site-h .ut-tag{font-size:9.5px;letter-spacing:.01em}}
+.side .ut-word{font-size:27px}
+.site-f .ut-word{font-size:36px}
+.logo-mark{width:40px;height:40px;border-radius:12px;background:#fff;box-shadow:none}
+.side .logo-mark{background:#fff}
+.logo-mark .ut-t{height:30px}
+.site-h .ut-word{font-size:33px}
+@media(max-width:640px){.site-h .ut-word{font-size:19px}.site-f .ut-word{font-size:24px}.auth-brand .ut-word{font-size:26px}}
 
 /* show / hide password */
 .pw-wrap{position:relative}
@@ -721,13 +724,11 @@ details.faq[open]{border-color:rgba(111,158,198,.6);box-shadow:var(--sh-1)}
 
 /* tagline placements */
 .site-h .wrap{height:84px}
-.site-h .ut-tag{font-size:11.5px;margin-top:.4em;color:var(--teal-700);opacity:1}
 .hero-kicker{display:inline-block;font-family:var(--f-brand);font-size:17px;letter-spacing:.06em;color:var(--sand);margin-bottom:12px;padding-bottom:6px;border-bottom:1px solid rgba(200,169,110,.55)}
 .auth-brand{position:absolute;top:34px;inset-inline-start:34px;z-index:1}
-.auth-brand .ut-word{font-size:40px;text-shadow:0 2px 14px rgba(0,0,0,.35)}
-.auth-brand .ut-tag{font-size:14px;text-shadow:0 1px 8px rgba(0,0,0,.45)}
+.auth-brand .ut-word{font-size:36px;filter:drop-shadow(0 2px 10px rgba(0,0,0,.45))}
 .auth-art::before{content:"";position:absolute;inset:0 0 auto 0;height:180px;background:linear-gradient(180deg,rgba(20,31,42,.55),transparent);z-index:1}
-.ut-doc{align-items:flex-start}.ut-doc .ut-word{font-size:26px}.ut-doc .ut-tag{font-size:11px}
+.ut-doc{align-items:flex-start}.ut-doc .ut-word{font-size:24px}
 @media(max-width:640px){.site-h .wrap{height:70px}.hero-kicker{font-size:15px}}
 
 /* ===== Mobile & app UX layer (UX review, Nov 2026) ===== */
@@ -968,5 +969,5 @@ body.ofc-away .ofc{opacity:0;transform:translateY(40px) scale(.96);pointer-event
 <div id="layer"></div>
 <div id="install-layer"></div>
 <div class="toasts" id="toasts" role="status"></div>
-<noscript><p style="padding:40px;text-align:center">UTravel يحتاج تفعيل JavaScript في المتصفح.</p></noscript>
+<noscript><p style="padding:40px;text-align:center">Travel U يحتاج تفعيل JavaScript في المتصفح.</p></noscript>
 <script>

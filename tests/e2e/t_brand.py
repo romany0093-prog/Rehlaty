@@ -1,4 +1,4 @@
-"""UTravel brand QA: logo on every surface, no leftover old name, palette applied, WCAG AA contrast of
+"""Travel U brand QA: logo on every surface, no leftover old name, palette applied, WCAG AA contrast of
 text tokens, Arabic RTL + English LTR, mobile without horizontal scroll."""
 import os, re
 ROOT = os.environ.get('REHLATI_URL', 'file://' + os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..')))
@@ -24,14 +24,14 @@ with sync_playwright() as p:
     pg = b.new_page(viewport={'width': 1360, 'height': 900}); pg.on('pageerror', lambda e: err.append(str(e)[:150]))
     pg.goto(U); pg.evaluate('localStorage.clear()'); pg.reload(); pg.wait_for_timeout(500)
     tokens = pg.evaluate("(()=>{const s=getComputedStyle(document.documentElement);return ['--navy','--teal','--sand','--bg','--ink'].map(k=>s.getPropertyValue(k).trim().toUpperCase())})()")
-    ok('palette tokens = UTravel colour palette', tokens == ['#1E3F5B', '#6F9EC6', '#C8A96E', '#F7F5F0', '#23303D'], tokens)
-    ok('header shows the UTravel wordmark with the custom T', pg.locator('.site-h .ut-word svg.ut-t').count() == 1 and pg.get_attribute('.site-h .ut-word', 'aria-label') == 'UTravel')
-    ok('footer logo with tagline on dark background', pg.locator('.site-f .ut-logo.ut-dark .ut-tag').inner_text() == 'Your Choice. Your Journey.')
-    ok('document title uses UTravel', pg.title().endswith('UTravel'), pg.title())
+    ok('palette tokens = brand colour palette', tokens == ['#1E3F5B', '#6F9EC6', '#C8A96E', '#F7F5F0', '#23303D'], tokens)
+    ok('header shows the Travel U wordmark with the U mark', pg.locator('.site-h .ut-word svg mask').count() == 1 and pg.get_attribute('.site-h .ut-word svg', 'aria-label').startswith('Travel U'))
+    ok('footer logo with tagline on dark background', pg.get_attribute('.site-f .ut-logo.ut-dark .ut-word svg', 'aria-label') == 'Travel U – Your Choice. Your Journey.')
+    ok('document title uses Travel U', pg.title().endswith('Travel U'), pg.title())
     leftovers = {}; low = []
     def scan(tag):
         txt = pg.inner_text('body')
-        bad = [m for m in re.findall(r'.{0,12}(?:رحلاتي|Rehlati).{0,12}', txt) if 'رحلاتي المخصصة' not in m]
+        bad = [m for m in re.findall(r'.{0,12}(?:رحلاتي|Rehlati|UTravel).{0,12}', txt) if 'رحلاتي المخصصة' not in m]
         if bad: leftovers[tag] = bad[:3]
         # contrast of visible text against its nearest opaque background (sampled)
         sample = pg.evaluate("""() => { const out = []; const els = [...document.querySelectorAll('p,small,span,label,a,b,h1,h2,h3,td,th,.badge,.btn')].filter(e => e.offsetParent && e.childNodes.length && [...e.childNodes].some(n => n.nodeType === 3 && n.textContent.trim().length > 1)).slice(0, 400);
@@ -45,7 +45,7 @@ with sync_playwright() as p:
             pg.evaluate("setSession(null)"); pg.goto(U + '#/login'); pg.wait_for_timeout(200); pg.click(f'[data-a=demo-login][data-e="{who}"]'); pg.wait_for_timeout(400)
         for r in routes:
             pg.goto(U + r); pg.wait_for_timeout(250); scan(who + ' ' + r)
-        if who != 'guest': ok(f'{who}: sidebar shows the UTravel logo', pg.locator('.side .ut-logo.ut-dark').count() == 1)
+        if who != 'guest': ok(f'{who}: sidebar shows the Travel U logo', pg.locator('.side .ut-logo.ut-dark').count() == 1)
     ok('no leftover old brand name in any page (AR)', not leftovers, leftovers)
     uniq = sorted(set((x[1], x[2], x[3], x[4][:40]) for x in low))
     ok('text contrast meets WCAG AA on sampled pages', not uniq, uniq[:15])

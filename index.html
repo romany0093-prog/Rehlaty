@@ -5,24 +5,24 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src https://fonts.gstatic.com; img-src 'self' data: blob: file: https://tile.openstreetmap.org https://*.tile.openstreetmap.org; connect-src 'self' https://soysfbirinxmkivenvnp.supabase.co wss://soysfbirinxmkivenvnp.supabase.co https://cdn.jsdelivr.net https://fonts.googleapis.com https://fonts.gstatic.com; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>UTravel | Your Choice. Your Journey. – احجز رحلتك في مصر</title>
-<meta name="description" content="UTravel: منصة تجمع شركات السياحة المصرية في مكان واحد. قارن الرحلات واحجز مقعدك وادفع أونلاين.">
+<title>Travel U | Your Choice. Your Journey. – احجز رحلتك في مصر</title>
+<meta name="description" content="Travel U: منصة تجمع شركات السياحة المصرية في مكان واحد. قارن الرحلات واحجز مقعدك وادفع أونلاين.">
 <meta name="theme-color" content="#1E3F5B">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="UTravel">
-<meta name="application-name" content="UTravel">
+<meta name="apple-mobile-web-app-title" content="Travel U">
+<meta name="application-name" content="Travel U">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Marcellus&display=swap" rel="stylesheet">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
-<link rel="icon" type="image/svg+xml" href="assets/brand/utravel-symbol.svg">
+<link rel="icon" type="image/svg+xml" href="assets/brand/travelu-symbol.svg">
 <style>
 :root{
-  /* UTravel brand tokens — Color Palette: Primary Deep Blue #1E3F5B · Secondary Soft Blue #6F9EC6 ·
+  /* Travel U brand tokens — Color Palette: Primary Deep Blue #1E3F5B · Secondary Soft Blue #6F9EC6 ·
      Luxury Gold #C8A96E · Background Cream #F7F5F0 · Deep Charcoal Navy #23303D.
      The *-700 shades are the AA-contrast versions used for text and filled buttons. */
   --navy-950:#141F2A; --navy-900:#1A2E40; --navy:#1E3F5B; --navy-700:#2B5478; --navy-100:#E6EDF3;
@@ -612,8 +612,8 @@ body.install-open .toasts{bottom:110px}
   .msg{max-width:95%}}
 
 /* =========================================================
-   UTRAVEL — Modern Tech identity layer (from the "UTravel Modern Tech" design package),
-   recoloured to the official UTravel Color Palette. Visual only: no routes or logic change.
+   TRAVEL U — Modern Tech identity layer (from the "Travel U Modern Tech" design package),
+   recoloured to the official Travel U Color Palette. Visual only: no routes or logic change.
    ========================================================= */
 :root{
   --r-sm:10px; --r:14px; --r-lg:20px; --r-xl:28px;
@@ -694,22 +694,25 @@ details.faq[open]{border-color:rgba(111,158,198,.6);box-shadow:var(--sh-1)}
   .btn,.icon-btn,.nav a,.chip{transition:background .18s ease,border-color .18s ease,box-shadow .18s ease,transform .18s ease}
 }
 
-/* ---------- UTravel logo ---------- */
+/* ---------- Travel U logo ----------
+   brandLogo() draws one SVG (TRAVEL + U mark, + tagline when asked). Its height is set in em, so the
+   font-size on .ut-word below decides the logo size; colours come from the --ut-* properties. */
 .logo{gap:10px;letter-spacing:0}
-.ut-logo{display:inline-flex;flex-direction:column;align-items:center;line-height:1;color:var(--navy);
-  --ut-star-d:var(--navy);--ut-star-l:var(--teal)}
-.ut-word{display:inline-flex;align-items:baseline;font-family:var(--f-brand);font-weight:400;font-size:34px;letter-spacing:.005em;white-space:nowrap}
-.ut-t{height:.97em;width:auto;margin:0 -.02em 0 0;align-self:baseline;transform:translateY(.045em);overflow:visible}
-.ut-tag{font-family:var(--f-brand);font-weight:400;letter-spacing:.03em;margin-top:.5em;color:inherit;opacity:.92;font-size:12.5px;white-space:nowrap}
-.ut-dark{color:#F7F5F0;--ut-star-d:#F7F5F0;--ut-star-l:var(--teal);--ut-globe-1:rgba(247,241,228,.22);--ut-globe-2:rgba(200,169,110,.30)}
-.ut-mono{color:currentColor;--ut-gold-1:currentColor;--ut-gold-2:currentColor;--ut-gold-3:currentColor;--ut-star-d:currentColor;--ut-star-l:currentColor;--ut-globe-1:transparent;--ut-globe-2:transparent}
-.ut-lg .ut-word{font-size:46px}.ut-lg .ut-tag{font-size:16px}
+.ut-logo{display:inline-flex;flex-direction:column;align-items:flex-start;line-height:1;color:var(--navy);--ut-navy:var(--navy)}
+.ut-word{display:inline-flex;font-size:30px;white-space:nowrap}
+.ut-word svg{display:block;overflow:visible}
+.ut-t{height:1em;width:auto;overflow:visible}
+.ut-dark{color:#F7F5F0;--ut-navy:#F7F5F0;--ut-cream:var(--navy);--ut-tag:#EBD9B3}
+.ut-mono{color:currentColor;--ut-navy:currentColor;--ut-gold-1:currentColor;--ut-gold-2:currentColor;--ut-cream:transparent}
+.ut-lg .ut-word{font-size:42px}
 .side .logo{padding:6px 8px 18px}
-.side .ut-word{font-size:34px}.side .ut-tag{font-size:12px}
-.site-f .ut-word{font-size:42px}.site-f .ut-tag{font-size:14px}
-.logo-mark{width:40px;height:40px;border-radius:12px;background:transparent;box-shadow:none}
-.logo-mark .ut-t{height:36px;transform:none}
-@media(max-width:640px){.site-h .ut-word{font-size:27px}.site-h .ut-tag{font-size:9.5px;letter-spacing:.01em}}
+.side .ut-word{font-size:27px}
+.site-f .ut-word{font-size:36px}
+.logo-mark{width:40px;height:40px;border-radius:12px;background:#fff;box-shadow:none}
+.side .logo-mark{background:#fff}
+.logo-mark .ut-t{height:30px}
+.site-h .ut-word{font-size:33px}
+@media(max-width:640px){.site-h .ut-word{font-size:19px}.site-f .ut-word{font-size:24px}.auth-brand .ut-word{font-size:26px}}
 
 /* show / hide password */
 .pw-wrap{position:relative}
@@ -721,13 +724,11 @@ details.faq[open]{border-color:rgba(111,158,198,.6);box-shadow:var(--sh-1)}
 
 /* tagline placements */
 .site-h .wrap{height:84px}
-.site-h .ut-tag{font-size:11.5px;margin-top:.4em;color:var(--teal-700);opacity:1}
 .hero-kicker{display:inline-block;font-family:var(--f-brand);font-size:17px;letter-spacing:.06em;color:var(--sand);margin-bottom:12px;padding-bottom:6px;border-bottom:1px solid rgba(200,169,110,.55)}
 .auth-brand{position:absolute;top:34px;inset-inline-start:34px;z-index:1}
-.auth-brand .ut-word{font-size:40px;text-shadow:0 2px 14px rgba(0,0,0,.35)}
-.auth-brand .ut-tag{font-size:14px;text-shadow:0 1px 8px rgba(0,0,0,.45)}
+.auth-brand .ut-word{font-size:36px;filter:drop-shadow(0 2px 10px rgba(0,0,0,.45))}
 .auth-art::before{content:"";position:absolute;inset:0 0 auto 0;height:180px;background:linear-gradient(180deg,rgba(20,31,42,.55),transparent);z-index:1}
-.ut-doc{align-items:flex-start}.ut-doc .ut-word{font-size:26px}.ut-doc .ut-tag{font-size:11px}
+.ut-doc{align-items:flex-start}.ut-doc .ut-word{font-size:24px}
 @media(max-width:640px){.site-h .wrap{height:70px}.hero-kicker{font-size:15px}}
 
 /* ===== Mobile & app UX layer (UX review, Nov 2026) ===== */
@@ -968,10 +969,10 @@ body.ofc-away .ofc{opacity:0;transform:translateY(40px) scale(.96);pointer-event
 <div id="layer"></div>
 <div id="install-layer"></div>
 <div class="toasts" id="toasts" role="status"></div>
-<noscript><p style="padding:40px;text-align:center">UTravel يحتاج تفعيل JavaScript في المتصفح.</p></noscript>
+<noscript><p style="padding:40px;text-align:center">Travel U يحتاج تفعيل JavaScript في المتصفح.</p></noscript>
 <script>
 /* =========================================================================
-   UTravel (formerly رحلاتي / Rehlati): Multi-vendor tourism marketplace (single-file prototype)
+   Travel U (formerly Travel U / رحلاتي / Rehlati): Multi-vendor tourism marketplace (single-file prototype)
    Architecture (mirrors the target Next.js + Prisma design):
      1. Base: i18n (tr), formatting, icons, destination artwork
      2. Seed: realistic Egyptian demo data
@@ -1018,22 +1019,24 @@ const ago = (d) => {
   return fmtD(d);
 };
 const nightsLabel = (days) => days <= 1 ? tr('يوم واحد', '1 day') : tr(`${days} أيام / ${days - 1} ليالٍ`, `${days} days / ${days - 1} nights`);
-/* ---------- UTravel brand ----------
-   The customised "T" (gold serif T over a globe with a compass star) is drawn as geometry, so it stays
-   crisp at any size; the rest of the wordmark is set in the brand serif (Marcellus). Colours come from
-   CSS custom properties, so the same mark serves light, dark and monochrome backgrounds. */
-const BRAND = { name: 'UTravel', tagline: 'Your Choice. Your Journey.' };
-const brandT = (cls) => `<svg class="ut-t ${cls || ''}" viewBox="0 0 64 80" aria-hidden="true" focusable="false"><defs>
-<linearGradient id="utGold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--ut-gold-1,#DCC48F)"/><stop offset=".55" style="stop-color:var(--ut-gold-2,#C8A96E)"/><stop offset="1" style="stop-color:var(--ut-gold-3,#A9874B)"/></linearGradient>
-<radialGradient id="utGlobe" cx=".42" cy=".36" r=".72"><stop offset="0" style="stop-color:var(--ut-globe-1,#F7F1E4)"/><stop offset="1" style="stop-color:var(--ut-globe-2,#DDCCA8)"/></radialGradient></defs>
-<circle cx="32" cy="45" r="19" fill="url(#utGlobe)" style="stroke:var(--ut-gold-2,#C8A96E)" stroke-width="1.1"/>
-<g fill="none" style="stroke:var(--ut-gold-2,#C8A96E)" stroke-width=".8"><ellipse cx="32" cy="45" rx="8" ry="19" opacity=".75"/><ellipse cx="32" cy="45" rx="14.5" ry="19" opacity=".45"/><path d="M13 45H51" opacity=".6"/><path d="M15.5 36.5Q32 32.5 48.5 36.5M15.5 53.5Q32 57.5 48.5 53.5" opacity=".5"/></g>
-<path d="M3 6H61V17.5C58 15.2 55 14.2 50.5 14.2H37.6V69.6C37.6 72.8 39.6 74.4 43.2 74.9V77H20.8V74.9C24.4 74.4 26.4 72.8 26.4 69.6V14.2H13.5C9 14.2 6 15.2 3 17.5Z" fill="url(#utGold)"/>
-<g style="fill:var(--ut-star-d,#1E3F5B)"><path d="M32 44L32 25.5L35 41Z"/><path d="M32 44L51 44L35 47Z"/><path d="M32 44L32 62.5L29 47Z"/><path d="M32 44L13 44L29 41Z"/></g>
-<g style="fill:var(--ut-star-l,#6F9EC6)"><path d="M32 44L32 25.5L29 41Z"/><path d="M32 44L51 44L35 41Z"/><path d="M32 44L32 62.5L35 47Z"/><path d="M32 44L13 44L29 47Z"/></g>
-<circle cx="32" cy="44" r="1.7" style="fill:var(--ut-globe-1,#F7F1E4);stroke:var(--ut-star-d,#1E3F5B)" stroke-width=".7"/></svg>`;
+/* ---------- Travel U brand ----------
+   Wordmark "TRAVEL" + the U mark (U, orbit swoosh, gold compass needle, plane), redrawn as vectors from
+   the supplied logo artwork. Text is converted to outlines, so no font is needed and it prints the same
+   everywhere. Colours come from CSS custom properties, so one mark serves light, dark and mono backgrounds. */
+const BRAND = { name: 'Travel U', tagline: 'Your Choice. Your Journey.' };
+const BRAND_WORD = 'M256.8 395.1V454.1H176.8V697H103.3V454.1H23.3V395.1ZM462.8 697 400 583H382.4V697H308.8V395.1H432.2Q467.9 395.1 493.1 407.6Q518.2 420.1 530.7 441.8Q543.2 463.5 543.2 490.2Q543.2 520.3 526.2 543.9Q509.2 567.6 476.1 577.5L545.8 697ZM382.4 531H428Q448.2 531 458.3 521.1Q468.4 511.2 468.4 493.2Q468.4 476 458.3 466.1Q448.2 456.2 428 456.2H382.4ZM792.2 643.7H679.5L661.4 697H584.5L693.7 395.1H778.8L888 697H810.2ZM773.2 586.9 735.8 476.4 698.9 586.9ZM1219.6 395.1 1112.5 697H1020.5L913.4 395.1H991.7L1066.5 623L1141.8 395.1ZM1338.7 454.1V515.1H1437.2V571.9H1338.7V638.1H1450.1V697H1265.2V395.1H1450.1V454.1ZM1586.4 640.2H1682.7V697H1512.8V395.1H1586.4Z';
+const BRAND_TAG = 'M88.5 -104.2 54 -37.8V0H36.9V-37.8L2.2 -104.2H21.3L45.4 -53.1L69.6 -104.2ZM97.2 -41.4Q97.2 -54 102.8 -63.8Q108.3 -73.5 117.9 -78.8Q127.5 -84 139.3 -84Q151.2 -84 160.8 -78.8Q170.4 -73.5 175.9 -63.8Q181.5 -54 181.5 -41.4Q181.5 -28.8 175.8 -19Q170.1 -9.3 160.3 -4Q150.4 1.3 138.6 1.3Q126.9 1.3 117.5 -4Q108 -9.3 102.6 -19Q97.2 -28.6 97.2 -41.4ZM163.9 -41.4Q163.9 -50.4 160.5 -56.6Q157.1 -62.8 151.4 -66Q145.7 -69.1 139.1 -69.1Q132.4 -69.1 126.8 -66Q121.2 -62.8 117.9 -56.6Q114.6 -50.4 114.6 -41.4Q114.6 -28.1 121.4 -20.8Q128.2 -13.5 138.6 -13.5Q145.2 -13.5 151 -16.6Q156.8 -19.8 160.3 -26.1Q163.9 -32.4 163.9 -41.4ZM274 -82.6V0H256.9V-9.8Q252.9 -4.6 246.4 -1.7Q239.8 1.2 232.5 1.2Q222.8 1.2 215 -2.8Q207.3 -6.9 202.9 -14.8Q198.4 -22.8 198.4 -34V-82.6H215.4V-36.6Q215.4 -25.5 220.9 -19.6Q226.5 -13.7 236.1 -13.7Q245.7 -13.7 251.3 -19.6Q256.9 -25.5 256.9 -36.6V-82.6ZM339.1 -84V-66.3H334.8Q324.7 -66.3 319.6 -61.2Q314.4 -56.1 314.4 -43.5V0H297.3V-82.6H314.4V-70.6Q318.1 -77 324.4 -80.5Q330.6 -84 339.1 -84ZM442.9 -105.6Q459.6 -105.6 472.6 -97.4Q485.5 -89.2 491.4 -74.2H470.8Q466.8 -82.5 459.6 -86.5Q452.4 -90.6 442.9 -90.6Q432.6 -90.6 424.5 -85.9Q416.4 -81.3 411.8 -72.6Q407.2 -63.9 407.2 -52.4Q407.2 -40.8 411.8 -32.1Q416.4 -23.4 424.5 -18.7Q432.6 -13.9 442.9 -13.9Q452.4 -13.9 459.6 -18Q466.8 -22.1 470.8 -30.3H491.4Q485.5 -15.3 472.6 -7.2Q459.6 0.9 442.9 0.9Q428.2 0.9 416.1 -5.9Q403.9 -12.8 396.8 -24.9Q389.7 -37 389.7 -52.4Q389.7 -67.6 396.8 -79.8Q403.9 -92 416.2 -98.8Q428.4 -105.6 442.9 -105.6ZM587.7 -48.8V0H570.8V-46.2Q570.8 -57.3 565.2 -63.2Q559.6 -69.1 550 -69.1Q540.4 -69.1 534.8 -63.2Q529.2 -57.3 529.2 -46.2V0H512.1V-111H529.2V-73Q533.5 -78.3 540.2 -81.2Q546.9 -84 554.8 -84Q564.3 -84 571.7 -79.9Q579.1 -75.9 583.4 -67.9Q587.7 -60 587.7 -48.8ZM604.6 -41.4Q604.6 -54 610.2 -63.8Q615.7 -73.5 625.3 -78.8Q634.9 -84 646.8 -84Q658.6 -84 668.2 -78.8Q677.8 -73.5 683.4 -63.8Q688.9 -54 688.9 -41.4Q688.9 -28.8 683.2 -19Q677.5 -9.3 667.7 -4Q657.9 1.3 646 1.3Q634.3 1.3 624.9 -4Q615.4 -9.3 610 -19Q604.6 -28.6 604.6 -41.4ZM671.4 -41.4Q671.4 -50.4 667.9 -56.6Q664.5 -62.8 658.8 -66Q653.1 -69.1 646.5 -69.1Q639.9 -69.1 634.3 -66Q628.6 -62.8 625.3 -56.6Q622 -50.4 622 -41.4Q622 -28.1 628.9 -20.8Q635.7 -13.5 646 -13.5Q652.6 -13.5 658.4 -16.6Q664.2 -19.8 667.8 -26.1Q671.4 -32.4 671.4 -41.4ZM704.4 -104.5Q704.4 -109.2 707.5 -112.3Q710.7 -115.5 715.4 -115.5Q719.9 -115.5 723 -112.3Q726.1 -109.2 726.1 -104.5Q726.1 -99.9 723 -96.8Q719.9 -93.6 715.4 -93.6Q710.7 -93.6 707.5 -96.8Q704.4 -99.9 704.4 -104.5ZM723.8 -82.6V0H706.6V-82.6ZM781.8 -84Q796.8 -84 806.6 -76.9Q816.5 -69.8 819.9 -56.5H801.5Q799.2 -62.7 794.2 -66.1Q789.3 -69.6 781.8 -69.6Q771.3 -69.6 765.1 -62.2Q758.9 -54.8 758.9 -41.4Q758.9 -28.1 765.1 -20.6Q771.3 -13 781.8 -13Q796.6 -13 801.5 -26.1H819.9Q816.3 -13.5 806.4 -6.1Q796.5 1.3 781.8 1.3Q770 1.3 760.8 -4Q751.6 -9.3 746.5 -19Q741.3 -28.6 741.3 -41.4Q741.3 -54.1 746.5 -63.8Q751.6 -73.5 760.8 -78.8Q770 -84 781.8 -84ZM912.9 -34.9H849.8Q850.5 -25.1 857.1 -19.1Q863.7 -13 873.3 -13Q887.1 -13 892.8 -24.6H911.2Q907.5 -13.2 897.7 -5.9Q887.9 1.3 873.3 1.3Q861.5 1.3 852.1 -4Q842.7 -9.3 837.4 -19Q832 -28.6 832 -41.4Q832 -54.1 837.2 -63.8Q842.4 -73.5 851.8 -78.8Q861.1 -84 873.3 -84Q885 -84 894.1 -78.9Q903.3 -73.8 908.4 -64.6Q913.5 -55.4 913.5 -43.4Q913.5 -38.7 912.9 -34.9ZM895.6 -48.8Q895.5 -58.2 888.9 -63.9Q882.3 -69.6 872.5 -69.6Q863.7 -69.6 857.4 -64Q851.1 -58.3 849.9 -48.8ZM927 -9.9Q927 -14.5 930.1 -17.7Q933.3 -20.8 937.9 -20.8Q942.4 -20.8 945.6 -17.7Q948.8 -14.5 948.8 -9.9Q948.8 -5.2 945.6 -2.1Q942.4 1.1 937.9 1.1Q933.3 1.1 930.1 -2.1Q927 -5.2 927 -9.9ZM1084.9 -104.2 1050.4 -37.8V0H1033.3V-37.8L998.7 -104.2H1017.7L1041.9 -53.1L1066 -104.2ZM1093.6 -41.4Q1093.6 -54 1099.2 -63.8Q1104.7 -73.5 1114.3 -78.8Q1123.9 -84 1135.8 -84Q1147.6 -84 1157.2 -78.8Q1166.8 -73.5 1172.4 -63.8Q1177.9 -54 1177.9 -41.4Q1177.9 -28.8 1172.2 -19Q1166.5 -9.3 1156.7 -4Q1146.9 1.3 1135 1.3Q1123.3 1.3 1113.9 -4Q1104.4 -9.3 1099 -19Q1093.6 -28.6 1093.6 -41.4ZM1160.4 -41.4Q1160.4 -50.4 1156.9 -56.6Q1153.5 -62.8 1147.8 -66Q1142.1 -69.1 1135.5 -69.1Q1128.9 -69.1 1123.3 -66Q1117.6 -62.8 1114.3 -56.6Q1111 -50.4 1111 -41.4Q1111 -28.1 1117.9 -20.8Q1124.7 -13.5 1135 -13.5Q1141.6 -13.5 1147.4 -16.6Q1153.2 -19.8 1156.8 -26.1Q1160.4 -32.4 1160.4 -41.4ZM1270.5 -82.6V0H1253.4V-9.8Q1249.3 -4.6 1242.8 -1.7Q1236.3 1.2 1228.9 1.2Q1219.2 1.2 1211.5 -2.8Q1203.7 -6.9 1199.3 -14.8Q1194.9 -22.8 1194.9 -34V-82.6H1211.8V-36.6Q1211.8 -25.5 1217.4 -19.6Q1222.9 -13.7 1232.5 -13.7Q1242.1 -13.7 1247.8 -19.6Q1253.4 -25.5 1253.4 -36.6V-82.6ZM1335.6 -84V-66.3H1331.2Q1321.2 -66.3 1316 -61.2Q1310.8 -56.1 1310.8 -43.5V0H1293.7V-82.6H1310.8V-70.6Q1314.6 -77 1320.8 -80.5Q1327 -84 1335.6 -84ZM1448.7 -104.2V-29.1Q1448.7 -15.1 1440.2 -7Q1431.7 1.1 1417.9 1.1Q1404.1 1.1 1395.7 -7Q1387.2 -15.1 1387.2 -29.1H1404.4Q1404.6 -22.2 1408 -18.1Q1411.3 -14.1 1417.9 -14.1Q1424.5 -14.1 1428 -18.2Q1431.4 -22.3 1431.4 -29.1V-104.2ZM1471.6 -41.4Q1471.6 -54 1477.2 -63.8Q1482.7 -73.5 1492.3 -78.8Q1501.9 -84 1513.8 -84Q1525.6 -84 1535.2 -78.8Q1544.8 -73.5 1550.4 -63.8Q1555.9 -54 1555.9 -41.4Q1555.9 -28.8 1550.2 -19Q1544.5 -9.3 1534.7 -4Q1524.9 1.3 1513 1.3Q1501.3 1.3 1491.9 -4Q1482.4 -9.3 1477 -19Q1471.6 -28.6 1471.6 -41.4ZM1538.4 -41.4Q1538.4 -50.4 1534.9 -56.6Q1531.5 -62.8 1525.8 -66Q1520.1 -69.1 1513.5 -69.1Q1506.9 -69.1 1501.3 -66Q1495.6 -62.8 1492.3 -56.6Q1489 -50.4 1489 -41.4Q1489 -28.1 1495.9 -20.8Q1502.7 -13.5 1513 -13.5Q1519.6 -13.5 1525.4 -16.6Q1531.2 -19.8 1534.8 -26.1Q1538.4 -32.4 1538.4 -41.4ZM1648.5 -82.6V0H1631.4V-9.8Q1627.3 -4.6 1620.8 -1.7Q1614.3 1.2 1606.9 1.2Q1597.2 1.2 1589.5 -2.8Q1581.7 -6.9 1577.3 -14.8Q1572.9 -22.8 1572.9 -34V-82.6H1589.8V-36.6Q1589.8 -25.5 1595.4 -19.6Q1600.9 -13.7 1610.5 -13.7Q1620.1 -13.7 1625.8 -19.6Q1631.4 -25.5 1631.4 -36.6V-82.6ZM1713.6 -84V-66.3H1709.2Q1699.2 -66.3 1694 -61.2Q1688.8 -56.1 1688.8 -43.5V0H1671.7V-82.6H1688.8V-70.6Q1692.6 -77 1698.8 -80.5Q1705 -84 1713.6 -84ZM1805.7 -48.8V0H1788.7V-46.2Q1788.7 -57.3 1783.2 -63.2Q1777.6 -69.1 1768 -69.1Q1758.4 -69.1 1752.8 -63.2Q1747.2 -57.3 1747.2 -46.2V0H1730.1V-82.6H1747.2V-73.2Q1751.4 -78.3 1757.9 -81.2Q1764.4 -84 1771.8 -84Q1781.5 -84 1789.3 -79.9Q1797 -75.9 1801.3 -67.9Q1805.7 -60 1805.7 -48.8ZM1903.3 -34.9H1840.2Q1840.9 -25.1 1847.5 -19.1Q1854.1 -13 1863.7 -13Q1877.5 -13 1883.2 -24.6H1901.7Q1897.9 -13.2 1888.1 -5.9Q1878.3 1.3 1863.7 1.3Q1851.9 1.3 1842.5 -4Q1833.1 -9.3 1827.8 -19Q1822.5 -28.6 1822.5 -41.4Q1822.5 -54.1 1827.7 -63.8Q1832.8 -73.5 1842.2 -78.8Q1851.6 -84 1863.7 -84Q1875.4 -84 1884.6 -78.9Q1893.7 -73.8 1898.8 -64.6Q1903.9 -55.4 1903.9 -43.4Q1903.9 -38.7 1903.3 -34.9ZM1886.1 -48.8Q1885.9 -58.2 1879.3 -63.9Q1872.7 -69.6 1863 -69.6Q1854.1 -69.6 1847.8 -64Q1841.5 -58.3 1840.3 -48.8ZM1995.9 -82.6 1945.2 38.9H1927.5L1944.3 -1.3L1911.7 -82.6H1930.8L1954 -19.6L1978.2 -82.6ZM2005.5 -9.9Q2005.5 -14.5 2008.6 -17.7Q2011.8 -20.8 2016.4 -20.8Q2020.9 -20.8 2024.1 -17.7Q2027.2 -14.5 2027.2 -9.9Q2027.2 -5.2 2024.1 -2.1Q2020.9 1.1 2016.4 1.1Q2011.8 1.1 2008.6 -2.1Q2005.5 -5.2 2005.5 -9.9Z';
+let brandSeq = 0;
+/** the U mark only (800 x 760 drawing space); `uid` keeps the mask id unique on the page */
+const brandMarkInner = (uid) => `<defs><mask id="${uid}" maskUnits="userSpaceOnUse" x="0" y="0" width="800" height="760"><rect width="800" height="760" fill="#fff"/><path d="M505 142C340 196 74 330 56 474C48 538 78 580 122 598C104 566 102 512 138 466C220 362 382 240 505 142Z" fill="#000" stroke="#000" stroke-width="30" stroke-linejoin="round"/><path d="M486 254L366 429L150 632L320 387Z" fill="#000" stroke="#000" stroke-width="30" stroke-linejoin="round"/><path d="M508 486C452 584 376 646 258 698" fill="none" stroke="#000" stroke-width="14" stroke-linecap="round"/></mask></defs><path d="M105 148C152 148 187 178 187 222V468C187 566 250 611 342 611C450 611 515 560 515 468V300C515 270 545 256 597 254V468C597 610 488 693 342 693C200 693 105 610 105 468Z" style="fill:var(--ut-navy,#1E3F5B)" mask="url(#${uid})"/><path d="M505 142C340 196 74 330 56 474C48 538 78 580 122 598C104 566 102 512 138 466C220 362 382 240 505 142Z" style="fill:var(--ut-navy,#1E3F5B)"/><path d="M486 254L320 387L150 632Z" style="fill:var(--ut-gold-1,#C9A55E)"/><path d="M486 254L366 429L150 632Z" style="fill:var(--ut-gold-2,#A8873F)"/><circle cx="343" cy="408" r="16" style="fill:var(--ut-cream,#F4ECDC)"/><circle cx="512" cy="214" r="18" style="fill:var(--ut-gold-1,#C9A55E)"/><path d="M0 -12C1.2 -12 1.7 -10.6 1.7 -9V-3.2L10.5 2V4.2L1.7 1.6V7L4.2 9V10.6L0 9.6L-4.2 10.6V9L-1.7 7V1.6L-10.5 4.2V2L-1.7 -3.2V-9C-1.7 -10.6 -1.2 -12 0 -12Z" transform="translate(592 112) rotate(58) scale(5.6)" style="fill:var(--ut-navy,#1E3F5B)"/>`;
+/** the U symbol on its own (app icon, small badges, ticket emboss) */
+const brandT = (cls) => `<svg class="ut-t ${cls || ''}" viewBox="40 60 640 650" aria-hidden="true" focusable="false">${brandMarkInner('utm' + (++brandSeq))}</svg>`;
 /* variant: '' (light background) | 'dark' (reversed) | 'mono' (single colour = currentColor) */
-const brandLogo = (opts) => { const o = opts || {}; return `<span class="ut-logo ${o.variant ? 'ut-' + o.variant : ''} ${o.cls || ''}" dir="ltr"><span class="ut-word" role="img" aria-label="${BRAND.name}">U${brandT()}ravel</span>${o.tagline ? `<span class="ut-tag">${BRAND.tagline}</span>` : ''}</span>`; };
+const brandLogo = (opts) => {
+  const o = opts || {}, t = !!o.tagline, vb = t ? '0 325 2084 609' : '0 325 2084 387';
+  const h = vb.split(' ').map(Number); const em = (1.25 * h[3] / 387).toFixed(3);
+  return `<span class="ut-logo ${o.variant ? 'ut-' + o.variant : ''} ${o.cls || ''}" dir="ltr"><span class="ut-word"><svg viewBox="${vb}" style="height:${em}em;width:auto" role="img" aria-label="${BRAND.name}${t ? ' – ' + BRAND.tagline : ''}" focusable="false"><path d="${BRAND_WORD}" style="fill:var(--ut-navy,#1E3F5B);stroke:var(--ut-navy,#1E3F5B)" stroke-width="26" stroke-linejoin="round"/><g transform="translate(1687.7 292.2) scale(0.6)">${brandMarkInner('utm' + (++brandSeq))}</g>${t ? `<g transform="translate(12 894.6) scale(1.0144)"><path d="${BRAND_TAG}" style="fill:var(--ut-tag,var(--ut-navy,#1E3F5B))"/></g>` : ''}</svg></span></span>`;
+};
 const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const uid = (p) => p + '_' + Math.random().toString(36).slice(2, 9) + Date.now().toString(36).slice(-3);
 const initials = (n) => String(n || '?').trim().split(/\s+/).slice(0, 2).map((w) => w[0]).join('');
@@ -1244,7 +1247,7 @@ function seedDB() {
   companies.forEach((c) => { c.docs = c.docs || [{ name: 'السجل التجاري.pdf' }, { name: 'ترخيص وزارة السياحة.pdf' }, { name: 'البطاقة الضريبية.pdf' }]; });
 
   const users = [
-    { id: 'u_admin', role: 'admin', name: 'إدارة UTravel', email: 'admin@rehlati.eg', password: 'admin123', phone: '0225550000', status: 'active', createdAt: T(-500) },
+    { id: 'u_admin', role: 'admin', name: 'إدارة Travel U', email: 'admin@rehlati.eg', password: 'admin123', phone: '0225550000', status: 'active', createdAt: T(-500) },
     { id: 'u_c1', role: 'company', companyId: 'c1', name: 'هشام عبد الرحيم', email: 'nilestar@demo.eg', password: '123456', phone: '01001234567', status: 'active', createdAt: T(-420) },
     { id: 'u_c2', role: 'company', companyId: 'c2', name: 'ريم الشاذلي', email: 'bahr@demo.eg', password: '123456', phone: '01112345678', status: 'active', createdAt: T(-380) },
     { id: 'u_c3', role: 'company', companyId: 'c3', name: 'عمرو الشناوي', email: 'siwa@demo.eg', password: '123456', phone: '01223456789', status: 'active', createdAt: T(-300) },
@@ -1539,8 +1542,8 @@ function seedDB() {
       { q: P('أقدر أدفع فوري أو فودافون كاش؟', 'Can I pay with Fawry or a mobile wallet?'), a: P('نعم: بطاقة بنكية، فوري، المحافظ الإلكترونية، وإنستاباي.', 'Yes: bank card, Fawry, mobile wallets and InstaPay.') }
     ],
     pages: {
-      about: { title: P('عن UTravel', 'About UTravel'), body: P('UTravel منصة مصرية تجمع شركات السياحة المرخصة في مكان واحد، علشان تقارن الرحلات بوضوح وتحجز وتدفع أونلاين بثقة. كل شركة على المنصة تمت مراجعة مستنداتها، وكل تقييم مكتوب من عميل سافر فعلًا.', 'UTravel is an Egyptian marketplace bringing licensed tour operators together so you can compare trips clearly and book and pay online with confidence. Every company is vetted and every review comes from a traveller who actually went.') },
-      terms: { title: P('الشروط والأحكام', 'Terms & conditions'), body: P('الحجز عبر UTravel يعني موافقتك على سياسة الإلغاء الخاصة بكل رحلة. المنصة وسيط بين العميل والشركة المنظمة، وتحتفظ بقيمة الحجز حتى انتهاء الرحلة. أي تعديل في البرنامج تتحمل مسؤوليته الشركة المنظمة مع إخطار العميل.', 'Booking through UTravel means you accept each trip’s cancellation policy. The platform intermediates between you and the operator and holds the payment until the trip ends. The operator is responsible for program changes and must notify you.') },
+      about: { title: P('عن Travel U', 'About Travel U'), body: P('Travel U منصة مصرية تجمع شركات السياحة المرخصة في مكان واحد، علشان تقارن الرحلات بوضوح وتحجز وتدفع أونلاين بثقة. كل شركة على المنصة تمت مراجعة مستنداتها، وكل تقييم مكتوب من عميل سافر فعلًا.', 'Travel U is an Egyptian marketplace bringing licensed tour operators together so you can compare trips clearly and book and pay online with confidence. Every company is vetted and every review comes from a traveller who actually went.') },
+      terms: { title: P('الشروط والأحكام', 'Terms & conditions'), body: P('الحجز عبر Travel U يعني موافقتك على سياسة الإلغاء الخاصة بكل رحلة. المنصة وسيط بين العميل والشركة المنظمة، وتحتفظ بقيمة الحجز حتى انتهاء الرحلة. أي تعديل في البرنامج تتحمل مسؤوليته الشركة المنظمة مع إخطار العميل.', 'Booking through Travel U means you accept each trip’s cancellation policy. The platform intermediates between you and the operator and holds the payment until the trip ends. The operator is responsible for program changes and must notify you.') },
       privacy: { title: P('سياسة الخصوصية', 'Privacy policy'), body: P('نستخدم بياناتك فقط لإتمام الحجز والتواصل معك بخصوصه. لا نشارك بيانات المسافرين إلا مع الشركة المنظمة للرحلة التي حجزتها.', 'We use your data only to complete and service your booking. Traveller details are shared only with the operator of the trip you booked.') },
       contact: { title: P('تواصل معنا', 'Contact us'), body: P('خدمة العملاء: 16xxx (يوميًا من ٩ صباحًا إلى ١١ مساءً) — البريد: support@utravel.eg — العنوان: التجمع الخامس، القاهرة الجديدة.', 'Customer care: 16xxx (daily 9 am–11 pm) — support@utravel.eg — Fifth Settlement, New Cairo.') }
     }
@@ -1695,7 +1698,7 @@ function registerCustomer(f) {
     if (f.via === 'phone' && d.users.some((u) => u.via === 'phone' && normPhone(u.phone) === normPhone(f.phone))) throw new AppError('PHONE_TAKEN', tr('رقم الموبايل ده مسجل بحساب تاني. سجّل الدخول بيه أو استرجع كلمة المرور.', 'This mobile number is already registered. Log in or recover your password.'));
     const u = { id: uid('u'), role: 'customer', via: f.via === 'phone' ? 'phone' : 'email', username: 'u_' + Math.random().toString(16).slice(2, 12).padEnd(10, '0'), name: f.name, email: f.email, password: f.password, phone: f.phone, city: f.city || '', status: 'active', createdAt: new Date().toISOString(), favorites: [] };
     d.users.push(u);
-    notify(d, u.id, { ar: 'أهلًا بك في UTravel', en: 'Welcome to UTravel' }, { ar: 'حسابك جاهز. ابدأ باكتشاف الرحلات.', en: 'Your account is ready. Start exploring trips.' }, '#/trips');
+    notify(d, u.id, { ar: 'أهلًا بك في Travel U', en: 'Welcome to Travel U' }, { ar: 'حسابك جاهز. ابدأ باكتشاف الرحلات.', en: 'Your account is ready. Start exploring trips.' }, '#/trips');
     return u;
   });
   setSession(nu); return nu;
@@ -1769,7 +1772,7 @@ function priceQuote(dep, count, code, trip, travelers) {
   const discount = useCamp ? campDisc : codeDisc;
   return { subtotal, discount, total: subtotal - discount, lines, offer: useCamp ? null : codeOffer, codeOffer, campaign: useCamp ? camp : null, promo: useCamp ? camp.title.ar : (codeOffer ? codeOffer.code : '') };
 }
-/* ---------- company ranking: UTravel's own rating (set by the admin) first, then customer reviews ---------- */
+/* ---------- company ranking: Travel U's own rating (set by the admin) first, then customer reviews ---------- */
 function rankedCompanies() {
   return db.companies.filter((c) => c.status === 'approved').map((c) => ({ c, pr: +c.platformRating || 0, cr: companyRating(c.id), trips: publicTrips().filter((t) => t.companyId === c.id).length }))
     .filter((x) => x.trips > 0).sort((a, b) => (b.pr - a.pr) || (b.cr.avg - a.cr.avg) || (b.cr.count - a.cr.count));
@@ -3742,7 +3745,7 @@ function header() {
   const navs = [['#/', tr('الرئيسية', 'Home')], ['#/trips', tr('الرحلات', 'Trips')], ['#/offers', tr('العروض', 'Offers')], ['#/compare', tr('قارن', 'Compare') + (cmpList().length ? ` (${cmpList().length})` : '')], ['#/destinations', tr('الوجهات', 'Destinations')], ['#/companies', tr('شركات السياحة', 'Tour operators')], ['#/page/faq', tr('الأسئلة الشائعة', 'FAQ')]];
   const isOn = (p) => (p === '#/' ? h === '#/' || h === '#' : h.startsWith(p));
   return `<header class="site-h"><div class="wrap">
-    <a href="#/" class="logo" aria-label="${tr('UTravel – الرئيسية', 'UTravel – home')}">${brandLogo({ tagline: true })}</a>
+    <a href="#/" class="logo" aria-label="${tr('Travel U – الرئيسية', 'Travel U – home')}">${brandLogo({ tagline: true })}</a>
     <nav class="nav" aria-label="${tr('القائمة الرئيسية', 'Main')}">${navs.map(([p, l]) => `<a href="${p}" class="${isOn(p) ? 'on' : ''}">${l}</a>`).join('')}</nav>
     <div class="h-actions">
       <button class="lang-btn" data-a="lang" aria-label="${tr('English', 'العربية')}">${LANG === 'ar' ? 'EN' : 'ع'}</button>
@@ -3768,11 +3771,11 @@ ACTIONS.lang = () => { LANG = LANG === 'ar' ? 'en' : 'ar'; try { localStorage.se
 ACTIONS.logout = async () => { UI.menu = null; await logout(); toast(tr('تم تسجيل الخروج.', 'Logged out.')); go('#/'); };
 function footer() {
   return `<footer class="site-f"><div class="wrap"><div class="f-grid">
-    <div><a href="#/" class="logo" aria-label="UTravel">${brandLogo({ variant: 'dark', tagline: true })}</a><p style="margin-top:12px;font-size:14.5px;max-width:320px">${tr('منصة تجمع شركات السياحة المرخصة في مصر. قارن واحجز وادفع في مكان واحد.', 'Licensed Egyptian tour operators in one place. Compare, book and pay securely.')}</p></div>
+    <div><a href="#/" class="logo" aria-label="Travel U">${brandLogo({ variant: 'dark', tagline: true })}</a><p style="margin-top:12px;font-size:14.5px;max-width:320px">${tr('منصة تجمع شركات السياحة المرخصة في مصر. قارن واحجز وادفع في مكان واحد.', 'Licensed Egyptian tour operators in one place. Compare, book and pay securely.')}</p></div>
     <div><h4>${tr('اكتشف', 'Explore')}</h4><a href="#/trips">${tr('كل الرحلات', 'All trips')}</a><a href="#/destinations">${tr('الوجهات', 'Destinations')}</a><a href="#/companies">${tr('شركات السياحة', 'Tour operators')}</a><a href="#/trips?cat=day">${tr('رحلات اليوم الواحد', 'Day trips')}</a></div>
-    <div><h4>${tr('UTravel', 'UTravel')}</h4><a href="#/page/about">${tr('من نحن', 'About')}</a><a href="#/page/faq">${tr('الأسئلة الشائعة', 'FAQ')}</a><a href="#/page/terms">${tr('الشروط والأحكام', 'Terms')}</a><a href="#/page/privacy">${tr('الخصوصية', 'Privacy')}</a><a href="#/register/company">${tr('سجّل شركتك معنا', 'List your company')}</a></div>
+    <div><h4>${tr('Travel U', 'Travel U')}</h4><a href="#/page/about">${tr('من نحن', 'About')}</a><a href="#/page/faq">${tr('الأسئلة الشائعة', 'FAQ')}</a><a href="#/page/terms">${tr('الشروط والأحكام', 'Terms')}</a><a href="#/page/privacy">${tr('الخصوصية', 'Privacy')}</a><a href="#/register/company">${tr('سجّل شركتك معنا', 'List your company')}</a></div>
     <div><h4>${tr('تواصل معنا', 'Contact')}</h4><a href="#/page/contact" class="row" style="gap:8px">${ic('phone')}<span dir="ltr">16xxx</span></a><a href="#/page/contact" class="row" style="gap:8px">${ic('mail')}support@utravel.eg</a><p style="font-size:14px;margin-top:6px">${tr('التجمع الخامس، القاهرة الجديدة', 'Fifth Settlement, New Cairo')}</p>${installLink('btn btn-sand btn-sm')}</div>
-  </div><div class="f-bot"><span>© ${new Date().getFullYear()} ${tr('UTravel', 'UTravel')}${CLOUD ? '' : ' · ' + tr('وضع العرض التجريبي (البيانات في متصفحك فقط)', 'Demo mode (data stays in your browser)')}</span>${CLOUD ? '' : `<button class="btn-link" style="color:#B9C7D4" data-a="reset-demo">${tr('إعادة ضبط البيانات التجريبية', 'Reset demo data')}</button>`}</div></div></footer>`;
+  </div><div class="f-bot"><span>© ${new Date().getFullYear()} ${tr('Travel U', 'Travel U')}${CLOUD ? '' : ' · ' + tr('وضع العرض التجريبي (البيانات في متصفحك فقط)', 'Demo mode (data stays in your browser)')}</span>${CLOUD ? '' : `<button class="btn-link" style="color:#B9C7D4" data-a="reset-demo">${tr('إعادة ضبط البيانات التجريبية', 'Reset demo data')}</button>`}</div></div></footer>`;
 }
 ACTIONS['reset-demo'] = async () => { if (await confirmDialog({ title: tr('إعادة ضبط البيانات؟', 'Reset demo data?'), text: tr('ستُحذف كل التعديلات والحجوزات التي أضفتها وتعود البيانات التجريبية الأصلية.', 'All your changes and bookings will be removed and the original demo data restored.'), ok: tr('إعادة الضبط', 'Reset'), danger: true })) { resetDB(); setSession(null); toast(tr('تمت إعادة ضبط البيانات.', 'Demo data reset.')); go('#/'); } };
 const publicLayout = (inner) => header() + `<main id="main" class="route-fade">${inner}</main>` + footer() + cmpTray() + tabBar();
@@ -3860,7 +3863,7 @@ function viewHome() {
   </div></section>
 
   <section class="sec why"><div class="wrap grid g2" style="gap:48px;align-items:start">
-    <div><h2>${tr('ليه تحجز من UTravel بدل ما تحوّل لشركة مباشرة؟', 'Why book through UTravel instead of paying a company directly?')}</h2><p style="color:#C7D5E2;margin-top:12px;max-width:440px">${tr('لأن فلوسك بتفضل محفوظة عندنا لحد ما الرحلة تتم، ولأنك بتقارن بين أكتر من شركة بنفس التفاصيل.', 'Because your money stays with us until the trip happens, and you compare operators on the same details.')}</p></div>
+    <div><h2>${tr('ليه تحجز من Travel U بدل ما تحوّل لشركة مباشرة؟', 'Why book through Travel U instead of paying a company directly?')}</h2><p style="color:#C7D5E2;margin-top:12px;max-width:440px">${tr('لأن فلوسك بتفضل محفوظة عندنا لحد ما الرحلة تتم، ولأنك بتقارن بين أكتر من شركة بنفس التفاصيل.', 'Because your money stays with us until the trip happens, and you compare operators on the same details.')}</p></div>
     <div>
       <div class="why-item"><h3>${tr('شركات راجعنا ورقها', 'Operators we have vetted')}</h3><p>${tr('مفيش شركة بتنشر رحلة قبل ما نراجع السجل التجاري وترخيص وزارة السياحة.', 'No company can publish before we review its commercial register and tourism licence.')}</p></div>
       <div class="why-item"><h3>${tr('فلوسك محفوظة لحد ما تسافر', 'Your payment is held until you travel')}</h3><p>${tr('الشركة بتستلم المبلغ بعد انتهاء الرحلة، ولو اتلغت بيرجعلك حسب السياسة المعلنة.', 'The operator is paid after the trip; if it’s cancelled you’re refunded under the published policy.')}</p></div>
@@ -3869,7 +3872,7 @@ function viewHome() {
     </div></div></section>
 
   <section class="sec"><div class="wrap">
-    <div class="sec-h"><div><h2>${tr('شركات السياحة على UTravel', 'Tour operators on UTravel')}</h2></div><a class="btn btn-ghost btn-sm" href="#/companies">${tr('كل الشركات', 'All operators')}</a></div>
+    <div class="sec-h"><div><h2>${tr('شركات السياحة على Travel U', 'Tour operators on Travel U')}</h2></div><a class="btn btn-ghost btn-sm" href="#/companies">${tr('كل الشركات', 'All operators')}</a></div>
     <div class="grid g4 rail">${comps.map(companyCard).join('')}</div>
   </div></section>
 
@@ -4052,21 +4055,21 @@ function viewCompany(id) {
   const trips = publicTrips().filter((t) => t.companyId === c.id), revs = companyReviews(c.id), cr = companyRating(c.id);
   const done = CLOUD ? ((CO_STATS[c.id] || {}).travellers || 0) : db.bookings.filter((b) => b.companyId === c.id && b.status === 'completed').reduce((a, b) => a + b.count, 0);
   return publicLayout(`<section style="position:relative;height:240px;overflow:hidden;background:var(--navy)"><img src="${imgSrc(c.cover)}" alt="" style="width:100%;height:100%;object-fit:cover;opacity:.85"></section>
-  <div class="wrap"><div class="card card-pad" style="margin-top:-70px;position:relative;display:flex;gap:20px;flex-wrap:wrap;align-items:flex-end">${coLogo(c, 'lg')}<div class="grow"><h1 style="font-size:28px">${esc(L(c.name))}</h1><div class="row wrapx small muted" style="gap:14px;margin-top:4px"><span class="row" style="gap:5px">${ic('pin')}${esc(L(c.city))}</span><span class="row" style="gap:5px">${ic('shield')}${esc(c.license)}</span></div></div><div class="row" style="gap:28px">${c.platformRating ? `<div><small class="muted">${tr('تقييم UTravel', 'UTravel rating')}</small><div>${pStars(c.platformRating)}</div></div>` : ''}<div><small class="muted">${tr('تقييم العملاء', 'Customer rating')}</small><div>${starsHTML(cr.avg, cr.count)}</div></div><div><small class="muted">${tr('مسافرون', 'Travellers')}</small><div><b class="num" style="color:var(--navy)">${fmtN(done)}</b></div></div><div><small class="muted">${tr('منذ', 'Since')}</small><div><b style="color:var(--navy)">${c.founded}</b></div></div></div></div>
+  <div class="wrap"><div class="card card-pad" style="margin-top:-70px;position:relative;display:flex;gap:20px;flex-wrap:wrap;align-items:flex-end">${coLogo(c, 'lg')}<div class="grow"><h1 style="font-size:28px">${esc(L(c.name))}</h1><div class="row wrapx small muted" style="gap:14px;margin-top:4px"><span class="row" style="gap:5px">${ic('pin')}${esc(L(c.city))}</span><span class="row" style="gap:5px">${ic('shield')}${esc(c.license)}</span></div></div><div class="row" style="gap:28px">${c.platformRating ? `<div><small class="muted">${tr('تقييم Travel U', 'Travel U rating')}</small><div>${pStars(c.platformRating)}</div></div>` : ''}<div><small class="muted">${tr('تقييم العملاء', 'Customer rating')}</small><div>${starsHTML(cr.avg, cr.count)}</div></div><div><small class="muted">${tr('مسافرون', 'Travellers')}</small><div><b class="num" style="color:var(--navy)">${fmtN(done)}</b></div></div><div><small class="muted">${tr('منذ', 'Since')}</small><div><b style="color:var(--navy)">${c.founded}</b></div></div></div></div>
   <div class="detail-layout"><div>
     <section class="dsec" style="padding-top:0"><h2>${tr('عن الشركة', 'About')}</h2><p>${esc(L(c.desc))}</p></section>
     <section class="dsec"><h2>${tr(`رحلات ${esc(L(c.name))}`, `Trips by ${esc(L(c.name))}`)} <span class="faint" style="font-size:15px">(${trips.length})</span></h2>${trips.length ? `<div class="grid g2">${trips.map(tripCard).join('')}</div>` : `<p class="muted">${tr('لا توجد رحلات منشورة حاليًا.', 'No published trips right now.')}</p>`}</section>
     <section class="dsec" style="border:0"><h2>${tr('تقييمات العملاء', 'Customer reviews')}</h2>${revs.length ? revs.slice(0, 8).map(reviewItem).join('') : `<p class="muted">${tr('لا توجد تقييمات بعد.', 'No reviews yet.')}</p>`}</section>
   </div><aside><div class="card card-pad stack" style="position:sticky;top:88px"><h3>${tr('بيانات التواصل', 'Contact details')}</h3>
     <div class="row small">${ic('phone')}<span dir="ltr">${esc(c.phone)}</span></div><div class="row small">${ic('mail')}${esc(c.email)}</div>${c.website ? `<div class="row small">${ic('globe')}${esc(c.website)}</div>` : ''}<div class="row small">${ic('pin')}${esc(L(c.city))}</div>
-    <div class="callout ok" style="margin-top:8px">${ic('shield')}<div>${tr('راجعت UTravel السجل التجاري وترخيص وزارة السياحة لهذه الشركة.', 'UTravel checked this company’s commercial register and tourism licence.')}</div></div></div></aside></div></div>`);
+    <div class="callout ok" style="margin-top:8px">${ic('shield')}<div>${tr('راجعت Travel U السجل التجاري وترخيص وزارة السياحة لهذه الشركة.', 'Travel U checked this company’s commercial register and tourism licence.')}</div></div></div></aside></div></div>`);
 }
 
 /* ---- auth ---- */
 function viewLogin() {
   const q = readQuery();
   const co = (id) => (compById(id) ? L(compById(id).name) : id);
-  const demo = db.settings.showDemo === false ? [] : [['mariam', '123456', tr('عميل', 'Customer'), 'مريم عادل', 'user'], ['bahr', '123456', tr('شركة سياحة', 'Tour company'), co('c2'), 'building'], ['nilestar', '123456', tr('شركة سياحة', 'Tour company'), co('c1'), 'building'], ...(CLOUD ? [] : [['admin', 'admin123', tr('مدير المنصة', 'Platform admin'), tr('إدارة UTravel', 'UTravel admin'), 'shield']])];
+  const demo = db.settings.showDemo === false ? [] : [['mariam', '123456', tr('عميل', 'Customer'), 'مريم عادل', 'user'], ['bahr', '123456', tr('شركة سياحة', 'Tour company'), co('c2'), 'building'], ['nilestar', '123456', tr('شركة سياحة', 'Tour company'), co('c1'), 'building'], ...(CLOUD ? [] : [['admin', 'admin123', tr('مدير المنصة', 'Platform admin'), tr('إدارة Travel U', 'Travel U admin'), 'shield']])];
   return header() + `<main class="auth route-fade"><div class="auth-art"><img src="${artURL('sinai', 2)}" alt="">${authBrand()}<p class="cap">${tr('الشروق من فوق جبل موسى، دهب', 'Sunrise from Mount Sinai, Dahab')}</p></div>
   <div class="auth-f"><div class="auth-box"><h1 style="font-size:28px">${tr('تسجيل الدخول', 'Log in')}</h1><p class="muted" style="margin:6px 0 22px">${tr('ادخل علشان تتابع حجوزاتك أو تدير شركتك.', 'Log in to manage your bookings or your company.')}</p>
     <form data-f="login" class="stack" novalidate data-next="${esc(q.next || '')}">${inp('ident', tr('الإيميل أو رقم الموبايل أو اسم المستخدم', 'Email, mobile number or username'), '', { attrs: 'autocomplete="username" dir="ltr" autocapitalize="none" spellcheck="false"' })}${inp('password', tr('كلمة المرور', 'Password'), '', { type: 'password', attrs: 'autocomplete="current-password" dir="ltr"' })}
@@ -4109,7 +4112,7 @@ FORMS.register = async (f) => {
 /* brand mark + tagline over the photo on the sign-in / sign-up / recovery pages */
 const authBrand = () => `<div class="auth-brand">${brandLogo({ variant: 'dark', tagline: true })}</div>`;
 function viewRegisterCompany() {
-  return header() + `<main class="route-fade"><section class="phead"><div class="wrap"><h1>${tr('سجّل شركتك على UTravel', 'List your company on UTravel')}</h1><p>${tr('بنراجع الطلب والمستندات خلال يومين عمل. بعد الاعتماد تقدر تنشر رحلاتك وتستقبل حجوزات.', 'We review applications within two business days. Once approved you can publish trips and take bookings.')}</p></div></section>
+  return header() + `<main class="route-fade"><section class="phead"><div class="wrap"><h1>${tr('سجّل شركتك على Travel U', 'List your company on Travel U')}</h1><p>${tr('بنراجع الطلب والمستندات خلال يومين عمل. بعد الاعتماد تقدر تنشر رحلاتك وتستقبل حجوزات.', 'We review applications within two business days. Once approved you can publish trips and take bookings.')}</p></div></section>
   <div class="wrap sec" style="padding-top:28px"><form class="card card-pad" data-f="register-company" novalidate style="max-width:860px"><h3 style="margin-bottom:16px">${tr('بيانات الشركة', 'Company details')}</h3><div class="form-grid">
     ${inp('company', tr('اسم الشركة (عربي)', 'Company name (Arabic)'), '')}${inp('companyEn', tr('اسم الشركة (إنجليزي)', 'Company name (English)'), '', { attrs: 'dir="ltr"' })}
     ${inp('license', tr('رقم ترخيص وزارة السياحة', 'Tourism licence number'), '', { ph: tr('مثال: فئة (أ) رقم 1234', 'e.g. Category A no. 1234') })}${inp('founded', tr('سنة التأسيس', 'Year founded'), '', { type: 'number', attrs: 'min="1950" max="2026"' })}
@@ -4145,9 +4148,9 @@ function viewNotFound(title, text) {
 /* ---------- 6b. Seasonal offers, platform rating, trip comparison ---------- */
 const seasonChip = (c) => { const s = SEASONS[c.season] || SEASONS.christmas; return `<span class="offer-chip" style="background:${s.c}">${ic(s.i)}${esc(L(s.l))}</span>`; };
 const starPath = '<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>';
-/** UTravel's own rating of a company: n of 5 filled stars */
+/** Travel U's own rating of a company: n of 5 filled stars */
 const pStars = (n) => `<span class="pstars" role="img" aria-label="${tr(`${n} من ٥`, `${n} of 5`)}">${[1, 2, 3, 4, 5].map((i) => `<svg viewBox="0 0 24 24" class="${i <= n ? 'on' : ''}">${starPath}</svg>`).join('')}</span>`;
-const prate = (c) => (c && c.platformRating ? `<span class="prate" title="${tr('تقييم فريق UTravel للشركة', 'UTravel team’s rating of this company')}">${pStars(c.platformRating)}${tr('تقييم UTravel', 'UTravel rating')}</span>` : '');
+const prate = (c) => (c && c.platformRating ? `<span class="prate" title="${tr('تقييم فريق Travel U للشركة', 'Travel U team’s rating of this company')}">${pStars(c.platformRating)}${tr('تقييم Travel U', 'Travel U rating')}</span>` : '');
 
 /* ---- homepage: live seasonal offers ---- */
 function campaignCard(c) {
@@ -4224,7 +4227,7 @@ ACTIONS['copy-code'] = async (el) => { const c = el.dataset.code; try { await na
 function viewOffers() {
   const live = liveCampaigns(), soon = campaigns().filter((c) => campaignState(c) === 'upcoming' && (compById(c.companyId) || {}).status === 'approved');
   const band = (c) => { const co = compById(c.companyId), trips = (c.tripIds || []).map(tripById).filter((t) => t && publicTrips().includes(t)); if (!trips.length) return ''; return `<section class="camp-band" style="margin-bottom:24px" id="${c.id}"><div class="bh">${seasonChip(c)}<div class="grow"><h2 style="font-size:20px">${esc(L(c.title))}</h2><p class="small muted">${esc(L(c.note || {}))} · ${esc(L(co.name))} · ${tr(`للحجز من ${fmtD(c.from)} حتى ${fmtD(c.until)}`, `Book ${fmtD(c.from)} – ${fmtD(c.until)}`)}</p></div><span class="price num" style="color:var(--ok)">−${c.percent}٪</span></div><div class="card-pad"><div class="grid g3">${trips.map(tripCard).join('')}</div></div></section>`; };
-  return publicLayout(`<section class="phead"><div class="wrap"><h1>${tr('عروض الموسم', 'Seasonal offers')}</h1><p>${tr('عروض الكريسماس ونصف العام والصيف والعيد، بالاتفاق مع شركات السياحة على UTravel.', 'Christmas, mid‑year, summer and Eid offers agreed with UTravel’s tour operators.')}</p></div></section>
+  return publicLayout(`<section class="phead"><div class="wrap"><h1>${tr('عروض الموسم', 'Seasonal offers')}</h1><p>${tr('عروض الكريسماس ونصف العام والصيف والعيد، بالاتفاق مع شركات السياحة على Travel U.', 'Christmas, mid‑year, summer and Eid offers agreed with Travel U’s tour operators.')}</p></div></section>
   <div class="wrap sec" style="padding-top:28px">${live.length ? live.map(band).join('') : `<div class="card">${empty('tag', tr('مفيش عروض شغالة دلوقتي', 'No offers running right now'), tr('تابعنا، العروض الجاية هتظهر هنا.', 'Upcoming offers will appear here.'), `<a class="btn btn-primary" href="#/trips">${tr('تصفح كل الرحلات', 'Browse all trips')}</a>`)}</div>`}
   ${soon.length ? `<h2 style="margin:12px 0 14px">${tr('عروض قادمة', 'Coming soon')}</h2><div class="grid g3">${soon.map((c) => `<div class="card card-pad stack">${seasonChip(c)}<h3>${esc(L(c.title))}</h3><p class="small muted">${esc(L((compById(c.companyId) || {}).name))} · ${tr(`تبدأ ${fmtD(c.from)}`, `Starts ${fmtD(c.from)}`)}</p><b style="color:var(--ok)">${tr(`خصم ${c.percent}٪`, `${c.percent}% off`)}</b></div>`).join('')}</div>` : ''}</div>`);
 }
@@ -4286,7 +4289,7 @@ function viewCompare() {
   const table = rows.length ? `<div class="cmp-wrap"><table class="cmp"><thead><tr><th scope="row" style="vertical-align:bottom">${tr(`${rows.length} رحلات`, `${rows.length} trips`)}${rows.length > 1 ? `<div style="margin-top:8px"><button class="btn-link small" data-a="cmp-clear">${tr('مسح الكل', 'Clear all')}</button></div>` : ''}</th>${rows.map((r) => `<td class="tt"><img src="${imgSrc(r.t.images[0])}" alt=""><a href="#/trip/${r.t.id}"><b style="color:var(--navy)">${esc(L(r.t.title))}</b></a><div style="margin-top:8px"><button class="btn-link small" data-a="cmp-remove" data-id="${r.t.id}">${tr('إزالة', 'Remove')}</button></div></td>`).join('')}</tr></thead><tbody>
     ${R(tr('الوجهة', 'Destination'), (r) => `<td><span class="row" style="gap:5px;color:var(--teal-700);font-weight:600">${ic('pin')}${esc(L(destById(r.t.destId).name))}</span><div class="xs muted">${esc(L(catById(r.t.catId).name))}</div></td>`)}
     ${R(tr('الشركة', 'Operator'), (r) => `<td><a class="row" href="#/company/${r.c.id}" style="gap:8px">${coLogo(r.c)}<b style="color:var(--navy)">${esc(L(r.c.name))}</b></a></td>`)}
-    ${R(tr('تقييم UTravel للشركة', 'UTravel rating'), (r) => cell(+r.c.platformRating || 0, bPr, r.c.platformRating ? pStars(r.c.platformRating) : `<span class="faint">${tr('لم تُقيَّم بعد', 'Not rated yet')}</span>`))}
+    ${R(tr('تقييم Travel U للشركة', 'Travel U rating'), (r) => cell(+r.c.platformRating || 0, bPr, r.c.platformRating ? pStars(r.c.platformRating) : `<span class="faint">${tr('لم تُقيَّم بعد', 'Not rated yet')}</span>`))}
     ${R(tr('تقييم العملاء للشركة', 'Customer rating (company)'), (r) => cell(r.cr.avg, bCo, starsHTML(r.cr.avg, r.cr.count)))}
     ${R(tr('تقييم الرحلة', 'Trip rating'), (r) => cell(r.s.rating, bRate, starsHTML(r.s.rating, r.s.reviews)))}
     ${R(tr('السعر يبدأ من / للفرد', 'From / person'), (r) => cell(r.price, bPrice, `<b class="price num" style="font-size:18px">${money(r.price)}</b>${r.camp ? `<div><s class="was">${money(r.s.minPrice)}</s> ${seasonChip(r.camp)}</div>` : ''}`))}
@@ -4309,8 +4312,8 @@ function topCompaniesCard(limit) {
   const list = rankedCompanies().slice(0, limit || 5);
   if (!list.length) return '';
   return `<div class="card"><div class="card-h"><h3>${tr('الشركات الأعلى تقييمًا', 'Top‑rated operators')}</h3><a class="btn-link small" href="#/companies">${tr('كل الشركات', 'All operators')}</a></div><div class="card-pad stack">
-    ${list.map((x, i) => `<a class="row" href="#/company/${x.c.id}" style="gap:12px;align-items:center"><span class="rank ${i === 0 ? 'r1' : ''}">${i + 1}</span>${coLogo(x.c, 'md')}<div class="grow" style="min-width:0"><b style="color:var(--navy)">${esc(L(x.c.name))}</b><div class="row wrapx xs muted" style="gap:10px;margin-top:2px">${x.pr ? `<span class="row" style="gap:4px">${pStars(x.pr)}${tr('UTravel', 'UTravel')}</span>` : ''}<span>${starsHTML(x.cr.avg, x.cr.count)}</span><span>${tr(`${x.trips} رحلة`, `${x.trips} trips`)}</span></div></div>${ic(LANG === 'ar' ? 'chev' : 'chevr')}</a>`).join('')}
-    <p class="xs faint">${tr('الترتيب حسب تقييم فريق UTravel للشركة، وبعده تقييمات العملاء اللي سافروا معاها.', 'Ranked by the UTravel team’s rating, then by reviews from travellers who went with them.')}</p></div></div>`;
+    ${list.map((x, i) => `<a class="row" href="#/company/${x.c.id}" style="gap:12px;align-items:center"><span class="rank ${i === 0 ? 'r1' : ''}">${i + 1}</span>${coLogo(x.c, 'md')}<div class="grow" style="min-width:0"><b style="color:var(--navy)">${esc(L(x.c.name))}</b><div class="row wrapx xs muted" style="gap:10px;margin-top:2px">${x.pr ? `<span class="row" style="gap:4px">${pStars(x.pr)}${tr('Travel U', 'Travel U')}</span>` : ''}<span>${starsHTML(x.cr.avg, x.cr.count)}</span><span>${tr(`${x.trips} رحلة`, `${x.trips} trips`)}</span></div></div>${ic(LANG === 'ar' ? 'chev' : 'chevr')}</a>`).join('')}
+    <p class="xs faint">${tr('الترتيب حسب تقييم فريق Travel U للشركة، وبعده تقييمات العملاء اللي سافروا معاها.', 'Ranked by the Travel U team’s rating, then by reviews from travellers who went with them.')}</p></div></div>`;
 }
 function recommendedTrips(n) {
   const u = me(), mine = new Set(db.bookings.filter((b) => b.customerId === (u || {}).id).map((b) => b.tripId));
@@ -4346,13 +4349,13 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
 }
 function showUpdate() {
   const el = document.getElementById('install-layer'); if (!el || el.querySelector('.upd')) return;
-  el.insertAdjacentHTML('afterbegin', `<div class="install-bar upd" role="status"><span class="ib-ic">${ic('sparkle')}</span><div class="grow"><b>${tr('فيه نسخة جديدة من UTravel', 'A new version of UTravel is ready')}</b><p>${tr('حدّث علشان تشوف آخر التحسينات.', 'Update to get the latest improvements.')}</p></div><button class="btn btn-teal btn-sm" data-a="app-update">${tr('تحديث', 'Update')}</button></div>`);
+  el.insertAdjacentHTML('afterbegin', `<div class="install-bar upd" role="status"><span class="ib-ic">${ic('sparkle')}</span><div class="grow"><b>${tr('فيه نسخة جديدة من Travel U', 'A new version of Travel U is ready')}</b><p>${tr('حدّث علشان تشوف آخر التحسينات.', 'Update to get the latest improvements.')}</p></div><button class="btn btn-teal btn-sm" data-a="app-update">${tr('تحديث', 'Update')}</button></div>`);
 }
 ACTIONS['app-update'] = () => { INSTALL.updating = true; if (INSTALL.waiting) INSTALL.waiting.postMessage('skipWaiting'); else location.reload(); };
 
 /* Android / desktop Chrome & Edge give us a one-tap install prompt */
 window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); INSTALL.deferred = e; refreshInstallButtons(); });
-window.addEventListener('appinstalled', () => { INSTALL.deferred = null; hideInstallBar(); toast(tr('تم تثبيت تطبيق UTravel. هتلاقيه على الشاشة الرئيسية.', 'UTravel is installed. You’ll find it on your home screen.')); refreshInstallButtons(); });
+window.addEventListener('appinstalled', () => { INSTALL.deferred = null; hideInstallBar(); toast(tr('تم تثبيت تطبيق Travel U. هتلاقيه على الشاشة الرئيسية.', 'Travel U is installed. You’ll find it on your home screen.')); refreshInstallButtons(); });
 function refreshInstallButtons() { $$('[data-install-btn]').forEach((b) => { b.hidden = isStandalone(); }); }
 
 /* show the bar only after some real browsing: a trip page, a booking, or a few pages/40 s */
@@ -4366,7 +4369,7 @@ function showInstallBar() {
   if (INSTALL.shown || isStandalone() || snoozed() || !canInstallHere()) return;
   const el = document.getElementById('install-layer'); if (!el) return;
   INSTALL.shown = true;
-  el.insertAdjacentHTML('beforeend', `<div class="install-bar inst" role="dialog" aria-label="${tr('تثبيت التطبيق', 'Install the app')}"><img src="assets/icons/icon-192.png" alt="" class="ib-logo"><div class="grow"><b>${tr('ثبّت تطبيق UTravel', 'Install the UTravel app')}</b><p>${tr('رحلاتك وحجوزاتك بضغطة من الشاشة الرئيسية، وبيفتح أسرع.', 'Your trips and bookings one tap from your home screen, and faster.')}</p></div><div class="row" style="gap:6px"><button class="btn btn-teal btn-sm" data-a="app-install">${isIOS() && !INSTALL.deferred ? tr('إزاي أثبّته؟', 'How?') : tr('تثبيت', 'Install')}</button><button class="icon-btn" style="width:34px;height:34px" data-a="install-later" aria-label="${tr('مش دلوقتي', 'Not now')}" title="${tr('مش دلوقتي', 'Not now')}">${ic('x')}</button></div></div>`);
+  el.insertAdjacentHTML('beforeend', `<div class="install-bar inst" role="dialog" aria-label="${tr('تثبيت التطبيق', 'Install the app')}"><img src="assets/icons/icon-192.png" alt="" class="ib-logo"><div class="grow"><b>${tr('ثبّت تطبيق Travel U', 'Install the Travel U app')}</b><p>${tr('رحلاتك وحجوزاتك بضغطة من الشاشة الرئيسية، وبيفتح أسرع.', 'Your trips and bookings one tap from your home screen, and faster.')}</p></div><div class="row" style="gap:6px"><button class="btn btn-teal btn-sm" data-a="app-install">${isIOS() && !INSTALL.deferred ? tr('إزاي أثبّته؟', 'How?') : tr('تثبيت', 'Install')}</button><button class="icon-btn" style="width:34px;height:34px" data-a="install-later" aria-label="${tr('مش دلوقتي', 'Not now')}" title="${tr('مش دلوقتي', 'Not now')}">${ic('x')}</button></div></div>`);
   document.body.classList.add('install-open');
 }
 function hideInstallBar() { const b = document.querySelector('#install-layer .inst'); if (b) b.remove(); document.body.classList.remove('install-open'); }
@@ -4387,13 +4390,13 @@ function installHelp() {
   const steps = ios ? [
     [share, tr('اضغط زر <b>المشاركة</b> في شريط Safari (تحت في الآيفون، فوق في الآيباد).', 'Tap the <b>Share</b> button in Safari’s toolbar.')],
     [ic('plus'), tr('اختار <b>إضافة إلى الشاشة الرئيسية</b> (Add to Home Screen). لو مش ظاهرة، انزل في القائمة.', 'Choose <b>Add to Home Screen</b>. Scroll down if you don’t see it.')],
-    [ic('check'), tr('اضغط <b>إضافة</b>. أيقونة UTravel هتظهر على الشاشة الرئيسية.', 'Tap <b>Add</b>. The UTravel icon appears on your home screen.')]
+    [ic('check'), tr('اضغط <b>إضافة</b>. أيقونة Travel U هتظهر على الشاشة الرئيسية.', 'Tap <b>Add</b>. The Travel U icon appears on your home screen.')]
   ] : [
     [ic('menu'), tr('افتح قائمة المتصفح (⋮ أو ⋯).', 'Open the browser menu (⋮ or ⋯).')],
     [ic('download'), tr('اختار <b>تثبيت التطبيق</b> أو <b>إضافة إلى الشاشة الرئيسية</b>.', 'Choose <b>Install app</b> or <b>Add to Home screen</b>.')],
-    [ic('check'), tr('أكّد، وأيقونة UTravel هتظهر مع تطبيقاتك.', 'Confirm, and the UTravel icon appears with your apps.')]
+    [ic('check'), tr('أكّد، وأيقونة Travel U هتظهر مع تطبيقاتك.', 'Confirm, and the Travel U icon appears with your apps.')]
   ];
-  modal({ title: tr('ثبّت تطبيق UTravel', 'Install the UTravel app'), body: `<div class="row" style="gap:14px;margin-bottom:16px"><img src="assets/icons/icon-192.png" alt="" style="width:56px;height:56px;border-radius:14px"><p class="muted">${ios ? tr('في الآيفون التثبيت بيتم من Safari في ٣ خطوات:', 'On iPhone, install from Safari in 3 steps:') : tr('متصفحك مش بيعرض زر تثبيت مباشر. التثبيت من القائمة:', 'Your browser has no install button. Install from its menu:')}</p></div>
+  modal({ title: tr('ثبّت تطبيق Travel U', 'Install the Travel U app'), body: `<div class="row" style="gap:14px;margin-bottom:16px"><img src="assets/icons/icon-192.png" alt="" style="width:56px;height:56px;border-radius:14px"><p class="muted">${ios ? tr('في الآيفون التثبيت بيتم من Safari في ٣ خطوات:', 'On iPhone, install from Safari in 3 steps:') : tr('متصفحك مش بيعرض زر تثبيت مباشر. التثبيت من القائمة:', 'Your browser has no install button. Install from its menu:')}</p></div>
     <ol class="install-steps">${steps.map(([i, t]) => `<li><span class="ib-ic">${i}</span><span>${t}</span></li>`).join('')}</ol>${ios && !/safari/i.test(navigator.userAgent) ? `<div class="callout warn" style="margin-top:12px">${ic('info')}<div>${tr('لو فاتح من متصفح تاني، افتح الموقع من Safari الأول.', 'If you’re in another browser, open the site in Safari first.')}</div></div>` : ''}`,
     foot: `<button class="btn btn-primary" data-a="close-modal">${tr('تمام', 'Got it')}</button>` });
 }
@@ -4422,7 +4425,7 @@ function viewForgot() {
   const body = wa ? `
     <div class="em-ic" style="width:64px;height:64px;border-radius:20px;background:var(--ok-50);color:var(--ok);display:grid;place-items:center;margin-bottom:16px">${ic('phone', 'lg')}</div>
     <h1 style="font-size:26px">${tr('بص على واتساب', 'Check WhatsApp')}</h1>
-    <p class="muted" style="margin:8px 0 18px">${tr(`لو الرقم <b><bdi dir="ltr" style="unicode-bidi:isolate">${esc(RESET.sentTo)}</bdi></b> مسجّل على UTravel، هيوصلك كود من ٦ أرقام على واتساب. اكتبه هنا خلال دقايق.`, `If <b>${esc(RESET.sentTo)}</b> is registered on UTravel, a 6-digit code is on its way on WhatsApp. Enter it here within a few minutes.`)}</p>
+    <p class="muted" style="margin:8px 0 18px">${tr(`لو الرقم <b><bdi dir="ltr" style="unicode-bidi:isolate">${esc(RESET.sentTo)}</bdi></b> مسجّل على Travel U، هيوصلك كود من ٦ أرقام على واتساب. اكتبه هنا خلال دقايق.`, `If <b>${esc(RESET.sentTo)}</b> is registered on Travel U, a 6-digit code is on its way on WhatsApp. Enter it here within a few minutes.`)}</p>
     ${RESET.demoUser ? `<div class="callout warn" style="margin-bottom:14px">${ic('info')}<div>${tr('وضع العرض التجريبي: مفيش رسايل حقيقية بتتبعت. الكود هو 123456.', 'Demo mode: no real messages are sent. The code is 123456.')}</div></div>` : ''}
     <form data-f="wa-code" class="stack" novalidate>${inp('code', tr('كود التأكيد', 'Verification code'), '', { attrs: 'dir="ltr" inputmode="numeric" autocomplete="one-time-code" maxlength="6" style="letter-spacing:.4em;text-align:center;font-size:20px"' })}
       <button class="btn btn-primary btn-lg btn-block" type="submit">${tr('تأكيد الكود', 'Verify code')}</button></form>
@@ -4431,7 +4434,7 @@ function viewForgot() {
   : sent ? `
     <div class="em-ic" style="width:64px;height:64px;border-radius:20px;background:var(--teal-50);color:var(--teal-700);display:grid;place-items:center;margin-bottom:16px">${ic('mail', 'lg')}</div>
     <h1 style="font-size:26px">${tr('بص على إيميلك', 'Check your email')}</h1>
-    <p class="muted" style="margin:8px 0 18px">${tr('لو الحساب ده موجود على UTravel، بعتنا على الإيميل المسجل بيه رابط لتعيين كلمة مرور جديدة. الرابط صالح لمدة ساعة ولاستخدام مرة واحدة.', 'If this account exists on UTravel, we’ve emailed a link to set a new password to the address it was registered with. The link works once and expires in an hour.')}</p>
+    <p class="muted" style="margin:8px 0 18px">${tr('لو الحساب ده موجود على Travel U، بعتنا على الإيميل المسجل بيه رابط لتعيين كلمة مرور جديدة. الرابط صالح لمدة ساعة ولاستخدام مرة واحدة.', 'If this account exists on Travel U, we’ve emailed a link to set a new password to the address it was registered with. The link works once and expires in an hour.')}</p>
     <ul class="ticklist tick-ok small" style="margin-bottom:18px"><li>${ic('check')}${tr('ما وصلكش خلال دقيقتين؟ بص في الرسائل غير المرغوب فيها (Spam).', 'Nothing after two minutes? Check your spam folder.')}</li><li>${ic('check')}${tr('افتح الرابط من نفس الجهاز أو أي جهاز تاني، الاتنين شغالين.', 'You can open the link on this device or another one.')}</li></ul>
     ${RESET.demoUser ? `<div class="callout warn" style="margin-bottom:14px">${ic('info')}<div>${tr('وضع العرض التجريبي: مفيش إيميلات حقيقية بتتبعت. اضغط الزر علشان تكمّل كأنك فتحت الرابط.', 'Demo mode: no real emails are sent. Press the button to continue as if you opened the link.')}<div style="margin-top:8px"><button class="btn btn-sand btn-sm" data-a="reset-demo-link">${tr('افتح رابط إعادة التعيين', 'Open the reset link')}</button></div></div></div>` : ''}
     <div class="row wrapx"><button class="btn btn-ghost" data-a="forgot-resend" ${left ? 'disabled' : ''} id="resend-btn">${left ? tr(`إعادة الإرسال بعد ${left} ث`, `Resend in ${left}s`) : tr('إعادة إرسال الإيميل', 'Resend the email')}</button><button class="btn-link" data-a="forgot-other">${tr('جرّب اسم مستخدم أو إيميل تاني', 'Try a different username or email')}</button></div>
@@ -4666,7 +4669,7 @@ function acceptOffer(id) {
     if (o.validUntil < iso(TODAY)) throw reqErr('OFFER_EXPIRED');
     const co = byId(d.companies, o.companyId); if (!co || co.status !== 'approved') throw new AppError('UNAVAILABLE', tr('الشركة دي مش متاحة حاليًا.', 'This company isn’t available right now.'));
     const n = reqPax(r), dest = byId(d.destinations, o.destId) || { art: 'sea' };
-    const t = { id: uid('tp'), companyId: o.companyId, status: 'private', createdAt: new Date().toISOString(), title: { ar: o.title, en: o.title }, summary: { ar: o.notes || '', en: '' }, desc: { ar: o.notes || '', en: '' }, destId: o.destId, catId: o.catId || 'family', days: daysBetween(o.start, o.end) + 1, basePrice: o.price, itinerary: o.program || [], accommodation: { ar: o.stay || '', en: '' }, transport: { ar: o.transport || '', en: '' }, included: o.included || [], excluded: o.excluded || [], policy: { ar: 'نفس سياسة الإلغاء على UTravel: استرداد كامل قبل ١٤ يومًا، ٥٠٪ من ١٤ إلى ٧ أيام، ولا استرداد خلال ٧ أيام.', en: '' }, images: ['art:' + dest.art + ':0'], seats: n, requestId: r.id, offerId: o.id, requestCustomer: r.customerId, custom: true };
+    const t = { id: uid('tp'), companyId: o.companyId, status: 'private', createdAt: new Date().toISOString(), title: { ar: o.title, en: o.title }, summary: { ar: o.notes || '', en: '' }, desc: { ar: o.notes || '', en: '' }, destId: o.destId, catId: o.catId || 'family', days: daysBetween(o.start, o.end) + 1, basePrice: o.price, itinerary: o.program || [], accommodation: { ar: o.stay || '', en: '' }, transport: { ar: o.transport || '', en: '' }, included: o.included || [], excluded: o.excluded || [], policy: { ar: 'نفس سياسة الإلغاء على Travel U: استرداد كامل قبل ١٤ يومًا، ٥٠٪ من ١٤ إلى ٧ أيام، ولا استرداد خلال ٧ أيام.', en: '' }, images: ['art:' + dest.art + ':0'], seats: n, requestId: r.id, offerId: o.id, requestCustomer: r.customerId, custom: true };
     const dep = { id: uid('dp'), tripId: t.id, start: o.start, end: o.end, price: o.price, seats: n, status: 'open' };
     d.trips.push(t); d.departures.push(dep);
     Object.assign(o, { status: 'accepted', tripId: t.id, departureId: dep.id, updatedAt: new Date().toISOString() });
@@ -4724,7 +4727,7 @@ function thread(r, cid, viewer) {
   const msgs = reqMsgs(r.id, cid), co = compById(cid) || { name: '' };
   const canWrite = r.status !== 'cancelled';
   return `<div class="thread"><div class="msgs">${msgs.length ? msgs.map((m) => `<div class="msg ${m.sender === viewer ? 'mine' : ''}"><div class="mb">${esc(m.text)}</div><div class="xs faint">${m.sender === 'company' ? esc(L(co.name)) : (viewer === 'customer' ? tr('إنت', 'You') : tr('العميل', 'Customer'))} · ${ago(m.createdAt)}</div></div>`).join('') : `<p class="small muted">${viewer === 'customer' ? tr('اسأل الشركة عن أي تفصيلة قبل ما تقرر.', 'Ask the company anything before you decide.') : tr('اسأل العميل لو محتاج توضيح قبل ما تبعت السعر.', 'Ask the customer anything before you price it.')}</p>`}</div>
-    ${canWrite ? `<form data-f="req-msg" data-r="${r.id}" data-c="${cid}" class="row" style="align-items:flex-start;margin-top:10px" novalidate><div class="field grow"><textarea class="textarea" name="text" rows="1" style="min-height:42px" maxlength="1000" placeholder="${tr('اكتب رسالتك…', 'Write a message…')}" aria-label="${tr('رسالة', 'Message')}"></textarea><span class="err-msg"></span></div><button class="btn btn-soft" type="submit">${tr('إرسال', 'Send')}</button></form><p class="xs faint" style="margin-top:4px">${tr('للحفاظ على حقك، خلّي الاتفاق والدفع على UTravel.', 'To stay protected, keep the agreement and payment on UTravel.')}</p>` : ''}</div>`;
+    ${canWrite ? `<form data-f="req-msg" data-r="${r.id}" data-c="${cid}" class="row" style="align-items:flex-start;margin-top:10px" novalidate><div class="field grow"><textarea class="textarea" name="text" rows="1" style="min-height:42px" maxlength="1000" placeholder="${tr('اكتب رسالتك…', 'Write a message…')}" aria-label="${tr('رسالة', 'Message')}"></textarea><span class="err-msg"></span></div><button class="btn btn-soft" type="submit">${tr('إرسال', 'Send')}</button></form><p class="xs faint" style="margin-top:4px">${tr('للحفاظ على حقك، خلّي الاتفاق والدفع على Travel U.', 'To stay protected, keep the agreement and payment on Travel U.')}</p>` : ''}</div>`;
 }
 FORMS['req-msg'] = async (f) => {
   const d = validate(f, { text: ['req'] }); if (!d) return;
@@ -4886,7 +4889,7 @@ ACTIONS['offers-compare'] = (el) => {
     ${R(tr('السعر للفرد', 'Per person'), (x) => cell(x.o.price, bP, `<b class="num">${money(x.o.price)}</b>`))}
     ${R(tr('الإجمالي', 'Total'), (x) => `<td class="num">${money(x.o.total)}</td>`)}
     ${R(tr('الميزانية', 'Budget'), (x) => `<td>${budgetBadge(r, x.o) || '—'}</td>`)}
-    ${R(tr('تقييم UTravel', 'UTravel rating'), (x) => cell(+x.c.platformRating || 0, bR, x.c.platformRating ? pStars(x.c.platformRating) : '—'))}
+    ${R(tr('تقييم Travel U', 'Travel U rating'), (x) => cell(+x.c.platformRating || 0, bR, x.c.platformRating ? pStars(x.c.platformRating) : '—'))}
     ${R(tr('تقييم العملاء', 'Customer rating'), (x) => cell(x.cr.avg, bC, starsHTML(x.cr.avg, x.cr.count)))}
     ${R(tr('الوجهة', 'Destination'), (x) => `<td>${esc(L((destById(x.o.destId) || { name: '' }).name))}</td>`)}
     ${R(tr('التاريخ', 'Dates'), (x) => `<td>${fmtDS(x.o.start)} – ${fmtDS(x.o.end)}</td>`)}
@@ -4979,8 +4982,8 @@ function viewAdRequests() {
 /* ---------- entry points ---------- */
 const planCta = (cls) => `<a class="btn ${cls || 'btn-sand'}" href="#/plan">${ic('compass')}${tr('خطط رحلتك بنفسك', 'Plan your own trip')}</a>`;
 function homePlanBand() {
-  return `<section class="sec" style="padding-top:8px"><div class="wrap"><div class="plan-band"><div class="grow"><h2>${tr('مش لاقي الرحلة اللي في دماغك؟', 'Can’t find the trip you have in mind?')}</h2><p>${tr('اكتب الوجهة والتاريخ والميزانية والبرنامج اللي نفسك فيه، وشركات السياحة على UTravel تبعتلك عروضها وانت تختار.', 'Describe the destination, dates, budget and programme you want — UTravel’s tour operators send you offers and you choose.')}</p>
-    <ol class="plan-steps"><li><b>${tr('اكتب طلبك', 'Describe it')}</b><span>${tr('في ٣ خطوات', 'in 3 steps')}</span></li><li><b>${tr('استقبل العروض', 'Get offers')}</b><span>${tr('من الشركات المعتمدة', 'from approved operators')}</span></li><li><b>${tr('قارن واحجز', 'Compare & book')}</b><span>${tr('وادفع على المنصة', 'and pay on UTravel')}</span></li></ol></div>${planCta('btn-sand btn-lg')}</div></div></section>`;
+  return `<section class="sec" style="padding-top:8px"><div class="wrap"><div class="plan-band"><div class="grow"><h2>${tr('مش لاقي الرحلة اللي في دماغك؟', 'Can’t find the trip you have in mind?')}</h2><p>${tr('اكتب الوجهة والتاريخ والميزانية والبرنامج اللي نفسك فيه، وشركات السياحة على Travel U تبعتلك عروضها وانت تختار.', 'Describe the destination, dates, budget and programme you want — Travel U’s tour operators send you offers and you choose.')}</p>
+    <ol class="plan-steps"><li><b>${tr('اكتب طلبك', 'Describe it')}</b><span>${tr('في ٣ خطوات', 'in 3 steps')}</span></li><li><b>${tr('استقبل العروض', 'Get offers')}</b><span>${tr('من الشركات المعتمدة', 'from approved operators')}</span></li><li><b>${tr('قارن واحجز', 'Compare & book')}</b><span>${tr('وادفع على المنصة', 'and pay on Travel U')}</span></li></ol></div>${planCta('btn-sand btn-lg')}</div></div></section>`;
 }
 function meRequestsCard() {
   const reqs = openOfMine(), news = customerNewsTotal(), withOffers = myRequests().find((r) => customerNews(r).total);
@@ -5130,7 +5133,7 @@ function dashLayout(kind, title, content, actions) {
   const c = kind === 'co' ? myCompany() : null;
   const roleLabel = kind === 'me' ? tr('حساب مسافر', 'Traveller account') : kind === 'co' ? tr('لوحة الشركة', 'Company dashboard') : tr('إدارة المنصة', 'Platform admin');
   return `<div class="dash"><aside class="side ${UI.side ? 'open' : ''}" aria-label="${tr('قائمة اللوحة', 'Dashboard menu')}">
-    <a href="#/" class="logo" aria-label="UTravel">${brandLogo({ variant: 'dark', tagline: true })}</a>
+    <a href="#/" class="logo" aria-label="Travel U">${brandLogo({ variant: 'dark', tagline: true })}</a>
     <div class="role">${c ? coLogo(c) : `<span class="avatar" style="width:30px;height:30px;font-size:12px">${esc(initials(u.name))}</span>`}<div style="min-width:0"><b style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(c ? L(c.name) : u.name)}</b>${roleLabel}</div></div>
     <nav>${navs.map(([p, l, i, n]) => p === 'grp' ? `<div class="grp">${l}</div>` : `<a href="${base}${p ? '/' + p : ''}" class="${(p ? h.startsWith(base + '/' + p) || (p === 'requests' && h.startsWith(base + '/request/')) : h === base) ? 'on' : ''}">${ic(i)}<span>${l}</span>${n ? `<span class="cnt">${n}</span>` : ''}</a>`).join('')}</nav>
     <div class="side-foot"><nav><a href="#/">${ic('home')}<span>${tr('الموقع العام', 'Public site')}</span></a><a href="#" data-a="lang">${ic('globe')}<span>${LANG === 'ar' ? 'English' : 'العربية'}</span></a><a href="#" data-a="logout">${ic('logout')}<span>${tr('تسجيل الخروج', 'Log out')}</span></a></nav></div></aside>
@@ -5228,7 +5231,7 @@ function bookingMeetCard(t, d) {
 ACTIONS['cancel-open'] = async (el) => {
   const b = byId(db.bookings, el.dataset.id); let text;
   if (b.status === 'pending_payment') text = tr('الحجز لسه ما اتدفعش. هيتلغى فورًا وهتتفك المقاعد.', 'This booking isn’t paid yet. It will be cancelled immediately and the seats released.');
-  else { const p = refundPolicy(b); text = p.amount ? tr(`حسب سياسة الرحلة هتسترد ${p.pct}٪ (${money(p.amount)}). الطلب هيتراجع من إدارة UTravel ويرجع المبلغ بنفس طريقة الدفع.`, `Under the trip policy you’ll get ${p.pct}% back (${money(p.amount)}). UTravel will review it and refund to the original payment method.`) : tr('باقي أقل من ٧ أيام على السفر، فمفيش استرداد حسب سياسة الرحلة. متأكد إنك عايز تلغي؟', 'It’s less than 7 days to departure, so there’s no refund under the policy. Cancel anyway?'); }
+  else { const p = refundPolicy(b); text = p.amount ? tr(`حسب سياسة الرحلة هتسترد ${p.pct}٪ (${money(p.amount)}). الطلب هيتراجع من إدارة Travel U ويرجع المبلغ بنفس طريقة الدفع.`, `Under the trip policy you’ll get ${p.pct}% back (${money(p.amount)}). Travel U will review it and refund to the original payment method.`) : tr('باقي أقل من ٧ أيام على السفر، فمفيش استرداد حسب سياسة الرحلة. متأكد إنك عايز تلغي؟', 'It’s less than 7 days to departure, so there’s no refund under the policy. Cancel anyway?'); }
   const reason = await confirmDialog({ title: tr('إلغاء الحجز', 'Cancel booking'), text, ok: tr('تأكيد الإلغاء', 'Confirm cancellation'), danger: true, input: tr('سبب الإلغاء (اختياري)', 'Reason (optional)') });
   if (reason === false) return;
   const r = await requestCancel(b.id, reason || tr('بدون سبب', 'No reason given'));
@@ -5249,7 +5252,7 @@ FORMS.review = async (f) => {
   closeModal(); toast(tr('شكرًا! تم نشر تقييمك.', 'Thanks! Your review is published.')); render();
 };
 function docHTML(title, inner) {
-  return `<!doctype html><html lang="${LANG}" dir="${LANG === 'ar' ? 'rtl' : 'ltr'}"><head><meta charset="utf-8"><title>${esc(title)}</title><style>body{font-family:"IBM Plex Sans Arabic",Tahoma,sans-serif;color:#243447;margin:40px;max-width:760px}h1{color:#1E3F5B;font-size:24px;margin:0}table{width:100%;border-collapse:collapse;margin:16px 0}td,th{border-bottom:1px solid #E2E8EE;padding:8px;text-align:start}th{background:#F3F6F9;font-size:13px;color:#5E6E7F}.top{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:3px solid #3D6C93;padding-bottom:16px;margin-bottom:20px}.ref{font-family:monospace;font-size:18px;color:#1E3F5B}.muted{color:#5E6E7F;font-size:13px}.tot{font-size:20px;color:#1E3F5B;font-weight:700}@media print{body{margin:0}}</style></head><body>${inner}<p class="muted" style="margin-top:30px">${tr('مستند صادر من منصة UTravel (نسخة تجريبية).', 'Issued by UTravel (demo prototype).')} ${fmtDT(new Date())}</p><script>window.onload=()=>setTimeout(()=>window.print(),300)<\/script></body></html>`;
+  return `<!doctype html><html lang="${LANG}" dir="${LANG === 'ar' ? 'rtl' : 'ltr'}"><head><meta charset="utf-8"><title>${esc(title)}</title><style>body{font-family:"IBM Plex Sans Arabic",Tahoma,sans-serif;color:#243447;margin:40px;max-width:760px}h1{color:#1E3F5B;font-size:24px;margin:0}table{width:100%;border-collapse:collapse;margin:16px 0}td,th{border-bottom:1px solid #E2E8EE;padding:8px;text-align:start}th{background:#F3F6F9;font-size:13px;color:#5E6E7F}.top{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:3px solid #3D6C93;padding-bottom:16px;margin-bottom:20px}.ref{font-family:monospace;font-size:18px;color:#1E3F5B}.muted{color:#5E6E7F;font-size:13px}.tot{font-size:20px;color:#1E3F5B;font-weight:700}@media print{body{margin:0}}</style></head><body>${inner}<p class="muted" style="margin-top:30px">${tr('مستند صادر من منصة Travel U (نسخة تجريبية).', 'Issued by Travel U (demo prototype).')} ${fmtDT(new Date())}</p><script>window.onload=()=>setTimeout(()=>window.print(),300)<\/script></body></html>`;
 }
 ACTIONS['dl-confirm'] = (el) => {
   const b = byId(db.bookings, el.dataset.id), t = tripById(b.tripId), d = depById(b.departureId), c = compById(b.companyId);
@@ -5258,7 +5261,7 @@ ACTIONS['dl-confirm'] = (el) => {
 };
 ACTIONS['dl-invoice'] = (el) => {
   const b = byId(db.bookings, el.dataset.id), t = tripById(b.tripId), u = userById(b.customerId), p = db.payments.find((x) => x.bookingId === b.id && x.status === 'paid');
-  download(`invoice-${b.ref}.html`, docHTML(tr('فاتورة', 'Invoice') + ' ' + b.ref, `<div class="top"><div><h1>${tr('فاتورة', 'Invoice')}</h1><div class="muted">${tr('UTravel – التجمع الخامس، القاهرة الجديدة', 'UTravel – New Cairo')}</div></div><div style="text-align:end"><div class="ref" dir="ltr">INV-${b.ref.slice(3)}</div><div class="muted">${fmtD(p.createdAt)}</div></div></div><p><b>${tr('إلى:', 'Billed to:')}</b> ${esc(u.name)} — ${esc(u.email)}</p><table><tr><th>${tr('البيان', 'Item')}</th><th>${tr('الكمية', 'Qty')}</th><th>${tr('السعر', 'Price')}</th><th>${tr('الإجمالي', 'Total')}</th></tr><tr><td>${esc(L(t.title))}<div class="muted">${b.ref}</div></td><td>${b.count}</td><td>${money(b.unitPrice)}</td><td>${money(b.subtotal || b.unitPrice * b.count)}</td></tr>${b.discount ? `<tr><td colspan="3">${tr('خصم', 'Discount')} ${esc(b.promo)}</td><td>− ${money(b.discount)}</td></tr>` : ''}${b.refunded ? `<tr><td colspan="3">${tr('مسترد', 'Refunded')}</td><td>− ${money(b.refunded)}</td></tr>` : ''}</table><p class="tot">${tr('المدفوع', 'Paid')}: ${money(retained(b))}</p><p class="muted">${tr('طريقة الدفع', 'Payment method')}: ${esc(L(GATEWAYS[p.method].name))} · ${tr('رقم العملية', 'Transaction')} <span dir="ltr">${p.txn}</span></p>`), 'text/html;charset=utf-8');
+  download(`invoice-${b.ref}.html`, docHTML(tr('فاتورة', 'Invoice') + ' ' + b.ref, `<div class="top"><div><h1>${tr('فاتورة', 'Invoice')}</h1><div class="muted">${tr('Travel U – التجمع الخامس، القاهرة الجديدة', 'Travel U – New Cairo')}</div></div><div style="text-align:end"><div class="ref" dir="ltr">INV-${b.ref.slice(3)}</div><div class="muted">${fmtD(p.createdAt)}</div></div></div><p><b>${tr('إلى:', 'Billed to:')}</b> ${esc(u.name)} — ${esc(u.email)}</p><table><tr><th>${tr('البيان', 'Item')}</th><th>${tr('الكمية', 'Qty')}</th><th>${tr('السعر', 'Price')}</th><th>${tr('الإجمالي', 'Total')}</th></tr><tr><td>${esc(L(t.title))}<div class="muted">${b.ref}</div></td><td>${b.count}</td><td>${money(b.unitPrice)}</td><td>${money(b.subtotal || b.unitPrice * b.count)}</td></tr>${b.discount ? `<tr><td colspan="3">${tr('خصم', 'Discount')} ${esc(b.promo)}</td><td>− ${money(b.discount)}</td></tr>` : ''}${b.refunded ? `<tr><td colspan="3">${tr('مسترد', 'Refunded')}</td><td>− ${money(b.refunded)}</td></tr>` : ''}</table><p class="tot">${tr('المدفوع', 'Paid')}: ${money(retained(b))}</p><p class="muted">${tr('طريقة الدفع', 'Payment method')}: ${esc(L(GATEWAYS[p.method].name))} · ${tr('رقم العملية', 'Transaction')} <span dir="ltr">${p.txn}</span></p>`), 'text/html;charset=utf-8');
   toast(tr('تم تنزيل الفاتورة.', 'Invoice downloaded.'));
 };
 function viewMyPayments() {
@@ -5299,7 +5302,7 @@ FORMS['me-pass'] = async (f) => {
 };
 
 /* ---------- 7b. Trip ticket (front + back), QR verification page, trip-day reminders card ----------
-   The ticket is proof of a booking made through UTravel. Anti-forgery: a QR with the booking's secret
+   The ticket is proof of a booking made through Travel U. Anti-forgery: a QR with the booking's secret
    token that opens #/verify/<ref>.<token> (checked on the server), a watermark built from the booking
    code, and micro-text along the edges. */
 const TICKET_CSS = `
@@ -5312,7 +5315,7 @@ const TICKET_CSS = `
 .tk-micro{position:absolute;inset-inline:0;height:12px;font:600 7px/12px ui-monospace,Menlo,monospace;letter-spacing:.18em;color:#9B8656;white-space:nowrap;overflow:hidden;opacity:.85;direction:ltr;text-align:left}
 .tk-micro.t{top:0}.tk-micro.b{bottom:0}
 .tk-h{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 24px 16px;background:linear-gradient(120deg,#14212D,#1E3F5B 62%,#2B5A80);color:#fff;margin-top:12px}
-.tk-h .ut-word{font-size:30px}.tk-h .ut-tag{font-size:11px}
+.tk-h .ut-logo{display:inline-flex;line-height:1}.tk-h .ut-word{display:inline-flex;font-size:28px}.tk-h .ut-word svg{display:block}.tk .ut-dark{--ut-navy:#F7F5F0;--ut-cream:#1E3F5B;--ut-tag:#EBD9B3}
 .tk-kind{text-align:center;font-size:12px;letter-spacing:.14em;color:#E5D3A8;text-transform:uppercase}
 .tk-kind b{display:block;font-size:18px;letter-spacing:0;color:#fff;text-transform:none}
 .tk-co{display:flex;align-items:center;gap:10px;font-weight:700;font-size:14px;text-align:end}
@@ -5360,13 +5363,13 @@ const TICKET_CSS = `
 @media (max-width:640px){.tk{font-size:13px;border-radius:18px}.tk-body{grid-template-columns:1fr}.tk-stub{border-inline-start:0;border-top:2px dashed #D9CDB2;flex-direction:row;flex-wrap:wrap;justify-content:center}.tk-stub::before,.tk-stub::after{display:none}.tk-grid{grid-template-columns:1fr 1fr}.tk-sum{grid-template-columns:1fr 1fr}.tk-h{flex-wrap:wrap;padding:14px 16px}.tk-h .ut-word{font-size:24px}.tk-main{padding:14px 14px 12px}.tk-co{text-align:start}.tk table{font-size:12px}.tk-f{flex-direction:column;align-items:flex-start;padding:10px 14px 20px}}
 @media print{.tk{box-shadow:none;border:1px solid #D9CDB2;break-inside:avoid}.tk-back{break-before:page}.tk-h,.tk-sum .tot,.tk-meet .tk-ic{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 `;
-/** background watermark: the booking code + UTravel repeated diagonally (unique to each ticket) */
+/** background watermark: the booking code + Travel U repeated diagonally (unique to each ticket) */
 function tkWatermark(b) {
-  const txt = `UTravel · ${b.ref} · UTravel`;
+  const txt = `Travel U · ${b.ref} · Travel U`;
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="360" height="150"><defs><pattern id="g" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M0 12 Q6 0 12 12 T24 12" fill="none" stroke="#C8A96E" stroke-opacity=".16" stroke-width=".7"/></pattern></defs><rect width="360" height="150" fill="url(#g)"/><text x="10" y="92" transform="rotate(-16 180 75)" font-family="Georgia,serif" font-size="17" font-weight="700" fill="#1E3F5B" fill-opacity=".055" letter-spacing="2">${txt}</text></svg>`;
   return `background-image:url('data:image/svg+xml;utf8,${encodeURIComponent(svg).replace(/'/g, '%27')}')`;
 }
-const tkMicro = (b) => Array(14).fill(`UTRAVEL · VERIFIED BOOKING · ${b.ref} · `).join('');
+const tkMicro = (b) => Array(14).fill(`TRAVEL U · VERIFIED BOOKING · ${b.ref} · `).join('');
 function tkMeetBlock(t, d) {
   const mi = meetInfo(t, d);
   if (mi.mode === 'flight') {
@@ -5390,7 +5393,7 @@ function ticketHTML(b) {
   const steps = mi.mode === 'flight'
     ? [tr('اوصل المطار قبل ميعاد الطيارة بـ٣ ساعات على الأقل، ومعاك بطاقة الرقم القومي أو جواز السفر لكل مسافر.', 'Reach the airport at least 3 hours before take‑off with ID or passport for every traveller.'), tr('اتوجه لصالة السفر المكتوبة على التذكرة، ومندوب الشركة هيقابلك عند كاونتر السفر.', 'Go to the terminal on your ticket; the company rep meets you at check‑in.')]
     : [tr('اوصل نقطة التجمع قبل الميعاد بربع ساعة على الأقل. الأتوبيس بيتحرك في ميعاده.', 'Be at the meeting point at least 15 minutes early. The coach leaves on time.'), tr('خلي معاك بطاقة الرقم القومي لكل مسافر بالغ، وشهادة ميلاد أو صورة منها للأطفال.', 'Carry ID for every adult and a birth certificate (or copy) for children.')];
-  steps.push(tr('اعرض التذكرة (مطبوعة أو على الموبايل) على مشرف الرحلة علشان يمسح الكود.', 'Show this ticket (printed or on your phone) so the host can scan the code.'), tr('أي تغيير في الميعاد بيوصلك كإشعار على المنصة. التذكير بيوصلك قبل الرحلة بيوم ويوم الرحلة.', 'Any change is sent to you on UTravel; you’re reminded the day before and on the day.'));
+  steps.push(tr('اعرض التذكرة (مطبوعة أو على الموبايل) على مشرف الرحلة علشان يمسح الكود.', 'Show this ticket (printed or on your phone) so the host can scan the code.'), tr('أي تغيير في الميعاد بيوصلك كإشعار على المنصة. التذكير بيوصلك قبل الرحلة بيوم ويوم الرحلة.', 'Any change is sent to you on Travel U; you’re reminded the day before and on the day.'));
   const front = `<article class="tk tk-front" aria-label="${tr('التذكرة – الوجه', 'Ticket – front')}"><div class="tk-wm" style="${wm}"></div>${emb}${micro}${voidStamp}
     <header class="tk-h">${brandLogo({ variant: 'dark', tagline: true })}<div class="tk-kind">${tr('تذكرة رحلة', 'Trip ticket')}<b>${tr('إثبات حجز', 'Booking proof')}</b></div><div class="tk-co">${coLogo(c)}<div>${esc(L(c.name))}<small>${tr('الشركة المنظمة', 'Tour operator')} · <span dir="ltr">${esc(c.phone || '')}</span></small></div></div></header>
     <div class="tk-body"><div class="tk-main">
@@ -5403,16 +5406,16 @@ function ticketHTML(b) {
       <div class="tk-sum"><div><span class="tk-lbl">${tr('السعر للفرد (بالغ)', 'Per adult')}</span><b class="num">${money(b.unitPrice)}</b></div><div><span class="tk-lbl">${b.discount ? tr('الخصم', 'Discount') : tr('قبل الخصم', 'Subtotal')}</span><b class="num">${b.discount ? '− ' + money(b.discount) : money(b.subtotal || b.total)}</b></div><div class="tot"><span class="tk-lbl">${tr('إجمالي الحجز', 'Booking total')}</span><b class="num">${money(b.total)}</b></div><div class="due ${due ? 'owed' : ''}"><span class="tk-lbl">${tr('المتبقي على العميل', 'Balance due')}</span><b class="num">${due ? money(due) : tr('٠ – مدفوع بالكامل', '0 – paid in full')}</b></div></div>
       ${b.refunded ? `<p class="tk-lbl" style="margin-top:6px">${tr(`تم رد ${money(b.refunded)} للعميل.`, `${money(b.refunded)} refunded.`)}</p>` : ''}
     </div>
-    <aside class="tk-stub"><span class="tk-lbl">${tr('كود الحجز', 'Booking code')}</span><span class="tk-ref">${esc(b.ref)}</span>${qr}<span class="tk-lbl">${tr('امسح الكود للتحقق من الحجز', 'Scan to verify this booking')}</span>${valid ? `<span class="tk-seal">${ic('check')}${tr('عميل UTravel – حجز مؤكد', 'UTravel customer – confirmed')}</span>` : ''}</aside></div>
-    <footer class="tk-f"><span>${tr('صادرة من منصة UTravel', 'Issued by UTravel')} · ${fmtD(b.paidAt || b.createdAt)}</span><span>${tr('التذكرة دي إثبات إن الحجز اتعمل ودُفع عن طريق المنصة.', 'This ticket proves the booking was made and paid through UTravel.')}</span></footer></article>`;
+    <aside class="tk-stub"><span class="tk-lbl">${tr('كود الحجز', 'Booking code')}</span><span class="tk-ref">${esc(b.ref)}</span>${qr}<span class="tk-lbl">${tr('امسح الكود للتحقق من الحجز', 'Scan to verify this booking')}</span>${valid ? `<span class="tk-seal">${ic('check')}${tr('عميل Travel U – حجز مؤكد', 'Travel U customer – confirmed')}</span>` : ''}</aside></div>
+    <footer class="tk-f"><span>${tr('صادرة من منصة Travel U', 'Issued by Travel U')} · ${fmtD(b.paidAt || b.createdAt)}</span><span>${tr('التذكرة دي إثبات إن الحجز اتعمل ودُفع عن طريق المنصة.', 'This ticket proves the booking was made and paid through Travel U.')}</span></footer></article>`;
   const back = `<article class="tk tk-back" aria-label="${tr('التذكرة – الظهر', 'Ticket – back')}"><div class="tk-wm" style="${wm}"></div>${emb}${micro}
     <div class="tk-main">
       <div class="row between"><b style="color:#1E3F5B;font-size:16px">${tr('تعليمات وملاحظات', 'Instructions & notes')}</b><span class="tk-ref" style="font-size:14px">${esc(b.ref)}</span></div>
       <h3>${ic('info')}${tr('قبل السفر', 'Before you go')}</h3><ul>${steps.map((x) => `<li>${x}</li>`).join('')}</ul>
       ${notes ? `<h3>${ic('doc')}${tr('ملاحظات من الشركة', 'Notes from the company')}</h3><p>${esc(notes)}</p>` : ''}
-      <h3>${ic('refund')}${tr('سياسة الإلغاء (مختصرة)', 'Cancellation policy (short)')}</h3><p>${esc(polShort)}</p><p class="tk-lbl">${tr('طلب الإلغاء بيتعمل من حسابك على UTravel (حجوزاتي ← الحجز ← طلب إلغاء)، والمبلغ بيرجع بنفس طريقة الدفع.', 'Cancel from your UTravel account (My bookings → booking → Request cancellation); refunds go back to the original payment method.')}</p>
-      <div class="tk-proof">${qr}<div><b style="color:#1E3F5B">${tr('إثبات الحجز عن طريق المنصة', 'Proof of booking through UTravel')}</b><p style="margin:2px 0 4px">${tr('الحجز ده اتعمل واتدفع عن طريق منصة UTravel. لأي شك، امسح الكود أو افتح الرابط: هيظهر لك إذا كان الحجز صحيح وساري. أي تذكرة الكود بتاعها مش بيفتح صفحة التحقق على UTravel تعتبر غير صحيحة.', 'This booking was made and paid through UTravel. Scan the code or open the link to check it’s genuine and valid. A ticket whose code doesn’t open the UTravel verification page is not valid.')}</p><span class="tk-url">${esc(url)}</span></div></div>
-      <h3>${ic('phone')}${tr('للتواصل', 'Contacts')}</h3><p>${esc(L(c.name))}: <span dir="ltr">${esc(c.phone || '')}</span> · UTravel: <span dir="ltr">16xxx</span> · <span dir="ltr">support@utravel.eg</span></p>
+      <h3>${ic('refund')}${tr('سياسة الإلغاء (مختصرة)', 'Cancellation policy (short)')}</h3><p>${esc(polShort)}</p><p class="tk-lbl">${tr('طلب الإلغاء بيتعمل من حسابك على Travel U (حجوزاتي ← الحجز ← طلب إلغاء)، والمبلغ بيرجع بنفس طريقة الدفع.', 'Cancel from your Travel U account (My bookings → booking → Request cancellation); refunds go back to the original payment method.')}</p>
+      <div class="tk-proof">${qr}<div><b style="color:#1E3F5B">${tr('إثبات الحجز عن طريق المنصة', 'Proof of booking through Travel U')}</b><p style="margin:2px 0 4px">${tr('الحجز ده اتعمل واتدفع عن طريق منصة Travel U. لأي شك، امسح الكود أو افتح الرابط: هيظهر لك إذا كان الحجز صحيح وساري. أي تذكرة الكود بتاعها مش بيفتح صفحة التحقق على Travel U تعتبر غير صحيحة.', 'This booking was made and paid through Travel U. Scan the code or open the link to check it’s genuine and valid. A ticket whose code doesn’t open the Travel U verification page is not valid.')}</p><span class="tk-url">${esc(url)}</span></div></div>
+      <h3>${ic('phone')}${tr('للتواصل', 'Contacts')}</h3><p>${esc(L(c.name))}: <span dir="ltr">${esc(c.phone || '')}</span> · Travel U: <span dir="ltr">16xxx</span> · <span dir="ltr">support@utravel.eg</span></p>
     </div></article>`;
   return `<style>${TICKET_CSS}</style><div class="tk-wrap" id="ticket">${front}${back}</div>`;
 }
@@ -5423,7 +5426,7 @@ ACTIONS['tk-download'] = (el) => {
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Marcellus&display=swap">
     <style>:root{--f-brand:"Marcellus",Georgia,serif}body{margin:24px;background:#F7F5F0;font-family:"IBM Plex Sans Arabic",Tahoma,sans-serif}.row{display:flex;gap:8px;align-items:center}.between{justify-content:space-between}.small{font-size:13px}svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.ut-logo{display:inline-flex;flex-direction:column;line-height:1}.ut-word{font-family:var(--f-brand);color:#fff;display:inline-flex;align-items:baseline}.ut-t{height:.97em}.ut-tag{font-family:var(--f-brand);color:#E5D3A8;margin-top:.35em;white-space:nowrap}.co-logo{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;color:#fff;font-weight:700;overflow:hidden}.co-logo img{width:100%;height:100%;object-fit:cover}@media print{body{margin:0;background:#fff}@page{size:A4;margin:12mm}}</style>
     </head><body>${ticketHTML(b)}<script>window.onload=()=>setTimeout(()=>window.print(),400)<\/script></body></html>`;
-  download(`UTravel-ticket-${b.ref}.html`, html, 'text/html;charset=utf-8');
+  download(`TravelU-ticket-${b.ref}.html`, html, 'text/html;charset=utf-8');
   toast(tr('تم تنزيل التذكرة. افتحها واطبعها أو احفظها PDF.', 'Ticket downloaded. Open it to print or save as PDF.'));
 };
 
@@ -5459,12 +5462,12 @@ function viewVerify(code) {
   const v = UI.verify, r = v.res;
   const body = !r && !v.err ? `<div class="vf-box"><span class="spin" style="color:var(--teal)"></span><p class="muted">${tr('بنتحقق من الحجز…', 'Checking the booking…')}</p></div>`
     : v.err ? `<div class="vf-box bad">${ic('alert', 'lg')}<h1>${tr('مش قادرين نتحقق دلوقتي', 'Can’t check right now')}</h1><p>${esc(v.err.message || '')}</p></div>`
-    : !r.valid && !r.ref ? `<div class="vf-box bad"><span class="vf-ic">${ic('x', 'lg')}</span><h1>${tr('التذكرة دي مش صحيحة', 'This ticket is not genuine')}</h1><p>${tr('الكود مش مطابق لأي حجز على UTravel. ممكن تكون التذكرة مزوّرة أو الكود اتنسخ غلط. اطلب من العميل يفتح الحجز من حسابه.', 'The code doesn’t match any UTravel booking. The ticket may be forged or the code copied wrongly. Ask the traveller to open the booking in their account.')}</p></div>`
-    : `<div class="vf-box ${r.valid ? 'ok' : 'warn'}"><span class="vf-ic">${ic(r.valid ? 'check' : 'alert', 'lg')}</span><h1>${r.valid ? tr('حجز صحيح ومؤكد على UTravel', 'Genuine, confirmed UTravel booking') : tr('الحجز موجود بس مش ساري', 'Booking found but not valid')}</h1>
+    : !r.valid && !r.ref ? `<div class="vf-box bad"><span class="vf-ic">${ic('x', 'lg')}</span><h1>${tr('التذكرة دي مش صحيحة', 'This ticket is not genuine')}</h1><p>${tr('الكود مش مطابق لأي حجز على Travel U. ممكن تكون التذكرة مزوّرة أو الكود اتنسخ غلط. اطلب من العميل يفتح الحجز من حسابه.', 'The code doesn’t match any Travel U booking. The ticket may be forged or the code copied wrongly. Ask the traveller to open the booking in their account.')}</p></div>`
+    : `<div class="vf-box ${r.valid ? 'ok' : 'warn'}"><span class="vf-ic">${ic(r.valid ? 'check' : 'alert', 'lg')}</span><h1>${r.valid ? tr('حجز صحيح ومؤكد على Travel U', 'Genuine, confirmed Travel U booking') : tr('الحجز موجود بس مش ساري', 'Booking found but not valid')}</h1>
         ${r.valid ? '' : `<p>${tr('حالة الحجز', 'Status')}: <b>${esc(L((BSTAT[r.status] || {}).l || { ar: r.status, en: r.status }))}</b></p>`}
         <dl class="dl vf-dl"><dt>${tr('كود الحجز', 'Booking code')}</dt><dd dir="ltr">${esc(r.ref)}</dd><dt>${tr('الرحلة', 'Trip')}</dt><dd>${esc(L(r.trip))}</dd><dt>${tr('الشركة', 'Operator')}</dt><dd>${esc(L(r.company))}</dd><dt>${tr('السفر', 'Departs')}</dt><dd>${fmtD(r.start, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}</dd><dt>${tr('صاحب الحجز', 'Booked by')}</dt><dd>${esc(r.lead)}</dd><dt>${tr('عدد الأفراد', 'Travellers')}</dt><dd>${r.count}</dd></dl>
         ${r.full && r.travelers ? `<table class="tbl" style="margin-top:10px"><thead><tr><th>#</th><th>${tr('الاسم', 'Name')}</th><th>${tr('السن', 'Age')}</th><th>${tr('الفئة', 'Fare')}</th></tr></thead><tbody>${r.travelers.map((x, i) => `<tr><td>${i + 1}</td><td>${esc(x.name)}</td><td class="num">${esc(x.age)}</td><td>${x.kind === 'child' ? tr('طفل', 'Child') : tr('بالغ', 'Adult')}</td></tr>`).join('')}</tbody></table>` : `<p class="xs muted" style="margin-top:10px">${tr('الأسماء الكاملة بتظهر لصاحب الحجز والشركة المنظمة بس بعد تسجيل الدخول.', 'Full names are shown only to the traveller and the operator when logged in.')}</p>`}</div>`;
-  return publicLayout(`<div class="wrap sec" style="max-width:640px">${body}<p class="small muted" style="text-align:center;margin-top:16px">${tr('صفحة التحقق الرسمية من تذاكر UTravel.', 'The official UTravel ticket check.')}</p></div>`);
+  return publicLayout(`<div class="wrap sec" style="max-width:640px">${body}<p class="small muted" style="text-align:center;margin-top:16px">${tr('صفحة التحقق الرسمية من تذاكر Travel U.', 'The official Travel U ticket check.')}</p></div>`);
 }
 
 /* ---------- 9. Company dashboard (every read goes through the company scope) ---------- */
@@ -5473,7 +5476,7 @@ const coBookings = () => db.bookings.filter((b) => b.companyId === me().companyI
 function coGate(content, title) {
   const c = myCompany();
   if (c.status === 'approved') return null;
-  const msg = { pending: [tr('طلبك قيد المراجعة', 'Your application is under review'), tr('فريق UTravel بيراجع مستنداتك. هنبلغك هنا وعلى البريد أول ما الطلب يتعتمد، وبعدها تقدر تضيف رحلاتك.', 'The UTravel team is reviewing your documents. We’ll notify you here and by email once approved; then you can add trips.'), 'clock'], rejected: [tr('تم رفض الطلب', 'Application declined'), (c.rejectReason ? c.rejectReason + ' — ' : '') + tr('تواصل معنا لو عايز تعيد التقديم.', 'Contact us to reapply.'), 'alert'], suspended: [tr('الحساب موقوف مؤقتًا', 'Account temporarily suspended'), tr('رحلاتك مش ظاهرة للعملاء حاليًا. تواصل مع إدارة المنصة.', 'Your trips are hidden from customers. Contact platform support.'), 'ban'] }[c.status];
+  const msg = { pending: [tr('طلبك قيد المراجعة', 'Your application is under review'), tr('فريق Travel U بيراجع مستنداتك. هنبلغك هنا وعلى البريد أول ما الطلب يتعتمد، وبعدها تقدر تضيف رحلاتك.', 'The Travel U team is reviewing your documents. We’ll notify you here and by email once approved; then you can add trips.'), 'clock'], rejected: [tr('تم رفض الطلب', 'Application declined'), (c.rejectReason ? c.rejectReason + ' — ' : '') + tr('تواصل معنا لو عايز تعيد التقديم.', 'Contact us to reapply.'), 'alert'], suspended: [tr('الحساب موقوف مؤقتًا', 'Account temporarily suspended'), tr('رحلاتك مش ظاهرة للعملاء حاليًا. تواصل مع إدارة المنصة.', 'Your trips are hidden from customers. Contact platform support.'), 'ban'] }[c.status];
   return dashLayout('co', title || tr('لوحة الشركة', 'Company dashboard'), `<div class="card">${empty(msg[2], msg[0], msg[1], `<a class="btn btn-ghost" href="#/co/profile">${tr('راجع ملف الشركة', 'Review company profile')}</a>`)}<div class="card-pad" style="border-top:1px solid var(--line-2)"><h3 style="font-size:15px;margin-bottom:8px">${tr('المستندات المرسلة', 'Submitted documents')}</h3>${(c.docs || []).map((d) => `<div class="row small" style="padding:4px 0">${ic('doc')}${esc(d.name)}</div>`).join('')}</div></div>`);
 }
 function viewCo() {
@@ -5487,7 +5490,7 @@ function viewCo() {
   const myCamps = campaigns().filter((x) => x.companyId === c.id && ['live', 'upcoming'].includes(campaignState(x)));
   return dashLayout('co', tr('نظرة عامة', 'Overview'), `
     ${coRequestsBanner() ? `<div style="margin-bottom:16px">${coRequestsBanner()}</div>` : ''}
-    ${c.platformRating || myCamps.length ? `<div class="card card-pad row wrapx" style="margin-bottom:16px;gap:18px">${c.platformRating ? `<div><small class="muted">${tr('تقييم UTravel لشركتك', 'Your UTravel rating')}</small><div>${pStars(c.platformRating)} <b class="num">${c.platformRating}/5</b></div></div>` : ''}${myCamps.map((x) => `<div class="row" style="gap:8px">${seasonChip(x)}<span class="small"><b style="color:var(--navy)">${esc(L(x.title))}</b> · ${tr(`خصم ${x.percent}٪ على ${x.tripIds.length} رحلة`, `${x.percent}% off ${x.tripIds.length} trips`)} · ${badge(CSTATE, campaignState(x))}</span></div>`).join('')}</div>` : ''}
+    ${c.platformRating || myCamps.length ? `<div class="card card-pad row wrapx" style="margin-bottom:16px;gap:18px">${c.platformRating ? `<div><small class="muted">${tr('تقييم Travel U لشركتك', 'Your Travel U rating')}</small><div>${pStars(c.platformRating)} <b class="num">${c.platformRating}/5</b></div></div>` : ''}${myCamps.map((x) => `<div class="row" style="gap:8px">${seasonChip(x)}<span class="small"><b style="color:var(--navy)">${esc(L(x.title))}</b> · ${tr(`خصم ${x.percent}٪ على ${x.tripIds.length} رحلة`, `${x.percent}% off ${x.tripIds.length} trips`)} · ${badge(CSTATE, campaignState(x))}</span></div>`).join('')}</div>` : ''}
     <div class="kpis">${kpi(tr('إيراد الحجوزات', 'Booking revenue'), money(fin.gross), tr(`صافي لك ${money(fin.net)} بعد عمولة ${effectiveRate(c)}٪`, `Net ${money(fin.net)} after ${effectiveRate(c)}% commission`), 'money', true)}${kpi(tr('إجمالي الحجوزات', 'Total bookings'), bs.filter((b) => b.status !== 'cancelled').length, tr(`${bs.filter((b) => b.status === 'completed').length} مكتمل · ${bs.filter((b) => b.status === 'confirmed').length} مؤكد`, `${bs.filter((b) => b.status === 'completed').length} completed · ${bs.filter((b) => b.status === 'confirmed').length} confirmed`), 'ticket')}${kpi(tr('بانتظار إجراء', 'Pending'), bs.filter((b) => ['pending_payment', 'refund_pending'].includes(b.status)).length, tr('دفع معلق أو طلب استرداد', 'Unpaid or refund requested'), 'clock')}${kpi(tr('الرحلات', 'Trips'), `${trips.filter((t) => t.status === 'active').length} / ${trips.length}`, tr(`نشطة من الإجمالي · ${fmtN(seatsLeft)} مقعد متاح`, `active of total · ${fmtN(seatsLeft)} seats available`), 'map')}</div>
     <div class="grid" style="grid-template-columns:1.6fr 1fr;margin-top:20px;align-items:start" id="co-grid">
       <div class="card"><div class="card-h"><h3>${tr('الإيراد آخر ٦ شهور', 'Revenue, last 6 months')}</h3><span class="small muted">${tr('ج.م', 'EGP')}</span></div><div class="card-pad">${barChart({ labels: m.map((x) => x.label), series: [{ name: tr('إجمالي الحجوزات', 'Gross'), color: '#1E3F5B', values: m.map((x) => x.v) }, { name: tr('صافي بعد العمولة', 'Net after commission'), color: '#3D6C93', values: mNet.map((x) => x.v) }] })}</div></div>
@@ -5692,7 +5695,7 @@ function viewCoDepartures(id) {
   const rows = db.departures.filter((d) => d.tripId === id).map((d) => ({ ...d, si: seatInfo(d) }));
   return dashLayout('co', tr('مواعيد الرحلة', 'Trip departures'), `
     <div class="card card-pad row wrapx between" style="margin-bottom:16px"><div class="row"><img src="${imgSrc(t.images[0])}" alt="" style="width:84px;height:58px;object-fit:cover;border-radius:10px"><div><h3>${esc(L(t.title))}</h3><div class="small muted row" style="gap:10px">${badge(TSTAT, t.status)} ${nightsLabel(t.days)}</div></div></div><div class="row"><a class="btn btn-ghost btn-sm" href="#/co/trip/${t.id}/edit">${ic('edit')}${tr('تعديل الرحلة', 'Edit trip')}</a><button class="btn btn-primary btn-sm" data-a="dep-open" data-trip="${t.id}">${ic('plus')}${tr('موعد جديد', 'New departure')}</button></div></div>
-    ${t.status === 'pending' ? `<div class="callout warn" style="margin-bottom:16px">${ic('clock')}<div>${tr('الرحلة دي اترفضت قبل كده من الإدارة واتعدلت، فهي بتتراجع تاني قبل ما تظهر للعملاء.', 'This trip was rejected by UTravel and has been edited, so it’s being reviewed again before it goes live.')}</div></div>` : ''}
+    ${t.status === 'pending' ? `<div class="callout warn" style="margin-bottom:16px">${ic('clock')}<div>${tr('الرحلة دي اترفضت قبل كده من الإدارة واتعدلت، فهي بتتراجع تاني قبل ما تظهر للعملاء.', 'This trip was rejected by Travel U and has been edited, so it’s being reviewed again before it goes live.')}</div></div>` : ''}
     ${dataTable({ id: 'codeps-' + id, rows, defaultSort: 'start', defaultDir: 'asc', search: false, emptyIcon: 'cal', emptyTitle: tr('مفيش مواعيد لسه', 'No departures yet'), emptyText: tr('أضف أول موعد بسعره وعدد مقاعده علشان العملاء يقدروا يحجزوا.', 'Add the first date with its price and seats so customers can book.'),
       filters: [{ key: 'when', label: tr('كل المواعيد', 'All dates'), options: [['up', tr('القادمة', 'Upcoming')], ['past', tr('السابقة', 'Past')]], test: (r, v) => (v === 'up' ? new Date(r.start) > TODAY : new Date(r.start) <= TODAY) }],
       cols: [{ key: 'start', label: tr('السفر', 'Departs'), render: (r) => `<b style="color:var(--navy)">${fmtD(r.start, { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' })}</b>` }, { key: 'end', label: tr('العودة', 'Returns'), render: (r) => fmtD(r.end) }, { key: 'price', label: tr('السعر للفرد', 'Per person'), render: (r) => `<span class="num">${money(r.price)}</span>` }, { key: 'meetAt', label: (t.meet && t.meet.mode) === 'flight' ? tr('الطيارة / الوصول للمطار', 'Flight / at airport') : tr('التجمع', 'Meeting'), render: (r) => r.flightAt ? `<span class="num">${fmtTime(new Date(r.flightAt))}</span>${r.flightNo ? ` <small class="faint" dir="ltr">${esc(r.flightNo)}</small>` : ''}<div class="xs muted">${tr('في المطار', 'at airport')} ${fmtTime(new Date(r.meetAt))}</div>` : r.meetAt ? `<span class="num">${fmtTime(new Date(r.meetAt))}</span>` : `<span class="xs" style="color:var(--warn)">${tr('لسه متحددش', 'Not set')}</span>` }, { key: 'seats', label: tr('الإجمالي', 'Total seats'), render: (r) => `<span class="num">${r.seats}</span>` }, { key: 'booked', label: tr('محجوز', 'Booked'), sortVal: (r) => r.si.booked, render: (r) => `<span class="num">${r.si.booked}</span>${r.si.held ? `<div class="xs" style="color:var(--warn)">+${r.si.held} ${tr('معلق', 'on hold')}</div>` : ''}` }, { key: 'remaining', label: tr('متبقي', 'Left'), sortVal: (r) => r.si.remaining, render: (r) => `<b class="num" style="color:${r.si.remaining <= 3 ? 'var(--bad)' : 'var(--teal-700)'}">${r.si.remaining}</b>` }, { key: 'status', label: tr('حالة الحجز', 'Booking status'), render: (r) => badge(DSTAT, r.status === 'open' && r.si.remaining === 0 ? 'full' : r.status) },
@@ -5803,7 +5806,7 @@ function viewCoFinance() {
   const rows = coBookings().filter((b) => ['paid', 'partially_refunded', 'refunded'].includes(b.paymentStatus) && retained(b) > 0).map((b) => ({ ...b, net: retained(b) - b.commission, dep: depById(b.departureId).start }));
   return dashLayout('co', tr('المستحقات', 'Earnings'), `<div class="kpis">${kpi(tr('مستحق للتحويل', 'Payable to you'), money(f.payable), tr('من رحلات انتهت ولم تُسوَّ بعد', 'From finished trips not yet settled'), 'wallet', true)}${kpi(tr('محجوز لحين السفر', 'Held until travel'), money(f.escrow), tr('صافي حجوزات رحلات لم تتم بعد', 'Net of trips that haven’t happened yet'), 'lock')}${kpi(tr('تم تحويله', 'Paid out'), money(f.settled), tr(`${sts.length} تسوية`, `${sts.length} settlements`), 'check')}${kpi(tr('عمولة المنصة', 'Platform commission'), money(f.commission), tr(`نسبة ${effectiveRate(c)}٪ ${c.commission != null ? '(نسبة خاصة)' : ''}`, `${effectiveRate(c)}% rate ${c.commission != null ? '(custom)' : ''}`), 'money')}</div>
   <div class="grid g2" style="margin-top:20px;align-items:start"><div class="card"><div class="card-h"><h3>${tr('التسويات', 'Settlements')}</h3></div>${sts.length ? `<div class="tbl-wrap"><table class="tbl"><thead><tr><th>${tr('التاريخ', 'Date')}</th><th>${tr('البيان', 'Note')}</th><th>${tr('الطريقة', 'Method')}</th><th>${tr('المبلغ', 'Amount')}</th></tr></thead><tbody>${sts.map((s) => `<tr><td>${fmtD(s.createdAt)}</td><td>${esc(s.note)}</td><td>${esc(s.method)}</td><td class="num"><b>${money(s.amount)}</b></td></tr>`).join('')}</tbody></table></div>` : `<p class="card-pad muted">${tr('لا توجد تسويات بعد.', 'No settlements yet.')}</p>`}</div>
-  <div class="card card-pad"><h3>${tr('إزاي بتتحسب المستحقات؟', 'How earnings work')}</h3><ul class="ticklist tick-ok small" style="margin-top:10px"><li>${ic('check')}${tr('العميل بيدفع للمنصة، والمبلغ بيفضل محجوز لحد انتهاء الرحلة.', 'Customers pay the platform; the money is held until the trip ends.')}</li><li>${ic('check')}${tr(`المنصة بتخصم عمولة ${effectiveRate(c)}٪ من قيمة الحجز بعد أي استرداد.`, `UTravel deducts ${effectiveRate(c)}% from the booking value after any refund.`)}</li><li>${ic('check')}${tr('الصافي بيتحوّل لحساب الشركة في تسوية دورية.', 'The net amount is paid to you in periodic settlements.')}</li></ul></div></div>
+  <div class="card card-pad"><h3>${tr('إزاي بتتحسب المستحقات؟', 'How earnings work')}</h3><ul class="ticklist tick-ok small" style="margin-top:10px"><li>${ic('check')}${tr('العميل بيدفع للمنصة، والمبلغ بيفضل محجوز لحد انتهاء الرحلة.', 'Customers pay the platform; the money is held until the trip ends.')}</li><li>${ic('check')}${tr(`المنصة بتخصم عمولة ${effectiveRate(c)}٪ من قيمة الحجز بعد أي استرداد.`, `Travel U deducts ${effectiveRate(c)}% from the booking value after any refund.`)}</li><li>${ic('check')}${tr('الصافي بيتحوّل لحساب الشركة في تسوية دورية.', 'The net amount is paid to you in periodic settlements.')}</li></ul></div></div>
   <div style="margin-top:20px">${dataTable({ id: 'cofin', title: tr('العمولة لكل حجز', 'Commission per booking'), rows, defaultSort: 'createdAt', export: true, exportName: 'earnings', searchText: (r) => r.ref, cols: [{ key: 'ref', label: tr('الحجز', 'Ref'), render: (r) => `<span class="ref">${r.ref}</span>` }, { key: 'dep', label: tr('الموعد', 'Departure'), render: (r) => fmtD(r.dep) }, { key: 'total', label: tr('القيمة', 'Value'), sortVal: retained, render: (r) => `<span class="num">${money(retained(r))}</span>`, csv: retained }, { key: 'commission', label: tr('العمولة', 'Commission'), render: (r) => `<span class="num">${money(r.commission)}</span> <span class="xs faint">${r.commissionRate}٪</span>` }, { key: 'net', label: tr('الصافي', 'Net'), render: (r) => `<b class="num">${money(r.net)}</b>` }, { key: 'status', label: tr('الحالة', 'Status'), render: (r) => badge(BSTAT, r.status) }] })}</div>`);
 }
 
@@ -5872,7 +5875,7 @@ function viewAdCompanies() {
   UI.tableState.adco = UI.tableState.adco || { q: '', sort: 'createdAt', dir: 'desc', page: 0, f: db.companies.some((c) => c.status === 'pending') ? { status: 'pending' } : {} };
   return dashLayout('admin', tr('الشركات', 'Companies'), dataTable({ id: 'adco', rows, searchText: (r) => r._n + ' ' + r.email + ' ' + r.license, emptyIcon: 'building',
     filters: [{ key: 'status', label: tr('كل الحالات', 'All statuses'), options: Object.entries(CSTAT).map(([k, v]) => [k, L(v.l)]), test: (r, v) => r.status === v }],
-    cols: [{ key: '_n', label: tr('الشركة', 'Company'), render: (r) => `<div class="row">${coLogo(r, 'md')}<div><b style="color:var(--navy)">${esc(r._n)}</b><div class="xs muted">${esc(L(r.city))} · ${esc(r.email)}</div></div></div>` }, { key: 'status', label: tr('الحالة', 'Status'), render: (r) => badge(CSTAT, r.status) }, { key: 'platformRating', label: tr('تقييم UTravel (١–٥)', 'UTravel rating (1–5)'), sortVal: (r) => +r.platformRating || 0, render: (r) => r.status === 'approved' || r.status === 'suspended' ? rateInput(r) : `<span class="faint small">${tr('بعد الاعتماد', 'After approval')}</span>` }, { key: 'trips', label: tr('الرحلات', 'Trips'), render: (r) => `<span class="num">${r.trips}</span>` }, { key: 'gross', label: tr('قيمة الحجوزات', 'Booking value'), sortVal: (r) => r.fin.gross, render: (r) => `<span class="num">${money(r.fin.gross)}</span>` }, { key: 'commission', label: tr('العمولة', 'Rate'), sortVal: (r) => effectiveRate(r), render: (r) => `${effectiveRate(r)}٪${r.commission != null ? ` <span class="badge b-teal" style="padding:0 6px">${tr('خاصة', 'custom')}</span>` : ''}` }, { key: 'createdAt', label: tr('التسجيل', 'Joined'), render: (r) => `<span class="small">${fmtD(r.createdAt)}</span>` },
+    cols: [{ key: '_n', label: tr('الشركة', 'Company'), render: (r) => `<div class="row">${coLogo(r, 'md')}<div><b style="color:var(--navy)">${esc(r._n)}</b><div class="xs muted">${esc(L(r.city))} · ${esc(r.email)}</div></div></div>` }, { key: 'status', label: tr('الحالة', 'Status'), render: (r) => badge(CSTAT, r.status) }, { key: 'platformRating', label: tr('تقييم Travel U (١–٥)', 'Travel U rating (1–5)'), sortVal: (r) => +r.platformRating || 0, render: (r) => r.status === 'approved' || r.status === 'suspended' ? rateInput(r) : `<span class="faint small">${tr('بعد الاعتماد', 'After approval')}</span>` }, { key: 'trips', label: tr('الرحلات', 'Trips'), render: (r) => `<span class="num">${r.trips}</span>` }, { key: 'gross', label: tr('قيمة الحجوزات', 'Booking value'), sortVal: (r) => r.fin.gross, render: (r) => `<span class="num">${money(r.fin.gross)}</span>` }, { key: 'commission', label: tr('العمولة', 'Rate'), sortVal: (r) => effectiveRate(r), render: (r) => `${effectiveRate(r)}٪${r.commission != null ? ` <span class="badge b-teal" style="padding:0 6px">${tr('خاصة', 'custom')}</span>` : ''}` }, { key: 'createdAt', label: tr('التسجيل', 'Joined'), render: (r) => `<span class="small">${fmtD(r.createdAt)}</span>` },
       { key: '', label: '', sort: false, render: (r) => `<div class="row" style="gap:6px;justify-content:flex-end">${r.status === 'pending' ? `<button class="btn btn-ok-soft btn-sm" data-a="co-approve" data-id="${r.id}">${ic('check')}${tr('اعتماد', 'Approve')}</button><button class="btn btn-danger-soft btn-sm" data-a="co-reject" data-id="${r.id}">${tr('رفض', 'Reject')}</button>` : ''}<button class="btn btn-ghost btn-sm" data-a="co-view" data-id="${r.id}">${tr('عرض', 'View')}</button>${r.status === 'approved' ? `<button class="icon-btn" data-a="co-suspend" data-id="${r.id}" title="${tr('إيقاف', 'Suspend')}" aria-label="${tr('إيقاف', 'Suspend')}">${ic('ban')}</button>` : r.status === 'suspended' ? `<button class="btn btn-soft btn-sm" data-a="co-activate" data-id="${r.id}">${tr('تفعيل', 'Activate')}</button>` : ''}</div>` }] }));
 }
 ACTIONS['co-approve'] = async (el) => {
@@ -5888,7 +5891,7 @@ ACTIONS['co-reject'] = async (el) => {
   tx((d) => { const x = byId(d.companies, c.id); x.status = 'rejected'; x.rejectReason = reason; notify(d, 'company:' + c.id, { ar: 'تم رفض الطلب', en: 'Application declined' }, { ar: reason || 'تواصل معنا للتفاصيل.', en: reason || 'Contact us for details.' }, '#/co'); logAct(d, `تم رفض ${x.name.ar}`, `${x.name.en} rejected`); });
   closeModal(); toast(tr('تم رفض الطلب.', 'Application rejected.')); render();
 };
-ACTIONS['co-suspend'] = async (el) => { const c = compById(el.dataset.id); if (!(await confirmDialog({ title: tr('إيقاف الشركة؟', 'Suspend company?'), text: tr('كل رحلات الشركة هتختفي من الموقع، والحجوزات الحالية هتفضل كما هي.', 'All its trips disappear from the site; existing bookings stay as they are.'), ok: tr('إيقاف', 'Suspend'), danger: true }))) return; tx((d) => { byId(d.companies, c.id).status = 'suspended'; notify(d, 'company:' + c.id, { ar: 'تم إيقاف الحساب', en: 'Account suspended' }, { ar: 'تواصل مع إدارة UTravel.', en: 'Contact UTravel support.' }, '#/co'); }); closeModal(); toast(tr('تم إيقاف الشركة.', 'Company suspended.')); render(); };
+ACTIONS['co-suspend'] = async (el) => { const c = compById(el.dataset.id); if (!(await confirmDialog({ title: tr('إيقاف الشركة؟', 'Suspend company?'), text: tr('كل رحلات الشركة هتختفي من الموقع، والحجوزات الحالية هتفضل كما هي.', 'All its trips disappear from the site; existing bookings stay as they are.'), ok: tr('إيقاف', 'Suspend'), danger: true }))) return; tx((d) => { byId(d.companies, c.id).status = 'suspended'; notify(d, 'company:' + c.id, { ar: 'تم إيقاف الحساب', en: 'Account suspended' }, { ar: 'تواصل مع إدارة Travel U.', en: 'Contact Travel U support.' }, '#/co'); }); closeModal(); toast(tr('تم إيقاف الشركة.', 'Company suspended.')); render(); };
 ACTIONS['co-activate'] = (el) => { tx((d) => { byId(d.companies, el.dataset.id).status = 'approved'; notify(d, 'company:' + el.dataset.id, { ar: 'تم تفعيل الحساب', en: 'Account reactivated' }, { ar: 'رحلاتك ظاهرة للعملاء مرة أخرى.', en: 'Your trips are visible again.' }, '#/co'); }); toast(tr('تم تفعيل الشركة.', 'Company activated.')); render(); };
 ACTIONS['co-view'] = (el) => {
   const c = compById(el.dataset.id), f = companyFinance(c.id), r = companyRating(c.id), trips = db.trips.filter((t) => t.companyId === c.id);
@@ -5902,10 +5905,10 @@ ACTIONS['adco-save'] = () => $('#adco-form').requestSubmit();
 FORMS['ad-co-edit'] = (f) => { const d = validate(f, { name_ar: ['req'], phone: ['req', 'phone'], email: ['req', 'email'], commission: ['pct'] }); if (!d) return; tx((x) => { const c = byId(x.companies, f.dataset.id); Object.assign(c, { name: { ar: d.name_ar, en: d.name_en || d.name_ar }, phone: d.phone, email: d.email, license: d.license, commission: d.commission === '' ? null : +d.commission }); }); closeModal(); toast(tr('تم حفظ بيانات الشركة.', 'Company saved.')); render(); };
 
 /* Rehlaty's own 1–5 rating of a company — shown to customers in recommendations */
-const rateInput = (c) => `<div class="row" style="gap:6px;flex-wrap:nowrap"><span class="rate-in" role="radiogroup" aria-label="${tr('تقييم UTravel لـ ', 'UTravel rating for ')}${esc(L(c.name))}">${[1, 2, 3, 4, 5].map((n) => `<button type="button" class="${n <= (+c.platformRating || 0) ? 'on' : ''}" data-a="co-rate" data-id="${c.id}" data-v="${n}" role="radio" aria-checked="${n === +c.platformRating}" title="${n} ${tr('من ٥', 'of 5')}"><svg viewBox="0 0 24 24">${starPath}</svg></button>`).join('')}</span>${c.platformRating ? `<b class="num small" style="color:var(--navy)">${c.platformRating}</b><button class="btn-link xs" data-a="co-rate" data-id="${c.id}" data-v="0">${tr('مسح', 'Clear')}</button>` : `<span class="xs faint">${tr('غير مقيّمة', 'Unrated')}</span>`}</div>`;
+const rateInput = (c) => `<div class="row" style="gap:6px;flex-wrap:nowrap"><span class="rate-in" role="radiogroup" aria-label="${tr('تقييم Travel U لـ ', 'Travel U rating for ')}${esc(L(c.name))}">${[1, 2, 3, 4, 5].map((n) => `<button type="button" class="${n <= (+c.platformRating || 0) ? 'on' : ''}" data-a="co-rate" data-id="${c.id}" data-v="${n}" role="radio" aria-checked="${n === +c.platformRating}" title="${n} ${tr('من ٥', 'of 5')}"><svg viewBox="0 0 24 24">${starPath}</svg></button>`).join('')}</span>${c.platformRating ? `<b class="num small" style="color:var(--navy)">${c.platformRating}</b><button class="btn-link xs" data-a="co-rate" data-id="${c.id}" data-v="0">${tr('مسح', 'Clear')}</button>` : `<span class="xs faint">${tr('غير مقيّمة', 'Unrated')}</span>`}</div>`;
 ACTIONS['co-rate'] = (el) => {
   const v = +el.dataset.v || null, c = compById(el.dataset.id);
-  tx((d) => { const x = byId(d.companies, c.id); x.platformRating = v; if (v) notify(d, 'company:' + c.id, { ar: 'تقييم UTravel لشركتك', en: 'Your UTravel rating' }, { ar: `قيّم فريق UTravel شركتك بـ ${v} من ٥. التقييم بيظهر للعملاء في الترشيحات.`, en: `The UTravel team rated your company ${v} of 5. It appears in customer recommendations.` }, '#/co'); logAct(d, `تقييم UTravel لـ ${x.name.ar}: ${v || 'بدون'}`, `UTravel rating for ${x.name.en}: ${v || 'cleared'}`); });
+  tx((d) => { const x = byId(d.companies, c.id); x.platformRating = v; if (v) notify(d, 'company:' + c.id, { ar: 'تقييم Travel U لشركتك', en: 'Your Travel U rating' }, { ar: `قيّم فريق Travel U شركتك بـ ${v} من ٥. التقييم بيظهر للعملاء في الترشيحات.`, en: `The Travel U team rated your company ${v} of 5. It appears in customer recommendations.` }, '#/co'); logAct(d, `تقييم Travel U لـ ${x.name.ar}: ${v || 'بدون'}`, `Travel U rating for ${x.name.en}: ${v || 'cleared'}`); });
   toast(v ? tr(`تم تقييم ${esc(L(c.name))} بـ ${v} من ٥.`, `${esc(L(c.name))} rated ${v} of 5.`) : tr('تم مسح التقييم.', 'Rating cleared.'));
   const y = scrollY; render(); scrollTo(0, y);
 };
@@ -6181,14 +6184,14 @@ function render() {
     if (m.guard !== 'guest' && r === 'guest') { return go('#/login?next=' + encodeURIComponent('#' + h)); }
     if (m.guard !== 'guest' && m.guard !== r) {
       // RBAC: a role can only see its own area
-      document.title = tr('غير مسموح | UTravel', 'Not allowed | UTravel');
+      document.title = tr('غير مسموح | Travel U', 'Not allowed | Travel U');
       $('#app').innerHTML = publicLayout(`<div class="wrap sec">${empty('lock', tr('الصفحة دي مش متاحة لحسابك', 'This page isn’t available for your account'), tr('كل نوع حساب ليه لوحة خاصة بيه.', 'Each account type has its own dashboard.'), `<a class="btn btn-primary" href="${homeFor(me())}">${tr('روح للوحة بتاعتك', 'Go to your dashboard')}</a>`)}</div>`);
       return;
     }
   }
   if (path !== LAST_PATH) { UI.mnav = false; UI.side = false; UI.menu = null; UI.filtersOpen = false; closeModal(); if (!path.startsWith('/book')) { if (UI.co && UI.co.done) UI.co = null; } }
   $('#app').innerHTML = m ? m.fn(m.p) : viewNotFound();
-  const h1 = $('#app h1'); document.title = (h1 ? h1.textContent.trim().slice(0, 60) + ' | ' : '') + tr('UTravel', 'UTravel');
+  const h1 = $('#app h1'); document.title = (h1 ? h1.textContent.trim().slice(0, 60) + ' | ' : '') + tr('Travel U', 'Travel U');
   if (path !== LAST_PATH) { scrollTo(0, 0); LAST_PATH = path; }
   tickHold();
   ofcMount();
@@ -6197,12 +6200,12 @@ function render() {
 window.addEventListener('hashchange', () => { if (db) render(); });
 function bootScreen(inner) { $('#app').innerHTML = `<main style="min-height:100vh;display:grid;place-items:center;padding:24px;text-align:center"><div class="stack" style="max-width:440px;align-items:center;display:flex;flex-direction:column">${brandLogo({ tagline: true, cls: 'ut-lg' })}${inner}</div></main>`; }
 async function boot() {
-  if (CLOUD_MISSING && !navigator.onLine) return bootScreen(`<h2 style="font-size:20px">${tr('مفيش اتصال بالإنترنت', 'You’re offline')}</h2><p class="muted">${tr('UTravel محتاج إنترنت علشان يعرض الرحلات المتاحة والأسعار الحالية. اتصل بالإنترنت وحاول تاني.', 'UTravel needs a connection to show current trips and prices. Connect and try again.')}</p><button class="btn btn-primary" onclick="location.reload()">${tr('حاول تاني', 'Try again')}</button>`);
+  if (CLOUD_MISSING && !navigator.onLine) return bootScreen(`<h2 style="font-size:20px">${tr('مفيش اتصال بالإنترنت', 'You’re offline')}</h2><p class="muted">${tr('Travel U محتاج إنترنت علشان يعرض الرحلات المتاحة والأسعار الحالية. اتصل بالإنترنت وحاول تاني.', 'Travel U needs a connection to show current trips and prices. Connect and try again.')}</p><button class="btn btn-primary" onclick="location.reload()">${tr('حاول تاني', 'Try again')}</button>`);
   if (CLOUD_MISSING) return bootScreen(`<h2 style="font-size:20px">${tr('تعذر تحميل مكتبة الاتصال بالسيرفر', 'Couldn’t load the server library')}</h2><p class="muted">${tr('غالبًا مشكلة في الإنترنت أو مانع إعلانات. حدّث الصفحة.', 'Usually a connection problem or an ad blocker. Refresh the page.')}</p><div class="row"><button class="btn btn-primary" onclick="location.reload()">${tr('حاول تاني', 'Try again')}</button><a class="btn btn-ghost" href="?demo=1">${tr('افتح العرض التجريبي', 'Open the offline demo')}</a></div>`);
   if (CLOUD) {
     bootScreen(`<span class="spin" style="color:var(--teal);width:28px;height:28px;margin-top:8px"></span><p class="muted">${tr('جاري تحميل الرحلات…', 'Loading trips…')}</p>`);
     try { await loadCloud(); }
-    catch (e) { console.error(e); if (!navigator.onLine) return bootScreen(`<h2 style="font-size:20px">${tr('مفيش اتصال بالإنترنت', 'You’re offline')}</h2><p class="muted">${tr('UTravel محتاج إنترنت علشان يعرض الرحلات المتاحة والأسعار الحالية. اتصل بالإنترنت وحاول تاني.', 'UTravel needs a connection to show current trips and prices. Connect and try again.')}</p><button class="btn btn-primary" onclick="location.reload()">${tr('حاول تاني', 'Try again')}</button>`); return bootScreen(`<h2 style="font-size:20px">${tr('السيرفر مش بيرد دلوقتي', 'The server isn’t responding')}</h2><p class="muted">${esc(cloudMsg(e))}</p><div class="row"><button class="btn btn-primary" onclick="location.reload()">${tr('حاول تاني', 'Try again')}</button><a class="btn btn-ghost" href="?demo=1">${tr('افتح العرض التجريبي', 'Open the offline demo')}</a></div>`); }
+    catch (e) { console.error(e); if (!navigator.onLine) return bootScreen(`<h2 style="font-size:20px">${tr('مفيش اتصال بالإنترنت', 'You’re offline')}</h2><p class="muted">${tr('Travel U محتاج إنترنت علشان يعرض الرحلات المتاحة والأسعار الحالية. اتصل بالإنترنت وحاول تاني.', 'Travel U needs a connection to show current trips and prices. Connect and try again.')}</p><button class="btn btn-primary" onclick="location.reload()">${tr('حاول تاني', 'Try again')}</button>`); return bootScreen(`<h2 style="font-size:20px">${tr('السيرفر مش بيرد دلوقتي', 'The server isn’t responding')}</h2><p class="muted">${esc(cloudMsg(e))}</p><div class="row"><button class="btn btn-primary" onclick="location.reload()">${tr('حاول تاني', 'Try again')}</button><a class="btn btn-ghost" href="?demo=1">${tr('افتح العرض التجريبي', 'Open the offline demo')}</a></div>`); }
     if (RECOVERY_IN_URL && AUTH_UID) { RESET.recovering = AUTH_UID; history.replaceState(null, '', location.pathname + location.search + '#/reset-password'); }
     else if (RECOVERY_ERROR_IN_URL) history.replaceState(null, '', location.pathname + location.search + '#/forgot?expired=1');
   } else { initDB(); if (SESSION && !me()) setSession(null); try { tx((d) => runLocalReminders(d)); } catch (e) { console.warn(e); } }

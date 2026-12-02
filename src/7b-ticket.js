@@ -1,6 +1,6 @@
 
 /* ---------- 7b. Trip ticket (front + back), QR verification page, trip-day reminders card ----------
-   The ticket is proof of a booking made through UTravel. Anti-forgery: a QR with the booking's secret
+   The ticket is proof of a booking made through Travel U. Anti-forgery: a QR with the booking's secret
    token that opens #/verify/<ref>.<token> (checked on the server), a watermark built from the booking
    code, and micro-text along the edges. */
 const TICKET_CSS = `
@@ -13,7 +13,7 @@ const TICKET_CSS = `
 .tk-micro{position:absolute;inset-inline:0;height:12px;font:600 7px/12px ui-monospace,Menlo,monospace;letter-spacing:.18em;color:#9B8656;white-space:nowrap;overflow:hidden;opacity:.85;direction:ltr;text-align:left}
 .tk-micro.t{top:0}.tk-micro.b{bottom:0}
 .tk-h{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 24px 16px;background:linear-gradient(120deg,#14212D,#1E3F5B 62%,#2B5A80);color:#fff;margin-top:12px}
-.tk-h .ut-word{font-size:30px}.tk-h .ut-tag{font-size:11px}
+.tk-h .ut-logo{display:inline-flex;line-height:1}.tk-h .ut-word{display:inline-flex;font-size:28px}.tk-h .ut-word svg{display:block}.tk .ut-dark{--ut-navy:#F7F5F0;--ut-cream:#1E3F5B;--ut-tag:#EBD9B3}
 .tk-kind{text-align:center;font-size:12px;letter-spacing:.14em;color:#E5D3A8;text-transform:uppercase}
 .tk-kind b{display:block;font-size:18px;letter-spacing:0;color:#fff;text-transform:none}
 .tk-co{display:flex;align-items:center;gap:10px;font-weight:700;font-size:14px;text-align:end}
@@ -61,13 +61,13 @@ const TICKET_CSS = `
 @media (max-width:640px){.tk{font-size:13px;border-radius:18px}.tk-body{grid-template-columns:1fr}.tk-stub{border-inline-start:0;border-top:2px dashed #D9CDB2;flex-direction:row;flex-wrap:wrap;justify-content:center}.tk-stub::before,.tk-stub::after{display:none}.tk-grid{grid-template-columns:1fr 1fr}.tk-sum{grid-template-columns:1fr 1fr}.tk-h{flex-wrap:wrap;padding:14px 16px}.tk-h .ut-word{font-size:24px}.tk-main{padding:14px 14px 12px}.tk-co{text-align:start}.tk table{font-size:12px}.tk-f{flex-direction:column;align-items:flex-start;padding:10px 14px 20px}}
 @media print{.tk{box-shadow:none;border:1px solid #D9CDB2;break-inside:avoid}.tk-back{break-before:page}.tk-h,.tk-sum .tot,.tk-meet .tk-ic{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 `;
-/** background watermark: the booking code + UTravel repeated diagonally (unique to each ticket) */
+/** background watermark: the booking code + Travel U repeated diagonally (unique to each ticket) */
 function tkWatermark(b) {
-  const txt = `UTravel · ${b.ref} · UTravel`;
+  const txt = `Travel U · ${b.ref} · Travel U`;
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="360" height="150"><defs><pattern id="g" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M0 12 Q6 0 12 12 T24 12" fill="none" stroke="#C8A96E" stroke-opacity=".16" stroke-width=".7"/></pattern></defs><rect width="360" height="150" fill="url(#g)"/><text x="10" y="92" transform="rotate(-16 180 75)" font-family="Georgia,serif" font-size="17" font-weight="700" fill="#1E3F5B" fill-opacity=".055" letter-spacing="2">${txt}</text></svg>`;
   return `background-image:url('data:image/svg+xml;utf8,${encodeURIComponent(svg).replace(/'/g, '%27')}')`;
 }
-const tkMicro = (b) => Array(14).fill(`UTRAVEL · VERIFIED BOOKING · ${b.ref} · `).join('');
+const tkMicro = (b) => Array(14).fill(`TRAVEL U · VERIFIED BOOKING · ${b.ref} · `).join('');
 function tkMeetBlock(t, d) {
   const mi = meetInfo(t, d);
   if (mi.mode === 'flight') {
@@ -91,7 +91,7 @@ function ticketHTML(b) {
   const steps = mi.mode === 'flight'
     ? [tr('اوصل المطار قبل ميعاد الطيارة بـ٣ ساعات على الأقل، ومعاك بطاقة الرقم القومي أو جواز السفر لكل مسافر.', 'Reach the airport at least 3 hours before take‑off with ID or passport for every traveller.'), tr('اتوجه لصالة السفر المكتوبة على التذكرة، ومندوب الشركة هيقابلك عند كاونتر السفر.', 'Go to the terminal on your ticket; the company rep meets you at check‑in.')]
     : [tr('اوصل نقطة التجمع قبل الميعاد بربع ساعة على الأقل. الأتوبيس بيتحرك في ميعاده.', 'Be at the meeting point at least 15 minutes early. The coach leaves on time.'), tr('خلي معاك بطاقة الرقم القومي لكل مسافر بالغ، وشهادة ميلاد أو صورة منها للأطفال.', 'Carry ID for every adult and a birth certificate (or copy) for children.')];
-  steps.push(tr('اعرض التذكرة (مطبوعة أو على الموبايل) على مشرف الرحلة علشان يمسح الكود.', 'Show this ticket (printed or on your phone) so the host can scan the code.'), tr('أي تغيير في الميعاد بيوصلك كإشعار على المنصة. التذكير بيوصلك قبل الرحلة بيوم ويوم الرحلة.', 'Any change is sent to you on UTravel; you’re reminded the day before and on the day.'));
+  steps.push(tr('اعرض التذكرة (مطبوعة أو على الموبايل) على مشرف الرحلة علشان يمسح الكود.', 'Show this ticket (printed or on your phone) so the host can scan the code.'), tr('أي تغيير في الميعاد بيوصلك كإشعار على المنصة. التذكير بيوصلك قبل الرحلة بيوم ويوم الرحلة.', 'Any change is sent to you on Travel U; you’re reminded the day before and on the day.'));
   const front = `<article class="tk tk-front" aria-label="${tr('التذكرة – الوجه', 'Ticket – front')}"><div class="tk-wm" style="${wm}"></div>${emb}${micro}${voidStamp}
     <header class="tk-h">${brandLogo({ variant: 'dark', tagline: true })}<div class="tk-kind">${tr('تذكرة رحلة', 'Trip ticket')}<b>${tr('إثبات حجز', 'Booking proof')}</b></div><div class="tk-co">${coLogo(c)}<div>${esc(L(c.name))}<small>${tr('الشركة المنظمة', 'Tour operator')} · <span dir="ltr">${esc(c.phone || '')}</span></small></div></div></header>
     <div class="tk-body"><div class="tk-main">
@@ -104,16 +104,16 @@ function ticketHTML(b) {
       <div class="tk-sum"><div><span class="tk-lbl">${tr('السعر للفرد (بالغ)', 'Per adult')}</span><b class="num">${money(b.unitPrice)}</b></div><div><span class="tk-lbl">${b.discount ? tr('الخصم', 'Discount') : tr('قبل الخصم', 'Subtotal')}</span><b class="num">${b.discount ? '− ' + money(b.discount) : money(b.subtotal || b.total)}</b></div><div class="tot"><span class="tk-lbl">${tr('إجمالي الحجز', 'Booking total')}</span><b class="num">${money(b.total)}</b></div><div class="due ${due ? 'owed' : ''}"><span class="tk-lbl">${tr('المتبقي على العميل', 'Balance due')}</span><b class="num">${due ? money(due) : tr('٠ – مدفوع بالكامل', '0 – paid in full')}</b></div></div>
       ${b.refunded ? `<p class="tk-lbl" style="margin-top:6px">${tr(`تم رد ${money(b.refunded)} للعميل.`, `${money(b.refunded)} refunded.`)}</p>` : ''}
     </div>
-    <aside class="tk-stub"><span class="tk-lbl">${tr('كود الحجز', 'Booking code')}</span><span class="tk-ref">${esc(b.ref)}</span>${qr}<span class="tk-lbl">${tr('امسح الكود للتحقق من الحجز', 'Scan to verify this booking')}</span>${valid ? `<span class="tk-seal">${ic('check')}${tr('عميل UTravel – حجز مؤكد', 'UTravel customer – confirmed')}</span>` : ''}</aside></div>
-    <footer class="tk-f"><span>${tr('صادرة من منصة UTravel', 'Issued by UTravel')} · ${fmtD(b.paidAt || b.createdAt)}</span><span>${tr('التذكرة دي إثبات إن الحجز اتعمل ودُفع عن طريق المنصة.', 'This ticket proves the booking was made and paid through UTravel.')}</span></footer></article>`;
+    <aside class="tk-stub"><span class="tk-lbl">${tr('كود الحجز', 'Booking code')}</span><span class="tk-ref">${esc(b.ref)}</span>${qr}<span class="tk-lbl">${tr('امسح الكود للتحقق من الحجز', 'Scan to verify this booking')}</span>${valid ? `<span class="tk-seal">${ic('check')}${tr('عميل Travel U – حجز مؤكد', 'Travel U customer – confirmed')}</span>` : ''}</aside></div>
+    <footer class="tk-f"><span>${tr('صادرة من منصة Travel U', 'Issued by Travel U')} · ${fmtD(b.paidAt || b.createdAt)}</span><span>${tr('التذكرة دي إثبات إن الحجز اتعمل ودُفع عن طريق المنصة.', 'This ticket proves the booking was made and paid through Travel U.')}</span></footer></article>`;
   const back = `<article class="tk tk-back" aria-label="${tr('التذكرة – الظهر', 'Ticket – back')}"><div class="tk-wm" style="${wm}"></div>${emb}${micro}
     <div class="tk-main">
       <div class="row between"><b style="color:#1E3F5B;font-size:16px">${tr('تعليمات وملاحظات', 'Instructions & notes')}</b><span class="tk-ref" style="font-size:14px">${esc(b.ref)}</span></div>
       <h3>${ic('info')}${tr('قبل السفر', 'Before you go')}</h3><ul>${steps.map((x) => `<li>${x}</li>`).join('')}</ul>
       ${notes ? `<h3>${ic('doc')}${tr('ملاحظات من الشركة', 'Notes from the company')}</h3><p>${esc(notes)}</p>` : ''}
-      <h3>${ic('refund')}${tr('سياسة الإلغاء (مختصرة)', 'Cancellation policy (short)')}</h3><p>${esc(polShort)}</p><p class="tk-lbl">${tr('طلب الإلغاء بيتعمل من حسابك على UTravel (حجوزاتي ← الحجز ← طلب إلغاء)، والمبلغ بيرجع بنفس طريقة الدفع.', 'Cancel from your UTravel account (My bookings → booking → Request cancellation); refunds go back to the original payment method.')}</p>
-      <div class="tk-proof">${qr}<div><b style="color:#1E3F5B">${tr('إثبات الحجز عن طريق المنصة', 'Proof of booking through UTravel')}</b><p style="margin:2px 0 4px">${tr('الحجز ده اتعمل واتدفع عن طريق منصة UTravel. لأي شك، امسح الكود أو افتح الرابط: هيظهر لك إذا كان الحجز صحيح وساري. أي تذكرة الكود بتاعها مش بيفتح صفحة التحقق على UTravel تعتبر غير صحيحة.', 'This booking was made and paid through UTravel. Scan the code or open the link to check it’s genuine and valid. A ticket whose code doesn’t open the UTravel verification page is not valid.')}</p><span class="tk-url">${esc(url)}</span></div></div>
-      <h3>${ic('phone')}${tr('للتواصل', 'Contacts')}</h3><p>${esc(L(c.name))}: <span dir="ltr">${esc(c.phone || '')}</span> · UTravel: <span dir="ltr">16xxx</span> · <span dir="ltr">support@utravel.eg</span></p>
+      <h3>${ic('refund')}${tr('سياسة الإلغاء (مختصرة)', 'Cancellation policy (short)')}</h3><p>${esc(polShort)}</p><p class="tk-lbl">${tr('طلب الإلغاء بيتعمل من حسابك على Travel U (حجوزاتي ← الحجز ← طلب إلغاء)، والمبلغ بيرجع بنفس طريقة الدفع.', 'Cancel from your Travel U account (My bookings → booking → Request cancellation); refunds go back to the original payment method.')}</p>
+      <div class="tk-proof">${qr}<div><b style="color:#1E3F5B">${tr('إثبات الحجز عن طريق المنصة', 'Proof of booking through Travel U')}</b><p style="margin:2px 0 4px">${tr('الحجز ده اتعمل واتدفع عن طريق منصة Travel U. لأي شك، امسح الكود أو افتح الرابط: هيظهر لك إذا كان الحجز صحيح وساري. أي تذكرة الكود بتاعها مش بيفتح صفحة التحقق على Travel U تعتبر غير صحيحة.', 'This booking was made and paid through Travel U. Scan the code or open the link to check it’s genuine and valid. A ticket whose code doesn’t open the Travel U verification page is not valid.')}</p><span class="tk-url">${esc(url)}</span></div></div>
+      <h3>${ic('phone')}${tr('للتواصل', 'Contacts')}</h3><p>${esc(L(c.name))}: <span dir="ltr">${esc(c.phone || '')}</span> · Travel U: <span dir="ltr">16xxx</span> · <span dir="ltr">support@utravel.eg</span></p>
     </div></article>`;
   return `<style>${TICKET_CSS}</style><div class="tk-wrap" id="ticket">${front}${back}</div>`;
 }
@@ -124,7 +124,7 @@ ACTIONS['tk-download'] = (el) => {
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Marcellus&display=swap">
     <style>:root{--f-brand:"Marcellus",Georgia,serif}body{margin:24px;background:#F7F5F0;font-family:"IBM Plex Sans Arabic",Tahoma,sans-serif}.row{display:flex;gap:8px;align-items:center}.between{justify-content:space-between}.small{font-size:13px}svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.ut-logo{display:inline-flex;flex-direction:column;line-height:1}.ut-word{font-family:var(--f-brand);color:#fff;display:inline-flex;align-items:baseline}.ut-t{height:.97em}.ut-tag{font-family:var(--f-brand);color:#E5D3A8;margin-top:.35em;white-space:nowrap}.co-logo{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;color:#fff;font-weight:700;overflow:hidden}.co-logo img{width:100%;height:100%;object-fit:cover}@media print{body{margin:0;background:#fff}@page{size:A4;margin:12mm}}</style>
     </head><body>${ticketHTML(b)}<script>window.onload=()=>setTimeout(()=>window.print(),400)<\/script></body></html>`;
-  download(`UTravel-ticket-${b.ref}.html`, html, 'text/html;charset=utf-8');
+  download(`TravelU-ticket-${b.ref}.html`, html, 'text/html;charset=utf-8');
   toast(tr('تم تنزيل التذكرة. افتحها واطبعها أو احفظها PDF.', 'Ticket downloaded. Open it to print or save as PDF.'));
 };
 
@@ -160,10 +160,10 @@ function viewVerify(code) {
   const v = UI.verify, r = v.res;
   const body = !r && !v.err ? `<div class="vf-box"><span class="spin" style="color:var(--teal)"></span><p class="muted">${tr('بنتحقق من الحجز…', 'Checking the booking…')}</p></div>`
     : v.err ? `<div class="vf-box bad">${ic('alert', 'lg')}<h1>${tr('مش قادرين نتحقق دلوقتي', 'Can’t check right now')}</h1><p>${esc(v.err.message || '')}</p></div>`
-    : !r.valid && !r.ref ? `<div class="vf-box bad"><span class="vf-ic">${ic('x', 'lg')}</span><h1>${tr('التذكرة دي مش صحيحة', 'This ticket is not genuine')}</h1><p>${tr('الكود مش مطابق لأي حجز على UTravel. ممكن تكون التذكرة مزوّرة أو الكود اتنسخ غلط. اطلب من العميل يفتح الحجز من حسابه.', 'The code doesn’t match any UTravel booking. The ticket may be forged or the code copied wrongly. Ask the traveller to open the booking in their account.')}</p></div>`
-    : `<div class="vf-box ${r.valid ? 'ok' : 'warn'}"><span class="vf-ic">${ic(r.valid ? 'check' : 'alert', 'lg')}</span><h1>${r.valid ? tr('حجز صحيح ومؤكد على UTravel', 'Genuine, confirmed UTravel booking') : tr('الحجز موجود بس مش ساري', 'Booking found but not valid')}</h1>
+    : !r.valid && !r.ref ? `<div class="vf-box bad"><span class="vf-ic">${ic('x', 'lg')}</span><h1>${tr('التذكرة دي مش صحيحة', 'This ticket is not genuine')}</h1><p>${tr('الكود مش مطابق لأي حجز على Travel U. ممكن تكون التذكرة مزوّرة أو الكود اتنسخ غلط. اطلب من العميل يفتح الحجز من حسابه.', 'The code doesn’t match any Travel U booking. The ticket may be forged or the code copied wrongly. Ask the traveller to open the booking in their account.')}</p></div>`
+    : `<div class="vf-box ${r.valid ? 'ok' : 'warn'}"><span class="vf-ic">${ic(r.valid ? 'check' : 'alert', 'lg')}</span><h1>${r.valid ? tr('حجز صحيح ومؤكد على Travel U', 'Genuine, confirmed Travel U booking') : tr('الحجز موجود بس مش ساري', 'Booking found but not valid')}</h1>
         ${r.valid ? '' : `<p>${tr('حالة الحجز', 'Status')}: <b>${esc(L((BSTAT[r.status] || {}).l || { ar: r.status, en: r.status }))}</b></p>`}
         <dl class="dl vf-dl"><dt>${tr('كود الحجز', 'Booking code')}</dt><dd dir="ltr">${esc(r.ref)}</dd><dt>${tr('الرحلة', 'Trip')}</dt><dd>${esc(L(r.trip))}</dd><dt>${tr('الشركة', 'Operator')}</dt><dd>${esc(L(r.company))}</dd><dt>${tr('السفر', 'Departs')}</dt><dd>${fmtD(r.start, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}</dd><dt>${tr('صاحب الحجز', 'Booked by')}</dt><dd>${esc(r.lead)}</dd><dt>${tr('عدد الأفراد', 'Travellers')}</dt><dd>${r.count}</dd></dl>
         ${r.full && r.travelers ? `<table class="tbl" style="margin-top:10px"><thead><tr><th>#</th><th>${tr('الاسم', 'Name')}</th><th>${tr('السن', 'Age')}</th><th>${tr('الفئة', 'Fare')}</th></tr></thead><tbody>${r.travelers.map((x, i) => `<tr><td>${i + 1}</td><td>${esc(x.name)}</td><td class="num">${esc(x.age)}</td><td>${x.kind === 'child' ? tr('طفل', 'Child') : tr('بالغ', 'Adult')}</td></tr>`).join('')}</tbody></table>` : `<p class="xs muted" style="margin-top:10px">${tr('الأسماء الكاملة بتظهر لصاحب الحجز والشركة المنظمة بس بعد تسجيل الدخول.', 'Full names are shown only to the traveller and the operator when logged in.')}</p>`}</div>`;
-  return publicLayout(`<div class="wrap sec" style="max-width:640px">${body}<p class="small muted" style="text-align:center;margin-top:16px">${tr('صفحة التحقق الرسمية من تذاكر UTravel.', 'The official UTravel ticket check.')}</p></div>`);
+  return publicLayout(`<div class="wrap sec" style="max-width:640px">${body}<p class="small muted" style="text-align:center;margin-top:16px">${tr('صفحة التحقق الرسمية من تذاكر Travel U.', 'The official Travel U ticket check.')}</p></div>`);
 }

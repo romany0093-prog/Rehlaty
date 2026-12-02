@@ -1,8 +1,8 @@
 {
   "id": "./",
-  "name": "UTravel – Your Choice. Your Journey.",
-  "short_name": "UTravel",
-  "description": "UTravel: قارن رحلات شركات السياحة المرخصة في مصر، أو اطلب رحلتك بمواصفاتك، واحجز وادفع أونلاين.",
+  "name": "Travel U – Your Choice. Your Journey.",
+  "short_name": "Travel U",
+  "description": "Travel U: قارن رحلات شركات السياحة المرخصة في مصر، أو اطلب رحلتك بمواصفاتك، واحجز وادفع أونلاين.",
   "lang": "ar",
   "dir": "rtl",
   "start_url": "./",
