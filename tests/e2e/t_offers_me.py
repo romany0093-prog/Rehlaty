@@ -1,5 +1,5 @@
-"""'Exclusive offers for you' corner card for travellers: slides in on the home page and dashboard, cycles through
-offers, pauses on hover, closes to a reopen button for the visit; hidden for guests/companies and when there are no offers."""
+"""'Exclusive offers for you' side drawer for travellers: slides out from the side on the home page and dashboard,
+cycles through offers, slides back in and out again by itself, holds on hover, the × stops it for the visit; hidden for guests/companies and when there are no offers."""
 import os
 ROOT = os.environ.get('REHLATI_URL', 'file://' + os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..')))
 CHROME = os.environ.get('CHROME', '/usr/bin/google-chrome')
@@ -42,6 +42,7 @@ with sync_playwright() as p:
         if vw == 'desktop':
             pg.hover('.ofc'); pg.wait_for_timeout(5000)
             ok('desktop: pauses while the mouse is on it', pg.evaluate(cur) == '1')
+            pg.wait_for_timeout(9000); ok('desktop: stays open while the mouse is on it', pg.locator('.ofd.open').count() == 1)
         else:
             pass  # phones: no hover; taps must not pause the rotation
         pg.mouse.move(5, 5)
@@ -50,14 +51,15 @@ with sync_playwright() as p:
         pg.locator('.ofc-slide.on [data-a=copy-code]').click(); pg.wait_for_timeout(300)
         code = pg.locator('.ofc-slide.on [data-a=copy-code]').get_attribute('data-code')
         ok(f'{vw}: copy-code copies the promo code', pg.evaluate('navigator.clipboard.readText()') == code)
-        pg.click('[data-a=ofc-close]'); pg.wait_for_timeout(500)
-        ok(f'{vw}: close leaves a small reopen button', pg.locator('.ofc').count() == 0 and pg.locator('.ofc-pill').count() == 1)
+        pg.click('[data-a=ofc-close]'); pg.wait_for_timeout(900)
+        off = pg.evaluate("(()=>{const r=document.querySelector('.ofc').getBoundingClientRect();return r.right<=1||r.left>=innerWidth-1})()")
+        ok(f'{vw}: × slides the card back into the side, the tab stays', pg.locator('.ofd.open').count() == 0 and off and pg.locator('.ofd-tab').is_visible() and pg.locator('.ofc[inert]').count() == 1)
         pg.goto(U + '#/me'); pg.wait_for_timeout(2400)
-        ok(f'{vw}: stays closed for the rest of the visit (dashboard too)', pg.locator('.ofc').count() == 0 and pg.locator('.ofc-pill').is_visible())
-        pg.click('.ofc-pill'); pg.wait_for_timeout(600)
-        ok(f'{vw}: reopen button brings the card back', pg.locator('.ofc.in').count() == 1)
+        ok(f'{vw}: no automatic opening for the rest of the visit (dashboard too)', pg.locator('.ofd.open').count() == 0 and pg.locator('.ofd-tab').is_visible())
+        pg.click('.ofd-tab'); pg.wait_for_timeout(900)
+        ok(f'{vw}: the side tab opens the card again', pg.locator('.ofc.in').count() == 1 and pg.get_attribute('.ofd-tab', 'aria-expanded') == 'true')
         pg.goto(U + '#/trips'); pg.wait_for_timeout(500)
-        ok(f'{vw}: not shown on other pages', pg.locator('.ofc, .ofc-pill').count() == 0)
+        ok(f'{vw}: not shown on other pages', pg.locator('.ofd, .ofc').count() == 0)
         pg.goto(U + '#/'); pg.wait_for_timeout(2400)
         pg.locator('.ofc-slide.on').first.wait_for()
         if pg.evaluate("document.querySelector('.ofc-slide.on').tagName") == 'A':
@@ -66,10 +68,20 @@ with sync_playwright() as p:
             pg.evaluate("ofcGo(0)"); pg.wait_for_timeout(700); pg.click('.ofc-slide.on .btn'); pg.wait_for_timeout(400); ok(f'{vw}: offer opens its trips', '#/trips?offer=' in pg.url, pg.url)
         ok(f'{vw}: no sideways scroll', pg.evaluate('document.documentElement.scrollWidth') <= size[0] + 1)
         login(pg, 'bahr'); pg.goto(U + '#/'); pg.wait_for_timeout(2400)
-        ok(f'{vw}: companies don\'t get the card', pg.locator('.ofc, .ofc-pill').count() == 0)
+        ok(f'{vw}: companies don\'t get the card', pg.locator('.ofd, .ofc').count() == 0)
         login(pg, 'mariam'); pg.evaluate("sessionStorage.clear(); tx(d => { d.settings.campaigns = []; d.settings.offers = []; }); render()"); pg.wait_for_timeout(2400)
-        ok(f'{vw}: no offers → no card', pg.locator('.ofc, .ofc-pill').count() == 0)
+        ok(f'{vw}: no offers → no card', pg.locator('.ofd, .ofc').count() == 0)
         ctx.close()
+    # the drawer goes back into the side by itself and comes out again later with another offer
+    pg = b.new_page(viewport={'width': 1366, 'height': 768}); pg.goto(U); pg.evaluate('localStorage.clear(); sessionStorage.clear()'); pg.reload(); pg.wait_for_timeout(300)
+    login(pg, 'mariam'); pg.mouse.move(700, 700); pg.goto(U + '#/'); pg.wait_for_timeout(2600)
+    first = pg.evaluate(cur); ok('auto: opens by itself', pg.locator('.ofd.open').count() == 1)
+    pg.wait_for_timeout(12600)
+    ok('auto: slides back into the side after a while, the tab stays', pg.locator('.ofd.open').count() == 0 and pg.locator('.ofd-tab').is_visible())
+    tab = pg.locator('.ofd-tab').bounding_box(); ok('auto: closed tab sits on the screen edge', tab['x'] <= 1, tab)
+    pg.wait_for_timeout(15600)
+    ok('auto: comes out again later', pg.locator('.ofd.open').count() == 1)
+    pg.close()
     # desktop: never covers the headline, search box or plan link, at common laptop sizes
     COVER = """(c)=>{const out=[];for(const sel of ['.hero h1','.hero .lead','.hero-kicker','form.ticket','.hero-plan']){const el=document.querySelector(sel);if(!el)continue;const r=document.createRange();r.selectNodeContents(el);const rects=sel==='form.ticket'?[el.getBoundingClientRect()]:[...r.getClientRects()];if(rects.some(x=>!(x.right<=c.x||x.left>=c.x+c.width||x.bottom<=c.y||x.top>=c.y+c.height)))out.push(sel)}return out}"""
     bad = {}
@@ -79,8 +91,8 @@ with sync_playwright() as p:
         hit = pg.evaluate(COVER, pg.locator('.ofc').bounding_box())
         if hit: bad[f'{w}x{h}'] = hit
         if (w, h) == (1366, 768):
-            pg.focus('#hs-dest'); pg.wait_for_timeout(450); away = pg.evaluate("getComputedStyle(document.querySelector('.ofc')).opacity")
-            pg.locator('#hs-dest').blur(); pg.wait_for_timeout(450); back = pg.evaluate("getComputedStyle(document.querySelector('.ofc')).opacity")
+            pg.focus('#hs-dest'); pg.wait_for_timeout(450); away = pg.evaluate("getComputedStyle(document.querySelector('.ofd')).opacity")
+            pg.locator('#hs-dest').blur(); pg.wait_for_timeout(450); back = pg.evaluate("getComputedStyle(document.querySelector('.ofd')).opacity")
             ok('card steps aside while the search box is in use, then returns', away == '0' and back == '1', (away, back))
         pg.close()
     ok('desktop: card never covers the hero headline, search or plan link', not bad, bad)

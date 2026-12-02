@@ -23,9 +23,13 @@ function homeOffers() {
 }
 /* ---- traveller: offers up front (top of the dashboard, and under the header on the home page) ---- */
 const livePromos = () => (db.settings.offers || []).filter((o) => o.active && o.until >= iso(TODAY));
-/* Corner card: slides in ~2 s after a traveller opens the home page or their dashboard, cycles through the
-   live seasonal offers and promo codes, pauses on hover/focus, and closes to a small "reopen" button (per visit). */
-const OFC = { i: 0, timer: null, show: null, paused: false, key: '' };
+/* "Exclusive offers for you" side drawer (travellers, home + dashboard).
+   A tab stays stuck to the side of the screen. The card slides out from that side, shows the live seasonal
+   offers and promo codes one after another, slides back in after a while and comes out again later, so it
+   keeps catching the eye without staying in the way. Hover/focus holds it open; opening it from the tab
+   keeps it open; the × (or closing from the tab) stops the automatic opening for the rest of the visit. */
+const OFC = { i: 0, timer: null, show: null, cycle: null, paused: false, pinned: false, auto: false, key: '' };
+const OFC_OPEN_MS = 12000, OFC_SHUT_MS = 15000, OFC_SLIDE_MS = 4500;
 const OFC_CLOSED = 'utravel_ofc_closed';
 function ofcSlides() {
   const camps = liveCampaigns().map((c) => { const co = compById(c.companyId), trips = (c.tripIds || []).map(tripById).filter((t) => t && publicTrips().includes(t)); if (!co || !trips.length) return ''; const from = Math.min(...trips.map((t) => offerPrice(tripStats(t).minPrice, c)));
@@ -36,30 +40,61 @@ function ofcSlides() {
 }
 const ofcTitle = () => tr('عروض حصرية ليك', 'Exclusive offers for you');
 function ofcLayer() { let l = document.getElementById('ofc-layer'); if (!l) { l = document.createElement('div'); l.id = 'ofc-layer'; document.body.appendChild(l); } return l; }
-function ofcStop() { clearInterval(OFC.timer); clearTimeout(OFC.show); OFC.timer = OFC.show = null; document.body.classList.remove('ofc-on'); }
+const ofcCalm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+function ofcStop() { clearInterval(OFC.timer); clearTimeout(OFC.show); clearTimeout(OFC.cycle); OFC.timer = OFC.show = OFC.cycle = null; document.body.classList.remove('ofc-on'); }
 function ofcMount() {
   const path = (location.hash.replace(/^#/, '') || '/').split('?')[0].replace(/\/$/, '') || '/';
   const slides = role() === 'customer' && (path === '/' || path === '/me') ? ofcSlides() : [];
   const layer = ofcLayer(), key = slides.length ? path + '|' + LANG + '|' + slides.length : '';
-  document.body.classList.toggle('ofc-top', path === '/'); // home: top corner over the sky, clear of the search box
-  if (key && key === OFC.key && layer.firstChild) return; // same page: keep the card where it is
-  ofcStop(); OFC.key = key; OFC.i = 0;
+  document.body.classList.toggle('ofc-top', path === '/');
+  if (key && key === OFC.key && layer.firstChild) return; // same page: keep the drawer as it is
+  ofcStop(); OFC.key = key; OFC.i = 0; OFC.pinned = false; OFC.paused = false;
   if (!slides.length) { layer.innerHTML = ''; return; }
   let closed = false; try { closed = sessionStorage.getItem(OFC_CLOSED) === '1'; } catch (e) { }
-  if (closed) return ofcPill(slides.length);
-  layer.innerHTML = `<aside class="ofc" role="region" aria-label="${ofcTitle()}" data-n="${slides.length}">
-    <div class="ofc-h"><span class="ofc-ic">${ic('tag')}</span><b>${ofcTitle()}</b>${slides.length > 1 ? `<span class="ofc-n num" dir="ltr" aria-hidden="true">1 / ${slides.length}</span>` : ''}<button type="button" class="ofc-x" data-a="ofc-close" aria-label="${tr('إخفاء العروض', 'Hide offers')}">${ic('x')}</button></div>
+  const n = slides.length;
+  layer.innerHTML = `<div class="ofd">
+    <button type="button" class="ofd-tab" data-a="ofc-toggle" aria-expanded="false" aria-controls="ofc-card"><span class="ofd-ic">${ic('tag')}</span><span class="ofd-t">${ofcTitle()}</span><span class="ofd-n num">${n}</span></button>
+    <aside class="ofc" id="ofc-card" role="region" aria-label="${ofcTitle()}" data-n="${n}" aria-hidden="true" inert>
+    <div class="ofc-h"><span class="ofc-ic">${ic('tag')}</span><b>${ofcTitle()}</b>${n > 1 ? `<span class="ofc-n num" dir="ltr" aria-hidden="true">1 / ${n}</span>` : ''}<button type="button" class="ofc-x" data-a="ofc-close" aria-label="${tr('إخفاء العروض', 'Hide offers')}">${ic('x')}</button></div>
     <div class="ofc-track">${slides.map((h, k) => h.replace('class="ofc-slide', `data-k="${k}" ${k ? 'aria-hidden="true" inert' : ''} class="ofc-slide${k ? '' : ' on'}`)).join('')}</div>
-    <div class="ofc-f">${slides.length > 1 ? `<div class="ofc-dots" role="group" aria-label="${tr('اختار عرض', 'Choose an offer')}">${slides.map((_, k) => `<button type="button" data-a="ofc-dot" data-k="${k}" class="${k ? '' : 'on'}" aria-label="${tr('عرض', 'Offer')} ${k + 1}" aria-pressed="${!k}"></button>`).join('')}</div>` : '<span></span>'}<a class="btn-link small" href="#/offers">${tr('كل العروض', 'All offers')}</a></div>
-    ${slides.length > 1 ? '<i class="ofc-bar" aria-hidden="true"></i>' : ''}</aside>`;
-  const card = layer.firstElementChild;
-  // pause for a mouse pointer or keyboard focus only (a tap on a phone must not freeze the rotation)
-  const pause = (on) => { OFC.paused = on; card.classList.toggle('paused', on); };
-  card.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') pause(true); });
-  card.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') pause(false); });
-  card.addEventListener('focusin', (e) => { if (e.target.matches(':focus-visible')) pause(true); });
-  card.addEventListener('focusout', () => setTimeout(() => { if (!card.contains(document.activeElement)) pause(false); }, 0));
-  OFC.show = setTimeout(() => { card.classList.add('in'); document.body.classList.add('ofc-on'); if (slides.length > 1 && !matchMedia('(prefers-reduced-motion: reduce)').matches) OFC.timer = setInterval(() => { if (!OFC.paused && !document.hidden) ofcGo(OFC.i + 1); }, 4500); }, 1800);
+    <div class="ofc-f">${n > 1 ? `<div class="ofc-dots" role="group" aria-label="${tr('اختار عرض', 'Choose an offer')}">${slides.map((_, k) => `<button type="button" data-a="ofc-dot" data-k="${k}" class="${k ? '' : 'on'}" aria-label="${tr('عرض', 'Offer')} ${k + 1}" aria-pressed="${!k}"></button>`).join('')}</div>` : '<span></span>'}<a class="btn-link small" href="#/offers">${tr('كل العروض', 'All offers')}</a></div>
+    ${n > 1 ? '<i class="ofc-bar" aria-hidden="true"></i>' : ''}</aside></div>`;
+  const card = layer.querySelector('.ofc');
+  // hold it open for a mouse pointer or keyboard focus (a tap on a phone must not freeze it)
+  const hold = (on) => { OFC.paused = on; card.classList.toggle('paused', on); if (on) clearTimeout(OFC.cycle); else ofcSchedule(5000); };
+  card.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') hold(true); });
+  card.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') hold(false); });
+  card.addEventListener('focusin', (e) => { if (e.target.matches(':focus-visible')) hold(true); });
+  card.addEventListener('focusout', () => setTimeout(() => { if (!card.contains(document.activeElement)) hold(false); }, 0));
+  OFC.auto = !closed;
+  if (!closed) OFC.show = setTimeout(() => ofcOpen(false), 1600);
+}
+/** next automatic step: close an open drawer after a while, open a closed one again later */
+function ofcSchedule(ms) {
+  clearTimeout(OFC.cycle); OFC.cycle = null;
+  if (!OFC.auto || OFC.pinned || OFC.paused || ofcCalm()) return;
+  const open = !!document.querySelector('.ofd.open');
+  OFC.cycle = setTimeout(() => { if (document.hidden) return ofcSchedule(3000); open ? ofcClose(false) : ofcOpen(false); }, ms != null ? ms : open ? OFC_OPEN_MS : OFC_SHUT_MS);
+}
+function ofcOpen(byUser) {
+  const d = document.querySelector('.ofd'), card = d && d.querySelector('.ofc'); if (!d) return;
+  if (byUser) { OFC.pinned = true; try { sessionStorage.removeItem(OFC_CLOSED); } catch (e) { } }
+  else if (d.classList.contains('was-open')) ofcGo(OFC.i + 1); // each time it comes back it leads with another offer
+  d.classList.add('open', 'was-open'); card.classList.add('in'); card.removeAttribute('inert'); card.setAttribute('aria-hidden', 'false');
+  d.querySelector('.ofd-tab').setAttribute('aria-expanded', 'true'); document.body.classList.add('ofc-on');
+  const bar = card.querySelector('.ofc-bar'); if (bar) { bar.classList.remove('run'); void bar.offsetWidth; bar.classList.add('run'); }
+  clearInterval(OFC.timer);
+  if (+card.dataset.n > 1 && !ofcCalm()) OFC.timer = setInterval(() => { if (!OFC.paused && !document.hidden) ofcGo(OFC.i + 1); }, OFC_SLIDE_MS);
+  ofcSchedule();
+}
+function ofcClose(byUser) {
+  const d = document.querySelector('.ofd'), card = d && d.querySelector('.ofc'); if (!d) return;
+  if (byUser) { OFC.auto = false; OFC.pinned = false; try { sessionStorage.setItem(OFC_CLOSED, '1'); } catch (e) { } }
+  if (card.contains(document.activeElement)) d.querySelector('.ofd-tab').focus();
+  d.classList.remove('open'); card.classList.remove('in', 'paused'); card.setAttribute('inert', ''); card.setAttribute('aria-hidden', 'true'); OFC.paused = false;
+  d.querySelector('.ofd-tab').setAttribute('aria-expanded', 'false'); document.body.classList.remove('ofc-on');
+  clearInterval(OFC.timer); OFC.timer = null;
+  ofcSchedule();
 }
 function ofcGo(k) {
   const card = document.querySelector('.ofc'); if (!card) return;
@@ -69,13 +104,12 @@ function ofcGo(k) {
   const c = card.querySelector('.ofc-n'); if (c) c.textContent = (OFC.i + 1) + ' / ' + n;
   const bar = card.querySelector('.ofc-bar'); if (bar) { bar.classList.remove('run'); void bar.offsetWidth; bar.classList.add('run'); }
 }
-function ofcPill(n) { ofcLayer().innerHTML = `<button type="button" class="ofc-pill" data-a="ofc-open">${ic('tag')}<span>${ofcTitle()}</span><span class="ofc-pn num">${n}</span></button>`; }
 // step aside while the traveller is filling in the search box, come back when they leave it
 document.addEventListener('focusin', (e) => document.body.classList.toggle('ofc-away', !!(e.target.closest && e.target.closest('form.ticket'))));
 document.addEventListener('focusout', () => setTimeout(() => { const a = document.activeElement; if (!(a && a.closest && a.closest('form.ticket'))) document.body.classList.remove('ofc-away'); }, 0));
-ACTIONS['ofc-dot'] = (el) => ofcGo(+el.dataset.k);
-ACTIONS['ofc-close'] = () => { try { sessionStorage.setItem(OFC_CLOSED, '1'); } catch (e) { } const card = document.querySelector('.ofc'); ofcStop(); const n = card ? +card.dataset.n : 0; if (card) { card.classList.remove('in'); setTimeout(() => ofcPill(n), 260); } };
-ACTIONS['ofc-open'] = () => { try { sessionStorage.removeItem(OFC_CLOSED); } catch (e) { } OFC.key = ''; ofcMount(); clearTimeout(OFC.show); const card = document.querySelector('.ofc'); if (card) requestAnimationFrame(() => { card.classList.add('in'); document.body.classList.add('ofc-on'); if (+card.dataset.n > 1 && !matchMedia('(prefers-reduced-motion: reduce)').matches) OFC.timer = setInterval(() => { if (!OFC.paused && !document.hidden) ofcGo(OFC.i + 1); }, 4500); card.querySelector('.ofc-x').focus(); }); };
+ACTIONS['ofc-dot'] = (el) => { ofcGo(+el.dataset.k); clearInterval(OFC.timer); if (+document.querySelector('.ofc').dataset.n > 1 && !ofcCalm()) OFC.timer = setInterval(() => { if (!OFC.paused && !document.hidden) ofcGo(OFC.i + 1); }, OFC_SLIDE_MS); };
+ACTIONS['ofc-close'] = () => ofcClose(true);
+ACTIONS['ofc-toggle'] = () => { clearTimeout(OFC.show); document.querySelector('.ofd.open') ? ofcClose(true) : ofcOpen(true); };
 ACTIONS['copy-code'] = async (el) => { const c = el.dataset.code; try { await navigator.clipboard.writeText(c); toast(tr(`اتنسخ الكود ${c}. اكتبه وقت الدفع.`, `Copied ${c}. Enter it at checkout.`)); } catch (e) { toast(tr(`الكود: ${c}`, `Code: ${c}`), 'info'); } };
 
 function viewOffers() {

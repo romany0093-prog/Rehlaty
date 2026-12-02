@@ -840,8 +840,7 @@ details.faq[open]{border-color:rgba(111,158,198,.6);box-shadow:var(--sh-1)}
 .cp-code svg{width:16px;height:16px}.cp-code:hover{background:var(--navy-950)}
 @media(max-width:640px){.camp .pct{top:12px;inset-inline-end:12px;font-size:17px;padding:5px 9px;border-radius:12px}.camp .top{top:12px;inset-inline-start:12px;inset-inline-end:84px;display:flex}.camp .top .offer-chip{max-width:100%;overflow:hidden}.camp .cb{padding-top:54px}}
 /* "Exclusive offers for you" corner card (travellers, home + dashboard) */
-#ofc-layer{position:fixed;z-index:85;bottom:calc(20px + env(safe-area-inset-bottom));inset-inline-start:20px;pointer-events:none}
-.ofc,.ofc-pill{pointer-events:auto}
+.ofc{pointer-events:auto}
 .ofc{width:372px;max-width:calc(100vw - 24px);background:#fff;border-radius:22px;box-shadow:0 24px 60px rgba(20,31,42,.28),0 0 0 1px rgba(200,169,110,.55);overflow:hidden;position:relative;opacity:0;transform:translateY(40px) scale(.96);transition:opacity .35s ease,transform .45s cubic-bezier(.2,1.3,.4,1)}
 .ofc.in{opacity:1;transform:none}
 .ofc-h{display:flex;align-items:center;gap:10px;padding:12px 12px 10px 16px;background:linear-gradient(120deg,var(--navy-950),var(--navy) 70%,#2a5878);color:#fff;position:relative;overflow:hidden}
@@ -875,28 +874,13 @@ details.faq[open]{border-color:rgba(111,158,198,.6);box-shadow:var(--sh-1)}
 [dir=ltr] .ofc-bar{transform-origin:left}
 .ofc.in .ofc-bar,.ofc-bar.run{animation:ofc-progress 4.5s linear}
 .ofc.paused .ofc-bar{animation-play-state:paused}
-.ofc-pill{display:inline-flex;align-items:center;gap:8px;height:48px;padding:0 16px 0 12px;border-radius:24px;border:0;background:var(--navy-950);color:#fff;font-weight:700;font-size:14px;cursor:pointer;box-shadow:0 12px 30px rgba(20,31,42,.3);animation:pop .3s ease-out}
-.ofc-pill svg{width:18px;height:18px;color:var(--sand)}
-.ofc-pn{background:var(--sand);color:var(--navy-950);border-radius:10px;min-width:22px;height:22px;display:grid;place-items:center;font-size:12px;padding:0 6px}
 @keyframes ofc-progress{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @keyframes ofc-shine{0%{transform:translateX(-120%)}45%,100%{transform:translateX(120%)}}
 @keyframes ofc-swing{0%,70%,100%{transform:rotate(0)}76%{transform:rotate(12deg)}84%{transform:rotate(-9deg)}92%{transform:rotate(5deg)}}
-body.install-open #ofc-layer{bottom:calc(120px + env(safe-area-inset-bottom))}
 body.ofc-on .toasts{bottom:calc(20px + env(safe-area-inset-bottom))}
-@media(max-width:900px){
-  #ofc-layer{inset-inline:10px;bottom:calc(74px + env(safe-area-inset-bottom))}
-  .ofc{width:auto;max-width:none}
-  body:has(.tabbar).ofc-on .toasts{bottom:calc(270px + env(safe-area-inset-bottom))}
-}
 @media(max-width:900px){.ofc-go .btn{height:44px}}
 @media(min-width:901px) and (max-height:900px){.ofc{width:340px}.ofc-track{height:118px}.ofc-slide img{display:none}.ofc-big{width:72px;height:72px;font-size:22px}.ofc-b b{-webkit-line-clamp:1}.ofc-h{padding-block:8px 6px}.ofc-x{width:40px;height:40px}.ofc-f{padding-bottom:10px}}
-@media(min-width:901px){
-  body.ofc-top #ofc-layer{top:104px;bottom:auto;inset-inline-start:auto;inset-inline-end:24px}
-  body.ofc-top .ofc{transform:translateY(-30px) scale(.96)}
-  body.ofc-top .ofc.in{transform:none}
-}
-@media(min-width:901px) and (max-width:1199px){body.ofc-top .hero h1{max-width:calc(100% - 300px)}body.ofc-top .ofc{width:280px}body.ofc-top .ofc-h b{font-size:14px}body.ofc-top .ofc-go{flex-wrap:wrap}body.ofc-top .ofc-track{height:140px}}
-body.ofc-away .ofc{opacity:0;transform:translateY(40px) scale(.96);pointer-events:none}
+@media(min-width:901px) and (max-width:1199px){body.ofc-top .hero h1{max-width:calc(100% - 300px)}body.ofc-top .ofc-h b{font-size:14px}body.ofc-top .ofc-go{flex-wrap:wrap}body.ofc-top .ofc-track{height:140px}}
 @media(max-width:640px){.ofc-track{height:170px}.ofc-slide img{width:88px;height:104px}.ofc-big{width:88px;height:88px;font-size:26px}}
 
 /* ===== maps, meeting point, child prices, reminders, ticket verification (Nov 2026) ===== */
@@ -961,6 +945,44 @@ body.ofc-away .ofc{opacity:0;transform:translateY(40px) scale(.96);pointer-event
 .dep-existing{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}.dep-existing .lbl{margin:0}
 #dates-err{display:block;margin-top:8px}
 @media(max-width:900px){.dep-grid{grid-template-columns:1fr 1fr}}
+
+/* ---------- offers side drawer ----------
+   .ofd = [tab][card] stuck to the inline-end edge of the screen (left in Arabic, right in English).
+   Closed, the drawer is pushed out by the card's width so only the tab shows; .open slides it in. */
+#ofc-layer{position:fixed;z-index:85;top:112px;inset-inline-end:0;pointer-events:none}
+.ofd{--w:360px;--dir:1;display:flex;align-items:flex-start;transform:translateX(calc(var(--w) * -1 * var(--dir)));transition:transform .75s cubic-bezier(.2,1.2,.35,1),opacity .3s}
+[dir=ltr] .ofd{--dir:-1}
+.ofd.open{transform:none;transition-timing-function:cubic-bezier(.2,1.35,.35,1)}
+.ofd .ofc{width:var(--w);max-width:none;opacity:1;transform:none;transition:box-shadow .4s;border-start-end-radius:0;border-end-end-radius:0;pointer-events:auto}
+.ofd:not(.open) .ofc{box-shadow:none;visibility:hidden;transition:visibility 0s .75s}
+.ofd.open .ofc{animation:ofd-glow 1.6s ease-out .55s}
+.ofd-tab{pointer-events:auto;margin-top:22px;display:flex;flex-direction:column;align-items:center;gap:8px;padding:12px 8px 10px;border:0;cursor:pointer;color:#fff;font:700 13.5px var(--f-body,inherit);background:linear-gradient(180deg,#2a5878,var(--navy) 45%,var(--navy-950));border-start-start-radius:16px;border-end-start-radius:16px;box-shadow:0 10px 26px rgba(20,31,42,.35),0 0 0 1px rgba(200,169,110,.6);position:relative;overflow:hidden;flex:none}
+.ofd-tab::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 30%,rgba(232,206,150,.45) 50%,transparent 70%);transform:translateY(-120%);animation:ofd-shine 3.4s ease-in-out 1s infinite;pointer-events:none}
+.ofd-t{writing-mode:vertical-rl;white-space:nowrap;letter-spacing:.02em}
+[dir=rtl] .ofd-t{transform:rotate(180deg)}
+.ofd-ic{width:30px;height:30px;border-radius:9px;background:var(--sand);color:var(--navy-950);display:grid;place-items:center;animation:ofc-swing 2.6s ease-in-out 1s infinite;transform-origin:50% 0}
+.ofd-ic svg{width:17px;height:17px}
+.ofd-n{background:#E2504C;color:#fff;border-radius:11px;min-width:22px;height:22px;display:grid;place-items:center;font-size:12px;padding:0 5px;box-shadow:0 0 0 2px var(--navy-950);animation:ofd-pop 2.6s ease-in-out 1.4s infinite}
+.ofd:not(.open) .ofd-tab{animation:ofd-nudge 3.6s ease-in-out 2s infinite}
+.ofd:not(.open) .ofd-tab::before{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:0 0 0 0 rgba(200,169,110,.7);animation:ofd-ring 2.4s ease-out infinite}
+.ofd-tab:hover{filter:brightness(1.12)}
+.ofd-tab:focus-visible{outline:3px solid var(--sand);outline-offset:2px}
+.ofd.open .ofc-slide.on .ofc-b>*{animation:ofd-in .5s cubic-bezier(.2,.8,.3,1) both}
+.ofd.open .ofc-slide.on .ofc-b>*:nth-child(2){animation-delay:.08s}.ofd.open .ofc-slide.on .ofc-b>*:nth-child(3){animation-delay:.16s}.ofd.open .ofc-slide.on .ofc-b>*:nth-child(4){animation-delay:.24s}
+.ofd.open .ofc-pct,.ofd.open .ofc-big{animation:ofd-pop 2.2s ease-in-out 1s infinite}
+body.ofc-away .ofd{opacity:0;pointer-events:none}
+body.ofc-away .ofd *{pointer-events:none}
+@keyframes ofd-glow{0%{box-shadow:0 24px 60px rgba(20,31,42,.28),0 0 0 1px rgba(200,169,110,.55),0 0 0 0 rgba(200,169,110,.6)}100%{box-shadow:0 24px 60px rgba(20,31,42,.28),0 0 0 1px rgba(200,169,110,.55),0 0 0 22px rgba(200,169,110,0)}}
+@keyframes ofd-ring{0%{box-shadow:0 0 0 0 rgba(200,169,110,.75)}80%,100%{box-shadow:0 0 0 14px rgba(200,169,110,0)}}
+@keyframes ofd-nudge{0%,62%,100%{transform:none}70%{transform:translateX(calc(10px * var(--dir)))}78%{transform:translateX(calc(-2px * var(--dir)))}86%{transform:translateX(calc(5px * var(--dir)))}}
+@keyframes ofd-shine{0%{transform:translateY(-120%)}45%,100%{transform:translateY(120%)}}
+@keyframes ofd-pop{0%,80%,100%{transform:scale(1)}88%{transform:scale(1.18)}}
+@keyframes ofd-in{from{opacity:0;transform:translateX(calc(-16px * var(--dir)))}to{opacity:1;transform:none}}
+@media(min-width:901px) and (max-height:900px){.ofd{--w:340px}}
+@media(min-width:901px) and (max-width:1199px){body.ofc-top .ofd{--w:290px}}
+@media(max-width:900px){#ofc-layer{top:auto;bottom:calc(84px + env(safe-area-inset-bottom))}.ofd{--w:min(340px,calc(100vw - 58px))}.ofd-tab{margin-top:30px}body:has(.tabbar).ofc-on .toasts{bottom:calc(290px + env(safe-area-inset-bottom))}}
+@media(max-width:900px){body:not(:has(.tabbar)) #ofc-layer{bottom:calc(20px + env(safe-area-inset-bottom))}}
+@media (prefers-reduced-motion:reduce){.ofd,.ofd *,.ofd *::before,.ofd *::after{animation:none!important;transition:none!important}}
 
 /* ---------- animated cover (home hero) ----------
    .anim is set only when the visitor arrives on the home page: photo slowly settles, the tagline is
@@ -4217,9 +4239,13 @@ function homeOffers() {
 }
 /* ---- traveller: offers up front (top of the dashboard, and under the header on the home page) ---- */
 const livePromos = () => (db.settings.offers || []).filter((o) => o.active && o.until >= iso(TODAY));
-/* Corner card: slides in ~2 s after a traveller opens the home page or their dashboard, cycles through the
-   live seasonal offers and promo codes, pauses on hover/focus, and closes to a small "reopen" button (per visit). */
-const OFC = { i: 0, timer: null, show: null, paused: false, key: '' };
+/* "Exclusive offers for you" side drawer (travellers, home + dashboard).
+   A tab stays stuck to the side of the screen. The card slides out from that side, shows the live seasonal
+   offers and promo codes one after another, slides back in after a while and comes out again later, so it
+   keeps catching the eye without staying in the way. Hover/focus holds it open; opening it from the tab
+   keeps it open; the × (or closing from the tab) stops the automatic opening for the rest of the visit. */
+const OFC = { i: 0, timer: null, show: null, cycle: null, paused: false, pinned: false, auto: false, key: '' };
+const OFC_OPEN_MS = 12000, OFC_SHUT_MS = 15000, OFC_SLIDE_MS = 4500;
 const OFC_CLOSED = 'utravel_ofc_closed';
 function ofcSlides() {
   const camps = liveCampaigns().map((c) => { const co = compById(c.companyId), trips = (c.tripIds || []).map(tripById).filter((t) => t && publicTrips().includes(t)); if (!co || !trips.length) return ''; const from = Math.min(...trips.map((t) => offerPrice(tripStats(t).minPrice, c)));
@@ -4230,30 +4256,61 @@ function ofcSlides() {
 }
 const ofcTitle = () => tr('عروض حصرية ليك', 'Exclusive offers for you');
 function ofcLayer() { let l = document.getElementById('ofc-layer'); if (!l) { l = document.createElement('div'); l.id = 'ofc-layer'; document.body.appendChild(l); } return l; }
-function ofcStop() { clearInterval(OFC.timer); clearTimeout(OFC.show); OFC.timer = OFC.show = null; document.body.classList.remove('ofc-on'); }
+const ofcCalm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+function ofcStop() { clearInterval(OFC.timer); clearTimeout(OFC.show); clearTimeout(OFC.cycle); OFC.timer = OFC.show = OFC.cycle = null; document.body.classList.remove('ofc-on'); }
 function ofcMount() {
   const path = (location.hash.replace(/^#/, '') || '/').split('?')[0].replace(/\/$/, '') || '/';
   const slides = role() === 'customer' && (path === '/' || path === '/me') ? ofcSlides() : [];
   const layer = ofcLayer(), key = slides.length ? path + '|' + LANG + '|' + slides.length : '';
-  document.body.classList.toggle('ofc-top', path === '/'); // home: top corner over the sky, clear of the search box
-  if (key && key === OFC.key && layer.firstChild) return; // same page: keep the card where it is
-  ofcStop(); OFC.key = key; OFC.i = 0;
+  document.body.classList.toggle('ofc-top', path === '/');
+  if (key && key === OFC.key && layer.firstChild) return; // same page: keep the drawer as it is
+  ofcStop(); OFC.key = key; OFC.i = 0; OFC.pinned = false; OFC.paused = false;
   if (!slides.length) { layer.innerHTML = ''; return; }
   let closed = false; try { closed = sessionStorage.getItem(OFC_CLOSED) === '1'; } catch (e) { }
-  if (closed) return ofcPill(slides.length);
-  layer.innerHTML = `<aside class="ofc" role="region" aria-label="${ofcTitle()}" data-n="${slides.length}">
-    <div class="ofc-h"><span class="ofc-ic">${ic('tag')}</span><b>${ofcTitle()}</b>${slides.length > 1 ? `<span class="ofc-n num" dir="ltr" aria-hidden="true">1 / ${slides.length}</span>` : ''}<button type="button" class="ofc-x" data-a="ofc-close" aria-label="${tr('إخفاء العروض', 'Hide offers')}">${ic('x')}</button></div>
+  const n = slides.length;
+  layer.innerHTML = `<div class="ofd">
+    <button type="button" class="ofd-tab" data-a="ofc-toggle" aria-expanded="false" aria-controls="ofc-card"><span class="ofd-ic">${ic('tag')}</span><span class="ofd-t">${ofcTitle()}</span><span class="ofd-n num">${n}</span></button>
+    <aside class="ofc" id="ofc-card" role="region" aria-label="${ofcTitle()}" data-n="${n}" aria-hidden="true" inert>
+    <div class="ofc-h"><span class="ofc-ic">${ic('tag')}</span><b>${ofcTitle()}</b>${n > 1 ? `<span class="ofc-n num" dir="ltr" aria-hidden="true">1 / ${n}</span>` : ''}<button type="button" class="ofc-x" data-a="ofc-close" aria-label="${tr('إخفاء العروض', 'Hide offers')}">${ic('x')}</button></div>
     <div class="ofc-track">${slides.map((h, k) => h.replace('class="ofc-slide', `data-k="${k}" ${k ? 'aria-hidden="true" inert' : ''} class="ofc-slide${k ? '' : ' on'}`)).join('')}</div>
-    <div class="ofc-f">${slides.length > 1 ? `<div class="ofc-dots" role="group" aria-label="${tr('اختار عرض', 'Choose an offer')}">${slides.map((_, k) => `<button type="button" data-a="ofc-dot" data-k="${k}" class="${k ? '' : 'on'}" aria-label="${tr('عرض', 'Offer')} ${k + 1}" aria-pressed="${!k}"></button>`).join('')}</div>` : '<span></span>'}<a class="btn-link small" href="#/offers">${tr('كل العروض', 'All offers')}</a></div>
-    ${slides.length > 1 ? '<i class="ofc-bar" aria-hidden="true"></i>' : ''}</aside>`;
-  const card = layer.firstElementChild;
-  // pause for a mouse pointer or keyboard focus only (a tap on a phone must not freeze the rotation)
-  const pause = (on) => { OFC.paused = on; card.classList.toggle('paused', on); };
-  card.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') pause(true); });
-  card.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') pause(false); });
-  card.addEventListener('focusin', (e) => { if (e.target.matches(':focus-visible')) pause(true); });
-  card.addEventListener('focusout', () => setTimeout(() => { if (!card.contains(document.activeElement)) pause(false); }, 0));
-  OFC.show = setTimeout(() => { card.classList.add('in'); document.body.classList.add('ofc-on'); if (slides.length > 1 && !matchMedia('(prefers-reduced-motion: reduce)').matches) OFC.timer = setInterval(() => { if (!OFC.paused && !document.hidden) ofcGo(OFC.i + 1); }, 4500); }, 1800);
+    <div class="ofc-f">${n > 1 ? `<div class="ofc-dots" role="group" aria-label="${tr('اختار عرض', 'Choose an offer')}">${slides.map((_, k) => `<button type="button" data-a="ofc-dot" data-k="${k}" class="${k ? '' : 'on'}" aria-label="${tr('عرض', 'Offer')} ${k + 1}" aria-pressed="${!k}"></button>`).join('')}</div>` : '<span></span>'}<a class="btn-link small" href="#/offers">${tr('كل العروض', 'All offers')}</a></div>
+    ${n > 1 ? '<i class="ofc-bar" aria-hidden="true"></i>' : ''}</aside></div>`;
+  const card = layer.querySelector('.ofc');
+  // hold it open for a mouse pointer or keyboard focus (a tap on a phone must not freeze it)
+  const hold = (on) => { OFC.paused = on; card.classList.toggle('paused', on); if (on) clearTimeout(OFC.cycle); else ofcSchedule(5000); };
+  card.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') hold(true); });
+  card.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') hold(false); });
+  card.addEventListener('focusin', (e) => { if (e.target.matches(':focus-visible')) hold(true); });
+  card.addEventListener('focusout', () => setTimeout(() => { if (!card.contains(document.activeElement)) hold(false); }, 0));
+  OFC.auto = !closed;
+  if (!closed) OFC.show = setTimeout(() => ofcOpen(false), 1600);
+}
+/** next automatic step: close an open drawer after a while, open a closed one again later */
+function ofcSchedule(ms) {
+  clearTimeout(OFC.cycle); OFC.cycle = null;
+  if (!OFC.auto || OFC.pinned || OFC.paused || ofcCalm()) return;
+  const open = !!document.querySelector('.ofd.open');
+  OFC.cycle = setTimeout(() => { if (document.hidden) return ofcSchedule(3000); open ? ofcClose(false) : ofcOpen(false); }, ms != null ? ms : open ? OFC_OPEN_MS : OFC_SHUT_MS);
+}
+function ofcOpen(byUser) {
+  const d = document.querySelector('.ofd'), card = d && d.querySelector('.ofc'); if (!d) return;
+  if (byUser) { OFC.pinned = true; try { sessionStorage.removeItem(OFC_CLOSED); } catch (e) { } }
+  else if (d.classList.contains('was-open')) ofcGo(OFC.i + 1); // each time it comes back it leads with another offer
+  d.classList.add('open', 'was-open'); card.classList.add('in'); card.removeAttribute('inert'); card.setAttribute('aria-hidden', 'false');
+  d.querySelector('.ofd-tab').setAttribute('aria-expanded', 'true'); document.body.classList.add('ofc-on');
+  const bar = card.querySelector('.ofc-bar'); if (bar) { bar.classList.remove('run'); void bar.offsetWidth; bar.classList.add('run'); }
+  clearInterval(OFC.timer);
+  if (+card.dataset.n > 1 && !ofcCalm()) OFC.timer = setInterval(() => { if (!OFC.paused && !document.hidden) ofcGo(OFC.i + 1); }, OFC_SLIDE_MS);
+  ofcSchedule();
+}
+function ofcClose(byUser) {
+  const d = document.querySelector('.ofd'), card = d && d.querySelector('.ofc'); if (!d) return;
+  if (byUser) { OFC.auto = false; OFC.pinned = false; try { sessionStorage.setItem(OFC_CLOSED, '1'); } catch (e) { } }
+  if (card.contains(document.activeElement)) d.querySelector('.ofd-tab').focus();
+  d.classList.remove('open'); card.classList.remove('in', 'paused'); card.setAttribute('inert', ''); card.setAttribute('aria-hidden', 'true'); OFC.paused = false;
+  d.querySelector('.ofd-tab').setAttribute('aria-expanded', 'false'); document.body.classList.remove('ofc-on');
+  clearInterval(OFC.timer); OFC.timer = null;
+  ofcSchedule();
 }
 function ofcGo(k) {
   const card = document.querySelector('.ofc'); if (!card) return;
@@ -4263,13 +4320,12 @@ function ofcGo(k) {
   const c = card.querySelector('.ofc-n'); if (c) c.textContent = (OFC.i + 1) + ' / ' + n;
   const bar = card.querySelector('.ofc-bar'); if (bar) { bar.classList.remove('run'); void bar.offsetWidth; bar.classList.add('run'); }
 }
-function ofcPill(n) { ofcLayer().innerHTML = `<button type="button" class="ofc-pill" data-a="ofc-open">${ic('tag')}<span>${ofcTitle()}</span><span class="ofc-pn num">${n}</span></button>`; }
 // step aside while the traveller is filling in the search box, come back when they leave it
 document.addEventListener('focusin', (e) => document.body.classList.toggle('ofc-away', !!(e.target.closest && e.target.closest('form.ticket'))));
 document.addEventListener('focusout', () => setTimeout(() => { const a = document.activeElement; if (!(a && a.closest && a.closest('form.ticket'))) document.body.classList.remove('ofc-away'); }, 0));
-ACTIONS['ofc-dot'] = (el) => ofcGo(+el.dataset.k);
-ACTIONS['ofc-close'] = () => { try { sessionStorage.setItem(OFC_CLOSED, '1'); } catch (e) { } const card = document.querySelector('.ofc'); ofcStop(); const n = card ? +card.dataset.n : 0; if (card) { card.classList.remove('in'); setTimeout(() => ofcPill(n), 260); } };
-ACTIONS['ofc-open'] = () => { try { sessionStorage.removeItem(OFC_CLOSED); } catch (e) { } OFC.key = ''; ofcMount(); clearTimeout(OFC.show); const card = document.querySelector('.ofc'); if (card) requestAnimationFrame(() => { card.classList.add('in'); document.body.classList.add('ofc-on'); if (+card.dataset.n > 1 && !matchMedia('(prefers-reduced-motion: reduce)').matches) OFC.timer = setInterval(() => { if (!OFC.paused && !document.hidden) ofcGo(OFC.i + 1); }, 4500); card.querySelector('.ofc-x').focus(); }); };
+ACTIONS['ofc-dot'] = (el) => { ofcGo(+el.dataset.k); clearInterval(OFC.timer); if (+document.querySelector('.ofc').dataset.n > 1 && !ofcCalm()) OFC.timer = setInterval(() => { if (!OFC.paused && !document.hidden) ofcGo(OFC.i + 1); }, OFC_SLIDE_MS); };
+ACTIONS['ofc-close'] = () => ofcClose(true);
+ACTIONS['ofc-toggle'] = () => { clearTimeout(OFC.show); document.querySelector('.ofd.open') ? ofcClose(true) : ofcOpen(true); };
 ACTIONS['copy-code'] = async (el) => { const c = el.dataset.code; try { await navigator.clipboard.writeText(c); toast(tr(`اتنسخ الكود ${c}. اكتبه وقت الدفع.`, `Copied ${c}. Enter it at checkout.`)); } catch (e) { toast(tr(`الكود: ${c}`, `Code: ${c}`), 'info'); } };
 
 function viewOffers() {
