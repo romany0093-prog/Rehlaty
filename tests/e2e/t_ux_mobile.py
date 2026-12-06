@@ -47,8 +47,13 @@ with sync_playwright() as p:
     ok('trip page: book bar visible at the top of the page', m.locator('#m-book').is_visible() and m.evaluate("!document.getElementById('m-book').classList.contains('hide')"))
     ok('book bar shows the starting price', 'ج.م' in m.inner_text('#m-book .price'))
     m.screenshot(path=SHOTS + '/ux-trip-mobile.png')
-    m.click('[data-a=m-book]'); m.wait_for_timeout(900)
-    top = m.evaluate("document.getElementById('bw').getBoundingClientRect().top")
+    m.click('[data-a=m-book]')
+    # smooth scrolling down a long page takes a moment: wait until it has settled
+    top = None
+    for _ in range(30):
+        m.wait_for_timeout(150); t2 = m.evaluate("document.getElementById('bw').getBoundingClientRect().top")
+        if top is not None and abs(t2 - top) < 1: break
+        top = t2
     ok('book bar jumps to the booking box', top < 400, top)
     ok('book bar hides while the booking box is on screen', m.evaluate("document.getElementById('m-book').classList.contains('hide')"))
     m.evaluate("scrollTo({top: 0, behavior: 'instant'})"); m.wait_for_timeout(500)
