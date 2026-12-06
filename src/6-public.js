@@ -173,19 +173,38 @@ const heroWords = (text, hl) => {
    destinations zoom in, the "why" points slide in from the side, and the cover photo drifts slower than
    the page (parallax). Runs only when arriving on the home page and never with "reduce motion" on. */
 function homeMotion() {
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const main = document.getElementById('main'); if (!main || !main.querySelector('.hero')) return;
-  const els = [...main.querySelectorAll('.sec .sec-h, .sec .grid > *, .why h2, .why h2 + p, .sample-note, .sec > .wrap > .card')];
+  scrollReveal(main.querySelectorAll('.sec .sec-h, .sec .grid > *, .why h2, .why h2 + p, .sample-note, .sec > .wrap > .card'));
+}
+/** reveal elements as they scroll into view: each gets .rv (hidden) then .in (shown), staggered by its
+    position among its siblings; the classes are removed afterwards so hover effects work as before */
+function scrollReveal(list, step) {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const els = [...list];
   const done = (el) => { el.classList.remove('rv', 'in'); el.style.removeProperty('--d'); };
-  const io = 'IntersectionObserver' in window ? new IntersectionObserver((list) => list.forEach((e) => {
+  const io = 'IntersectionObserver' in window ? new IntersectionObserver((items) => items.forEach((e) => {
     if (!e.isIntersecting) return; io.unobserve(e.target); e.target.classList.add('in');
-    setTimeout(() => done(e.target), 1400 + (parseInt(e.target.style.getPropertyValue('--d')) || 0)); // hand hover effects back to the card
+    setTimeout(() => done(e.target), 1400 + (parseInt(e.target.style.getPropertyValue('--d')) || 0));
   }), { rootMargin: '0px 0px -8% 0px', threshold: 0.12 }) : null;
   els.forEach((el) => {
     const k = [...el.parentElement.children].indexOf(el);
-    el.style.setProperty('--d', (Math.min(k, 5) * 90) + 'ms'); el.classList.add('rv');
+    el.style.setProperty('--d', (Math.min(k, 6) * (step || 90)) + 'ms'); el.classList.add('rv');
     io ? io.observe(el) : done(el);
   });
+}
+/* Trip page motion: the title comes in word by word, the photos are unveiled one after another, the key
+   facts and the booking box follow; further down every section, programme day, list item and review
+   rises in as it scrolls into view, and the programme's timeline line draws itself. */
+function tripMotion() {
+  const pg = document.querySelector('.trip-page'); if (!pg || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  scrollReveal(pg.querySelectorAll('.dsec, .meet-card'), 0);
+  scrollReveal(pg.querySelectorAll('.itin-day'), 120);
+  scrollReveal(pg.querySelectorAll('.ticklist li, .kid-prices > *, .rev'), 70);
+  const itin = pg.querySelector('.itin');
+  if (itin && 'IntersectionObserver' in window) {
+    itin.classList.add('itin-draw');
+    const o = new IntersectionObserver((e) => { if (e[0].isIntersecting) { itin.classList.add('on'); o.disconnect(); } }, { threshold: 0.15 }); o.observe(itin);
+  }
 }
 // cover parallax: the photo moves at a third of the scroll speed while the cover is on screen
 (() => {
@@ -301,10 +320,13 @@ function viewTrip(id) {
   const rlabels = { organization: tr('التنظيم', 'Organization'), service: tr('الخدمة', 'Service'), punctuality: tr('الالتزام بالمواعيد', 'Punctuality'), company: tr('الشركة', 'Company') };
   const imgs = t.images.slice(0, 3); while (imgs.length < 3) imgs.push('art:' + d.art + ':' + imgs.length);
   const camp = tripCampaign(t);
-  return publicLayout(`<div class="wrap" style="padding-top:20px">
+  // the intro plays once per visit to this trip page (not when the page re-renders, e.g. picking a date)
+  const anim = render.nav !== viewTrip.played; viewTrip.played = render.nav;
+  if (anim) setTimeout(tripMotion, 0);
+  return publicLayout(`<div class="wrap trip-page${anim ? ' tp-anim' : ''}" style="padding-top:20px">
     ${isMyPrivate(t) ? `<div class="callout ok" style="margin-bottom:14px">${ic('compass')}<div class="grow">${tr('الرحلة دي اتعملت مخصوص ليك بناءً على طلبك، ومحدش غيرك يقدر يشوفها أو يحجزها.', 'This trip was made just for you from your request — nobody else can see or book it.')}</div><a class="btn btn-sm btn-ghost" href="#/me/request/${t.requestId}">${tr('ارجع للعروض', 'Back to offers')}</a></div>` : t.status !== 'active' ? `<div class="callout warn" style="margin-bottom:14px">${ic('info')}<div>${tr('معاينة: هذه الرحلة غير منشورة للعملاء حاليًا', 'Preview: this trip is not visible to customers')} — ${badge(TSTAT, t.status)}</div></div>` : ''}
     <div class="crumbs" style="color:var(--faint)"><a href="#/">${tr('الرئيسية', 'Home')}</a><span>/</span><a href="#/trips?dest=${d.id}">${esc(L(d.name))}</a><span>/</span><span>${esc(L(catById(t.catId).name))}</span></div>
-    <div class="row between wrapx" style="align-items:flex-end;margin-bottom:16px"><div style="max-width:820px"><h1 style="font-size:clamp(24px,3.2vw,36px)">${esc(L(t.title))}</h1>
+    <div class="row between wrapx" style="align-items:flex-end;margin-bottom:16px"><div style="max-width:820px"><h1 style="font-size:clamp(24px,3.2vw,36px)">${heroWords(L(t.title), 0)}</h1>
       <div class="row wrapx small" style="margin-top:8px;gap:16px"><span class="row" style="gap:5px;color:var(--teal-700);font-weight:600">${ic('pin')}${esc(L(d.name))}، ${esc(L(d.region))}</span>${starsHTML(s.rating, s.reviews)}<a class="row" style="gap:8px" href="#/company/${c.id}">${coLogo(c)}<b style="color:var(--navy)">${esc(L(c.name))}</b></a></div></div>
       <div class="row t-actions"><button class="btn btn-ghost btn-sm" data-a="cmp-toggle" data-id="${t.id}">${ic(cmpList().includes(t.id) ? 'check' : 'layers')}${cmpList().includes(t.id) ? tr('في المقارنة', 'In comparison') : tr('أضف للمقارنة', 'Add to compare')}</button><a class="btn btn-ghost btn-sm" href="#/compare?dest=${d.id}">${tr('قارن رحلات ', 'Compare ')}${esc(L(d.name))}</a><button class="btn btn-ghost btn-sm" data-a="fav" data-id="${t.id}">${ic('heart')}${tr('حفظ', 'Save')}</button></div></div>
     ${camp ? `<div class="callout ok camp-note" style="margin-bottom:16px;align-items:center">${seasonChip(camp)}<div class="grow"><b>${esc(L(camp.title))}</b> — ${tr(`خصم ${camp.percent}٪ على كل المواعيد، للحجز حتى ${fmtD(camp.until)}`, `${camp.percent}% off every departure when you book by ${fmtD(camp.until)}`)}</div></div>` : ''}
