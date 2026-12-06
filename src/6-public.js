@@ -91,7 +91,7 @@ function viewHome() {
   const heroTrip = featured[0] || trips[0];
   // the cover plays its intro once per visit to the home page (not on every re-render of it)
   const anim = render.nav !== viewHome.played; viewHome.played = render.nav;
-  if (anim) setTimeout(heroCountUp, 0);
+  if (anim) setTimeout(() => { heroCountUp(); homeMotion(); }, 0);
   const destOpts = db.destinations.map((d) => `<option value="${d.id}">${esc(L(d.name))}</option>`).join('');
   return publicLayout(`
   <section class="hero${anim ? ' anim' : ''}"><div class="hero-art"><img src="assets/hero.jpg" srcset="assets/hero-800.jpg 800w, assets/hero.jpg 1376w" sizes="100vw" alt="" fetchpriority="high" onerror="this.onerror=null;this.removeAttribute('srcset');this.src=artURL('nile',1)"></div>
@@ -169,6 +169,38 @@ const heroWords = (text, hl) => {
   const span = (x, i) => `<span class="hw" style="--i:${i}">${esc(x)}</span>`;
   return w.slice(0, cut).map(span).join(' ') + (hl ? ` <span class="hl">${w.slice(cut).map((x, j) => span(x, cut + j)).join(' ')}</span>` : '');
 };
+/* Home page motion: sections and cards rise into view as the visitor scrolls (staggered inside each row),
+   destinations zoom in, the "why" points slide in from the side, and the cover photo drifts slower than
+   the page (parallax). Runs only when arriving on the home page and never with "reduce motion" on. */
+function homeMotion() {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const main = document.getElementById('main'); if (!main || !main.querySelector('.hero')) return;
+  const els = [...main.querySelectorAll('.sec .sec-h, .sec .grid > *, .why h2, .why h2 + p, .sample-note, .sec > .wrap > .card')];
+  const done = (el) => { el.classList.remove('rv', 'in'); el.style.removeProperty('--d'); };
+  const io = 'IntersectionObserver' in window ? new IntersectionObserver((list) => list.forEach((e) => {
+    if (!e.isIntersecting) return; io.unobserve(e.target); e.target.classList.add('in');
+    setTimeout(() => done(e.target), 1400 + (parseInt(e.target.style.getPropertyValue('--d')) || 0)); // hand hover effects back to the card
+  }), { rootMargin: '0px 0px -8% 0px', threshold: 0.12 }) : null;
+  els.forEach((el) => {
+    const k = [...el.parentElement.children].indexOf(el);
+    el.style.setProperty('--d', (Math.min(k, 5) * 90) + 'ms'); el.classList.add('rv');
+    io ? io.observe(el) : done(el);
+  });
+}
+// cover parallax: the photo moves at a third of the scroll speed while the cover is on screen
+(() => {
+  let busy = false;
+  addEventListener('scroll', () => {
+    if (busy) return; busy = true;
+    requestAnimationFrame(() => {
+      busy = false;
+      const art = document.querySelector('.hero .hero-art'); if (!art) return;
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) { art.style.transform = ''; return; }
+      const y = Math.min(scrollY, art.parentElement.offsetHeight);
+      art.style.transform = y > 0 ? `translate3d(0, ${(y * 0.32).toFixed(1)}px, 0)` : '';
+    });
+  }, { passive: true });
+})();
 /** counts the hero numbers up from 0 once the cover has come in */
 function heroCountUp() {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;

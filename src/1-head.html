@@ -1003,6 +1003,18 @@ body.ofc-away .ofd *{pointer-events:none}
 @media(max-width:900px){body:not(:has(.tabbar)) #ofc-layer{bottom:calc(20px + env(safe-area-inset-bottom))}}
 @media (prefers-reduced-motion:reduce){.ofd,.ofd *,.ofd *::before,.ofd *::after{animation:none!important;transition:none!important}}
 
+/* ---------- home page scroll motion (see homeMotion) ---------- */
+.rv{opacity:0;transform:translateY(30px);transition:opacity .75s cubic-bezier(.2,.7,.2,1),transform .85s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0ms);will-change:opacity,transform}
+.rv.in{opacity:1;transform:none}
+.dest.rv{transform:scale(.9) translateY(18px)}
+.dest.rv.in{transform:none}
+.why-item.rv{transform:translateX(36px)}
+[dir=ltr] .why-item.rv{transform:translateX(-36px)}
+.why-item.rv.in{transform:none}
+.sec-h.rv{transform:translateY(18px)}
+.sec-h.rv.in{transform:none}
+.hero-art{will-change:transform}
+
 /* ---------- animated cover (home hero) ----------
    .anim is set only when the visitor arrives on the home page: photo slowly settles, the tagline is
    wiped in, the headline rises word by word, then the text, search box and numbers follow. */
