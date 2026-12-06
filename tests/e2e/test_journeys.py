@@ -40,6 +40,10 @@ with sync_playwright() as p:
     pg.goto(URL + '#/trip/t4'); pg.wait_for_timeout(500)
     pg.screenshot(path=OUT + '03-trip.png')
     pg.screenshot(path=OUT + '03-trip-full.png', full_page=True)
+    # the demo dates move with today's date: pick a date Mariam has not booked yet (she can't book the same date twice)
+    pg.evaluate("""(()=>{const m=db.users.find(u=>u.email&&u.email.startsWith('mariam'));
+      const free=db.departures.filter(d=>d.tripId==='t4'&&d.status==='open'&&new Date(d.start)>TODAY&&!db.bookings.some(b=>b.customerId===m.id&&b.departureId===d.id));
+      if(free.length&&free[0].id!==UI.bw.depId){UI.bw.depId=free[0].id; render();}})()"""); pg.wait_for_timeout(300)
     dep_id = pg.evaluate("UI.bw.depId")
     before = pg.evaluate(f"seatInfo(depById('{dep_id}')).remaining")
     pg.click('#bw [data-a=bw-n][data-d="1"]') if pg.evaluate('UI.bw.n') < 2 else None
@@ -81,7 +85,7 @@ with sync_playwright() as p:
     ok('double booking blocked', dup == 'DUPLICATE', dup)
     # overselling prevention
     over = pg.evaluate("(()=>{const d=upcomingDeps('t1')[0];try{createBooking({depId:d.id,travelers:Array.from({length:10},()=>({name:'x y',age:30}))});const s=seatInfo(d);return 'rem:'+s.remaining}catch(e){return e.code}})()")
-    over2 = pg.evaluate("(()=>{const d=upcomingDeps('t13')[0];const r=seatInfo(d).remaining;try{createBooking({depId:d.id,travelers:Array.from({length:Math.min(10,r+1)},()=>({name:'x y',age:30}))});return 'oversold'}catch(e){return e.code}})()")
+    over2 = pg.evaluate("(()=>{const d=db.trips.flatMap(t=>upcomingDeps(t.id)).filter(x=>!db.bookings.some(b=>b.customerId===me().id&&b.departureId===x.id)&&seatInfo(x).remaining>0).sort((a,b)=>seatInfo(a).remaining-seatInfo(b).remaining)[0];const r=seatInfo(d).remaining;try{createBooking({depId:d.id,travelers:Array.from({length:Math.min(10,r+1)},()=>({name:'x y',age:30}))});return 'oversold'}catch(e){return e.code}})()")
     ok('cannot book more seats than remaining', over2 in ('NO_SEATS','COUNT'), over2)
     ok('overselling guard callable', over in ('NO_SEATS','DUPLICATE') or over.startswith('rem:'), over)
     notifs = pg.evaluate("db.notifications.filter(n=>(n.to==='company:c1'||n.to==='u_c1') && /حجز جديد/.test(n.title.ar)).length")
