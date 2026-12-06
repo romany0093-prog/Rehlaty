@@ -1006,6 +1006,9 @@ body.ofc-away .ofd *{pointer-events:none}
 @keyframes heroKb{from{transform:scale(1.09)}to{transform:scale(1)}}
 @keyframes heroUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
 @keyframes hkWipe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes hkWipeR{from{clip-path:inset(0 0 0 100%)}to{clip-path:inset(0 0 0 0)}}
+.hero-kicker[dir=rtl]{font-family:var(--f-body,inherit);font-weight:700;letter-spacing:0}
+.hero.anim .hero-kicker[dir=rtl] .hk-t{animation-name:hkWipeR;animation-timing-function:steps(14,end)}
 @keyframes hwIn{from{opacity:0;transform:translateY(.55em) rotate(2deg);filter:blur(8px)}to{opacity:1;transform:none;filter:blur(0)}}
 @keyframes hlLine{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @keyframes hlShine{from{background-position:120% 0}to{background-position:-100% 0}}

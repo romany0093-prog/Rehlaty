@@ -96,7 +96,7 @@ class _HomeScreenState extends State<HomeScreen> {
         Padding(
           padding: const EdgeInsets.fromLTRB(18, 28, 18, 18),
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            const Directionality(textDirection: TextDirection.ltr, child: Text('Your Choice. Your Journey.', style: TextStyle(color: C.sand, fontWeight: FontWeight.w700, letterSpacing: .6))),
+            Text(tr('اختيارك. رحلتك.', 'Your Choice. Your Journey.'), style: TextStyle(color: C.sand, fontWeight: FontWeight.w700, letterSpacing: Lang.ar ? 0 : .6)),
             const SizedBox(height: 8),
             Text(tr('كل رحلات مصر، من شركات موثوقة، في حجز واحد', 'Every Egyptian trip, from trusted operators, in one booking'), style: h.headlineSmall?.copyWith(color: Colors.white, height: 1.35)),
             const SizedBox(height: 8),

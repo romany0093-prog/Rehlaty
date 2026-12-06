@@ -32,7 +32,10 @@ with sync_playwright() as p:
     pg.goto(D); pg.evaluate('localStorage.clear()'); pg.reload(); pg.wait_for_timeout(500)
     # tagline placements
     ok('header: logo + tagline', pg.get_attribute('.site-h .ut-word svg', 'aria-label') == 'Travel U – ' + TAG)
-    ok('hero: tagline kicker', pg.inner_text('.hero-kicker') == TAG)
+    ok('hero: tagline kicker in Arabic on the Arabic site', pg.inner_text('.hero-kicker') == 'اختيارك. رحلتك.' and pg.get_attribute('.hero-kicker', 'dir') == 'rtl')
+    pg.evaluate("document.querySelector('[data-a=lang]').click()"); pg.wait_for_timeout(400)
+    ok('hero: tagline kicker in English on the English site', pg.inner_text('.hero-kicker') == TAG and pg.get_attribute('.hero-kicker', 'dir') == 'ltr')
+    pg.evaluate("document.querySelector('[data-a=lang]').click()"); pg.wait_for_timeout(400)
     ok('footer: tagline', pg.get_attribute('.site-f .ut-word svg', 'aria-label') == 'Travel U – ' + TAG)
     ok('header logo is larger', pg.evaluate("parseFloat(getComputedStyle(document.querySelector('.site-h .ut-word')).fontSize)") >= 33)
     # register with mobile

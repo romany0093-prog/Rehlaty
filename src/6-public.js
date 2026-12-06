@@ -93,7 +93,7 @@ function viewHome() {
   return publicLayout(`
   <section class="hero${anim ? ' anim' : ''}"><div class="hero-art"><img src="assets/hero.jpg" srcset="assets/hero-800.jpg 800w, assets/hero.jpg 1376w" sizes="100vw" alt="" fetchpriority="high" onerror="this.onerror=null;this.removeAttribute('srcset');this.src=artURL('nile',1)"></div>
     <div class="wrap hero-in" style="position:relative">
-      <p class="hero-kicker" dir="ltr"><span class="hk-t">${BRAND.tagline}</span></p>
+      <p class="hero-kicker" dir="${LANG === 'ar' ? 'rtl' : 'ltr'}"><span class="hk-t">${tr('اختيارك. رحلتك.', BRAND.tagline)}</span></p>
       <h1>${heroWords(tr('كل رحلات مصر، من شركات موثوقة، في حجز واحد', 'Every Egyptian trip, from trusted operators, in one booking'), 2)}</h1>
       <p class="lead">${tr('قارن البرامج والأسعار والمواعيد بين أكثر من شركة سياحة مرخصة، واحجز مقعدك وادفع أونلاين.', 'Compare programmes, prices and dates across licensed tour operators, then book your seat and pay online.')}</p>
       <form class="ticket" data-f="hero-search" role="search">
