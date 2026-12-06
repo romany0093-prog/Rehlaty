@@ -332,6 +332,11 @@ svg.i.lg{width:22px;height:22px}
 /* testimonials band */
 .quote{padding:22px;border-radius:var(--r-lg);background:#fff;border:1px solid var(--line)}
 .quote p{font-size:15.5px;color:var(--ink)}
+.quote-sample{position:relative;border-style:dashed;background:#FFFDF8}
+.sample-tag{position:absolute;top:14px;inset-inline-end:14px;font-size:12px;font-weight:700;color:#8A6A2E;background:#F6EBD3;border:1px solid #E5CF9F;border-radius:999px;padding:2px 10px}
+.quote-sample .avatar svg{width:18px;height:18px}
+.sample-note{display:flex;align-items:center;gap:8px;margin:0 0 14px;font-size:13.5px;color:#7A5E28;background:#FBF4E4;border:1px solid #EEDDB8;border-radius:12px;padding:9px 14px}
+.sample-note svg{width:18px;height:18px;flex:none}
 
 /* why */
 .why{background:var(--navy);color:#fff}
@@ -3936,13 +3941,24 @@ function viewHome() {
   </div></section>
 
   <section class="sec band"><div class="wrap">
-    <div class="sec-h"><div><h2>${tr('قالوا عن رحلاتهم', 'What travellers said')}</h2><p>${tr('تقييمات منشورة من حجوزات مكتملة.', 'Published reviews from completed bookings.')}</p></div></div>
+    <div class="sec-h"><div><h2>${tr('قالوا عن رحلاتهم', 'What travellers said')}</h2><p>${revs.length ? tr('تقييمات منشورة من حجوزات مكتملة.', 'Published reviews from completed bookings.') : tr('لسه مفيش تقييمات منشورة. التقييم بيتكتب بس من عميل خلّص رحلته، وأول ما تيجي تقييمات حقيقية هتظهر هنا مكان الأمثلة.', 'No reviews published yet. Only travellers who completed a trip can review, and real reviews will replace these examples as soon as they arrive.')}</p></div></div>
+    ${revs.length ? '' : sampleQuotes()}
     <div class="grid g3 rail">${revs.map((r) => { const u = { name: r.customerName || userById(r.customerId).name }, t = tripById(r.tripId); return `<figure class="quote" style="margin:0">${starsHTML(r.ratings.overall)}<p style="margin:10px 0 14px">${esc(r.text)}</p><figcaption class="row"><span class="avatar">${esc(initials(u.name))}</span><div><b style="color:var(--navy)">${esc(u.name)}</b><div class="xs faint"><a href="#/trip/${t.id}">${esc(L(t.title))}</a></div></div></figcaption></figure>`; }).join('')}</div>
   </div></section>
 
   <section class="sec"><div class="wrap"><div class="card card-pad row wrapx between" style="gap:20px;padding:28px"><div><h2 style="font-size:22px">${tr('عندك شركة سياحة؟', 'Run a tour company?')}</h2><p class="muted" style="margin-top:6px">${tr('اعرض رحلاتك لآلاف المسافرين وخلّي الحجز والتحصيل علينا. العمولة ' + db.settings.commission + '٪ على الحجز المكتمل فقط.', 'Reach thousands of travellers and let us handle booking and payment. ' + db.settings.commission + '% commission on completed bookings only.')}</p></div><a class="btn btn-primary btn-lg" href="#/register/company">${tr('سجّل شركتك', 'List your company')}</a></div></div></section>`);
 }
 CHANGES['date-from'] = (el) => { const to = document.getElementById(el.dataset.to); if (!to) return; to.min = el.value || to.min; if (to.value && el.value && to.value < el.value) { to.value = ''; to.dispatchEvent(new Event('input')); } };
+/* Example quotes for the home page while no real review is published yet (the live platform at launch).
+   They are clearly marked as examples, never shown as real reviews, and disappear as soon as a real
+   review exists. Not stored anywhere. */
+const SAMPLE_QUOTES = [
+  { stars: 5, who: ['مثال: عميل رحلة الغردقة', 'Example: Hurghada traveller'], text: ['حجزت ودفعت من الموبايل في دقايق، والتذكرة وصلتني فيها نقطة التجمع والميعاد بالظبط. الرحلة كانت زي ما اتكتب بالظبط.', 'Booked and paid from my phone in minutes, and the ticket had the exact meeting point and time. The trip was exactly as described.'] },
+  { stars: 5, who: ['مثال: عميلة رحلة الأقصر وأسوان', 'Example: Luxor & Aswan traveller'], text: ['قارنت بين أكتر من شركة بنفس التفاصيل واخترت الأنسب لميزانيتي. وكنت مطمنة إن فلوسي محفوظة لحد ما سافرت.', 'I compared several operators on the same details and picked what fit my budget, knowing my money was held until I travelled.'] },
+  { stars: 4, who: ['مثال: عميل رحلة سيوة', 'Example: Siwa traveller'], text: ['التذكير قبل الرحلة بيوم ويوم السفر فرق معايا جدًا، ولقيت الأتوبيس في نقطة التجمع على الخريطة من غير ما أسأل حد.', 'The reminders the day before and on the day really helped, and I found the bus at the meeting point on the map without asking anyone.'] },
+];
+const sampleQuotes = () => `<p class="sample-note" role="note">${ic('info')}<span>${tr('دي أمثلة توضيحية لشكل التقييمات، مش تقييمات من عملاء حقيقيين.', 'These are illustrative examples of how reviews will look, not reviews from real travellers.')}</span></p>
+    <div class="grid g3 rail">${SAMPLE_QUOTES.map((q) => `<figure class="quote quote-sample" style="margin:0"><span class="sample-tag">${tr('مثال', 'Example')}</span>${starsHTML(q.stars)}<p style="margin:10px 0 14px">${esc(tr(q.text[0], q.text[1]))}</p><figcaption class="row"><span class="avatar" aria-hidden="true">${ic('user')}</span><div><b style="color:var(--navy)">${esc(tr(q.who[0], q.who[1]))}</b></div></figcaption></figure>`).join('')}</div>`;
 /* ---------- animated cover ----------
    heroWords() wraps every word of the headline so CSS can bring them in one after another; the last
    `hl` words get the gold highlight. Whole words stay intact, so Arabic letters keep joining. */
