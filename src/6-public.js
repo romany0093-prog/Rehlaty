@@ -128,10 +128,10 @@ function viewHome() {
   <section class="sec why"><div class="wrap grid g2" style="gap:48px;align-items:start">
     <div><h2>${tr('ليه تحجز من Travel U بدل ما تحوّل لشركة مباشرة؟', 'Why book through Travel U instead of paying a company directly?')}</h2><p style="color:#C7D5E2;margin-top:12px;max-width:440px">${tr('لأن فلوسك بتفضل محفوظة عندنا لحد ما الرحلة تتم، ولأنك بتقارن بين أكتر من شركة بنفس التفاصيل.', 'Because your money stays with us until the trip happens, and you compare operators on the same details.')}</p></div>
     <div>
-      <div class="why-item"><h3>${tr('شركات راجعنا ورقها', 'Operators we have vetted')}</h3><p>${tr('مفيش شركة بتنشر رحلة قبل ما نراجع السجل التجاري وترخيص وزارة السياحة.', 'No company can publish before we review its commercial register and tourism licence.')}</p></div>
-      <div class="why-item"><h3>${tr('فلوسك محفوظة لحد ما تسافر', 'Your payment is held until you travel')}</h3><p>${tr('الشركة بتستلم المبلغ بعد انتهاء الرحلة، ولو اتلغت بيرجعلك حسب السياسة المعلنة.', 'The operator is paid after the trip; if it’s cancelled you’re refunded under the published policy.')}</p></div>
-      <div class="why-item"><h3>${tr('تقييمات من ناس سافرت فعلًا', 'Reviews from people who actually went')}</h3><p>${tr('التقييم متاح بس لصاحب حجز مكتمل، مرة واحدة لكل حجز.', 'Only a completed booking can leave a review, once.')}</p></div>
-      <div class="why-item"><h3>${tr('ادفع بالطريقة اللي تريحك', 'Pay the way you like')}</h3><p>${tr('بطاقة بنكية، فوري، فودافون كاش وباقي المحافظ، أو إنستاباي.', 'Bank card, Fawry, Vodafone Cash and other wallets, or InstaPay.')}</p></div>
+      <div class="why-item"><span class="why-ic">${ic('shield')}</span><div><h3>${tr('شركات راجعنا ورقها', 'Operators we have vetted')}</h3><p>${tr('مفيش شركة بتنشر رحلة قبل ما نراجع السجل التجاري وترخيص وزارة السياحة.', 'No company can publish before we review its commercial register and tourism licence.')}</p></div></div>
+      <div class="why-item"><span class="why-ic">${ic('lock')}</span><div><h3>${tr('فلوسك محفوظة لحد ما تسافر', 'Your payment is held until you travel')}</h3><p>${tr('الشركة بتستلم المبلغ بعد انتهاء الرحلة، ولو اتلغت بيرجعلك حسب السياسة المعلنة.', 'The operator is paid after the trip; if it’s cancelled you’re refunded under the published policy.')}</p></div></div>
+      <div class="why-item"><span class="why-ic">${ic('star')}</span><div><h3>${tr('تقييمات من ناس سافرت فعلًا', 'Reviews from people who actually went')}</h3><p>${tr('التقييم متاح بس لصاحب حجز مكتمل، مرة واحدة لكل حجز.', 'Only a completed booking can leave a review, once.')}</p></div></div>
+      <div class="why-item"><span class="why-ic">${ic('card')}</span><div><h3>${tr('ادفع بالطريقة اللي تريحك', 'Pay the way you like')}</h3><p>${tr('بطاقة بنكية، فوري، فودافون كاش وباقي المحافظ، أو إنستاباي.', 'Bank card, Fawry, Vodafone Cash and other wallets, or InstaPay.')}</p></div></div>
     </div></div></section>
 
   <section class="sec"><div class="wrap">
